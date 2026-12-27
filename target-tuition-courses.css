@@ -176,3 +176,52 @@ dialog::backdrop{background:#29393BC0}
 }
 @media(max-width:360px){.brand-mark{display:none}.course-card{grid-template-columns:91px minmax(0,1fr)}.course-card>.cover-art{width:91px}.course-hero .cover-art{width:76px}.hero-meta{gap:4px}.lesson{grid-template-columns:55px minmax(0,1fr) 26px;gap:8px}.thumb{width:55px;height:55px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Course-level tabs. Keep the platform navigation separate from study tools. */
+.course-tabs {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:stretch;
+  gap:4px;
+  padding:5px;
+  margin-top:22px;
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-radius:12px;
+}
+.course-tab {
+  flex:1 0 auto;
+  min-height:44px;
+  padding:9px 10px;
+  color:var(--muted);
+  border:0;
+  border-radius:8px;
+  background:transparent;
+  font-size:.82rem;
+  line-height:1.3;
+  font-weight:650;
+  text-align:center;
+}
+.course-tab:hover{background:var(--mint-pale);color:var(--ink)}
+.course-tab[aria-selected="true"]{background:var(--mint);color:var(--teal-text);font-weight:740}
+.course-panel{min-width:0}
+.course-panel .heading-row{margin-top:24px}
+.tool-panel{
+  margin-top:24px;
+  margin-bottom:45px;
+  background:var(--paper);
+  border:1px solid var(--border);
+  border-radius:11px;
+  padding:22px;
+}
+.tool-panel h2{margin-bottom:7px}
+.tool-status{font-size:.9rem;color:var(--muted)}
+@media(max-width:760px){
+  .course-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:17px}
+  .course-tab{min-width:0;font-size:.79rem;padding:9px 6px}
+  .course-panel .heading-row{margin-top:21px}
+}
+@media(max-width:520px){
+  .course-tabs{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .course-tab{min-height:44px;font-size:.78rem}
+}
