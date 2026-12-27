@@ -43,6 +43,15 @@
       </div>
       <span class="cover-art cover-macbeth" aria-hidden="true"></span>
     </header>
+    <div class="course-tabs" role="tablist" aria-label="Macbeth study tools">
+      <button class="course-tab" id="tab-lessons" type="button" role="tab" aria-selected="true" aria-controls="panel-lessons" tabindex="0">Lessons</button>
+      <button class="course-tab" id="tab-constellation" type="button" role="tab" aria-selected="false" aria-controls="panel-constellation" tabindex="-1">Quote Constellation</button>
+      <button class="course-tab" id="tab-circuits" type="button" role="tab" aria-selected="false" aria-controls="panel-circuits" tabindex="-1">Paragraph Circuits</button>
+      <button class="course-tab" id="tab-engine" type="button" role="tab" aria-selected="false" aria-controls="panel-engine" tabindex="-1">Paragraph Engine</button>
+      <button class="course-tab" id="tab-writing-lab" type="button" role="tab" aria-selected="false" aria-controls="panel-writing-lab" tabindex="-1">Writing Lab</button>
+      <button class="course-tab" id="tab-exam-bank" type="button" role="tab" aria-selected="false" aria-controls="panel-exam-bank" tabindex="-1">Exam Question Bank</button>
+    </div>
+    <section class="course-panel" id="panel-lessons" role="tabpanel" aria-labelledby="tab-lessons" tabindex="0">
     <div class="heading-row"><h2>Lessons</h2><span class="count" id="count" role="status">6 lessons</span></div>
 <div class="filters" role="group" aria-label="Filter lessons by topic">
 <button class="filter" data-filter="all" aria-pressed="true">All lessons</button>
@@ -53,6 +62,27 @@
 </div>
 <div class="lesson-list" id="lesson-list"></div>
 <p class="empty" id="empty" hidden>No lessons in this category yet.</p>
+    </section>
+    <section class="course-panel tool-panel" id="panel-constellation" role="tabpanel" aria-labelledby="tab-constellation" tabindex="0" hidden>
+      <h2>Quote Constellation</h2>
+      <p class="tool-status">Coming soon.</p>
+    </section>
+    <section class="course-panel tool-panel" id="panel-circuits" role="tabpanel" aria-labelledby="tab-circuits" tabindex="0" hidden>
+      <h2>Paragraph Circuits</h2>
+      <p class="tool-status">Coming soon.</p>
+    </section>
+    <section class="course-panel tool-panel" id="panel-engine" role="tabpanel" aria-labelledby="tab-engine" tabindex="0" hidden>
+      <h2>Paragraph Engine</h2>
+      <p class="tool-status">Coming soon.</p>
+    </section>
+    <section class="course-panel tool-panel" id="panel-writing-lab" role="tabpanel" aria-labelledby="tab-writing-lab" tabindex="0" hidden>
+      <h2>Writing Lab</h2>
+      <p class="tool-status">Coming soon.</p>
+    </section>
+    <section class="course-panel tool-panel" id="panel-exam-bank" role="tabpanel" aria-labelledby="tab-exam-bank" tabindex="0" hidden>
+      <h2>Exam Question Bank</h2>
+      <p class="tool-status">Coming soon.</p>
+    </section>
     <footer class="footer">Target Tuition Courses</footer>
   </div>
 </main>
@@ -87,6 +117,33 @@ document.querySelectorAll(".filter").forEach(button=>button.addEventListener("cl
  count.textContent=n+" "+(n===1?"lesson":"lessons");document.querySelector("#empty").hidden=n!==0;
 }));
 document.querySelector("#close").onclick=()=>dialog.close();document.querySelector("#back").onclick=()=>dialog.close();dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
+</script>
+<script>
+(() => {
+  const tabs = Array.from(document.querySelectorAll('.course-tab'));
+  function selectTab(selected, focus = false) {
+    tabs.forEach(tab => {
+      const active = tab === selected;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+    });
+    if (focus) selected.focus();
+  }
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', event => {
+      let next;
+      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      selectTab(tabs[next], true);
+    });
+  });
+})();
 </script>
 </body>
 </html>
