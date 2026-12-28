@@ -15,7 +15,8 @@
 .quote-view-tabs button[aria-selected=true]{border-bottom-color:var(--red)}
 .quote-view-tabs button:focus-visible,.quote-revision-action:focus-visible,.quote-revision-details summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
 .quote-revision-intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;color:var(--muted);font-size:.83rem;line-height:1.5}
-.quote-revision-intro p{flex:1 1 245px}
+.quote-revision-intro>div{flex:1 1 245px;min-width:0}
+.quote-revision-intro h2{margin:0 0 4px;color:var(--ink);font-size:1.12rem;font-weight:800;line-height:1.3}
 .quote-revision-action{border:1px solid var(--outline);border-radius:6px;background:var(--paper);color:var(--blue);padding:7px 10px;min-height:34px;font-size:.77rem;font-weight:700;white-space:nowrap}
 .quote-revision-action:hover:not(:disabled){background:var(--blue-pale)}
 .quote-revision-action:disabled{color:var(--muted);background:var(--canvas);cursor:default}
