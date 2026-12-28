@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="target-tuition-courses.css?v=textbook-1">
+<link rel="stylesheet" href="macbeth-quotes.css?v=1">
 </head>
 <body class="textbook course-page">
 <a class="skip" href="#main-content">Skip to main content</a>
@@ -55,16 +56,28 @@
 <details class="module-card" id="module-6"><summary><span class="module-number" aria-hidden="true">06</span><span class="module-copy"><span class="module-title">Become exam-ready</span><span class="module-desc">Exam technique, application and model answers</span></span><span class="module-count">13 lessons</span><span class="module-arrow" aria-hidden="true">›</span></summary><div class="module-content"><ol class="module-lessons" start="1"><li class="module-lesson"><span class="module-lesson-number" aria-hidden="true">01</span><span class="module-lesson-title">Understanding your exam question</span></li><li class="module-lesson"><span class="module-lesson-number" aria-hidden="true">02</span><span class="module-lesson-title">What examiners actually reward</span></li><li class="module-lesson"><span class="module-lesson-number" aria-hidden="true">03</span><span class="module-lesson-title">How to deconstruct an unfamiliar extract</span></li><li class="module-lesson"><span class="module-lesson-number" aria-hidden="true">04</span><span class="module-lesson-title">How to connect an extract to the wider play</span></li><li class="module-lesson"><span class="module-lesson-number" aria-hidden="true">05</span><span class="module-lesson-title">How to plan an essay in five minutes</span></li><li class="module-lesson"><span class="module-lesson-number" aria-hidden="true">06</span><span class="module-lesson-title">How to structure a complete essay</span></li><li class="module-lesson has-preview"><span class="module-lesson-number" aria-hidden="true">07</span><button type="button" class="module-preview" data-lesson="essay"><span>How to Write a Grade 8–9 Macbeth Essay</span><span class="module-preview-label">Preview ›</span></button></li><li class="module-lesson"><span class="module-lesson-number" aria-hidden="true">08</span><span class="module-lesson-title">What separates Grade 5, Grade 7 and Grade 9 responses?</span></li><li class="module-lesson"><span class="module-lesson-number" aria-hidden="true">09</span><span class="module-lesson-title">Worked model essay: Macbeth</span></li><li class="module-lesson"><span class="module-lesson-number" aria-hidden="true">10</span><span class="module-lesson-title">Worked model essay: Lady Macbeth</span></li><li class="module-lesson"><span class="module-lesson-number" aria-hidden="true">11</span><span class="module-lesson-title">Worked model essay: a thematic question</span></li><li class="module-lesson"><span class="module-lesson-number" aria-hidden="true">12</span><span class="module-lesson-title">How to approach an unfamiliar question</span></li><li class="module-lesson"><span class="module-lesson-number" aria-hidden="true">13</span><span class="module-lesson-title">Common mistakes that limit your grade</span></li></ol></div></details></div>
       </div></div>
     </section>
-    <section class="course-panel tools-section" id="panel-quotes" role="tabpanel" aria-labelledby="tab-quotes" tabindex="0" hidden>
-      <div class="study-section-inner"><h2>QUOTATIONS</h2>
-      <div class="tool-list">
-        <details class="tool-card" id="quote-constellation">
-          <summary><span class="tool-icon study-icon icon-constellation" aria-hidden="true"></span><span class="tool-copy"><span class="tool-title">Quote Constellation</span><span class="tool-desc">Explore connections between key quotations, characters and themes.</span></span><span class="tool-status">Coming soon</span><span class="tool-arrow" aria-hidden="true">›</span></summary>
-          <div class="tool-detail"><p>Quote Constellation is not available yet.</p></div>
-        </details>
-        <details class="tool-card" id="quote-analysis"><summary><span class="tool-icon study-icon icon-book" aria-hidden="true"></span><span class="tool-copy"><span class="tool-title">Quote analysis</span><span class="tool-desc">Searchable micro-lessons explaining individual quotations.</span></span><span class="tool-status">Coming soon</span><span class="tool-arrow" aria-hidden="true">›</span></summary><div class="tool-detail"><p>Quotation breakdowns are in development.</p></div></details>
-        <details class="tool-card" id="active-recall"><summary><span class="tool-icon study-icon icon-engine" aria-hidden="true"></span><span class="tool-copy"><span class="tool-title">Active recall</span><span class="tool-desc">Remember quotations and practise retrieving them independently.</span></span><span class="tool-status">Coming soon</span><span class="tool-arrow" aria-hidden="true">›</span></summary><div class="tool-detail"><p>Active recall is in development.</p></div></details>
-      </div></div>
+    <section class="course-panel tools-section quote-panel" id="panel-quotes" role="tabpanel" aria-labelledby="tab-quotes" tabindex="0" hidden>
+      <div class="quote-map-band" id="quote-constellation">
+        <div class="study-section-inner">
+          <div class="quote-map-card">
+            <span class="map-icon" aria-hidden="true"><span class="study-icon icon-constellation"></span></span>
+            <div class="quote-map-copy"><h2>Quote Constellation</h2><p>Explore the connections between quotations, characters and themes.</p></div>
+            <a class="primary-button" href="macbeth-constellation.html?v=1#full-map">Explore map <span aria-hidden="true">›</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="quote-bank-band" id="quote-analysis">
+        <div class="study-section-inner">
+          <div class="quote-bank-heading"><h2>QUOTE BANK</h2><button type="button" id="active-recall" class="saved-review">Review saved</button></div>
+          <div class="quote-filters" role="group" aria-label="Filter quotations">
+            <div class="quote-search-wrap"><label for="quote-search">Search</label><input id="quote-search" type="search" placeholder="Search quotations, characters or themes" autocomplete="off"></div>
+            <div><label for="quote-character">Character</label><select id="quote-character"><option value="">All characters</option></select></div>
+            <div><label for="quote-theme">Theme</label><select id="quote-theme"><option value="">All themes</option></select></div>
+          </div>
+          <div class="quote-bank-meta"><span id="quote-result-count" role="status" aria-live="polite"></span><span>Videos and model paragraphs in development</span></div>
+          <div id="quote-list" class="quote-list"><p class="quote-empty">Loading quotations…</p></div>
+        </div>
+      </div>
     </section>
     <section class="course-panel tools-section" id="panel-practise" role="tabpanel" aria-labelledby="tab-practise" tabindex="0" hidden>
       <div class="study-section-inner"><h2>WRITING PRACTICE</h2>
@@ -91,6 +104,10 @@
   </div>
 </main>
 </div>
+<dialog id="quote-dialog" class="quote-dialog" aria-label="Quotation study">
+  <button type="button" class="close" id="quote-dialog-close" aria-label="Close quotation study">×</button>
+  <div class="modal-inner" id="quote-dialog-content"></div>
+</dialog>
 <dialog id="lesson-dialog" aria-labelledby="modal-title">
 <button class="close" id="close" aria-label="Close lesson preview">×</button>
 <img class="modal-art" id="modal-art" alt="">
@@ -176,5 +193,7 @@ document.querySelector("#close").onclick=()=>dialog.close();document.querySelect
   addEventListener("hashchange",selectFromHash);
 })();
 </script>
+<script src="macbeth-quotes-data.js?v=1"></script>
+<script src="macbeth-quotes.js?v=1"></script>
 </body>
 </html>
