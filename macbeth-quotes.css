@@ -9,10 +9,36 @@
 .quote-map-copy p{font-size:.82rem;color:var(--muted);margin-top:3px;line-height:1.4}
 .quote-map-card .primary-button{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
 .quote-bank-band{padding:28px clamp(16px,4vw,30px) 35px;background:var(--paper);border-bottom:1px solid var(--line)}
-.quote-bank-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
-.quote-bank-heading h2{color:var(--red);font-size:1.25rem;font-weight:900;letter-spacing:-.025em}
-.quote-bank-heading .saved-review{color:var(--blue);border:1px solid var(--outline);border-radius:6px;background:var(--paper);font-size:.77rem;font-weight:700;padding:8px 10px;white-space:nowrap}
-.quote-bank-heading .saved-review:hover{background:var(--blue-pale)}
+.quote-view-tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.quote-view-tabs button{border:0;border-bottom:3px solid transparent;background:var(--paper);color:var(--muted);padding:9px clamp(10px,2vw,16px);min-height:42px;font-size:.88rem;font-weight:750;text-align:left}
+.quote-view-tabs button:hover,.quote-view-tabs button[aria-selected=true]{background:var(--canvas);color:var(--red)}
+.quote-view-tabs button[aria-selected=true]{border-bottom-color:var(--red)}
+.quote-view-tabs button:focus-visible,.quote-revision-action:focus-visible,.quote-revision-details summary:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+.quote-revision-intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;color:var(--muted);font-size:.83rem;line-height:1.5}
+.quote-revision-intro p{flex:1 1 245px}
+.quote-revision-action{border:1px solid var(--outline);border-radius:6px;background:var(--paper);color:var(--blue);padding:7px 10px;min-height:34px;font-size:.77rem;font-weight:700;white-space:nowrap}
+.quote-revision-action:hover:not(:disabled){background:var(--blue-pale)}
+.quote-revision-action:disabled{color:var(--muted);background:var(--canvas);cursor:default}
+.quote-revision-empty{margin-top:14px;padding:12px;border:1px solid var(--outline);border-radius:8px;background:var(--canvas);color:var(--muted);font-size:.83rem}
+.quote-shortlist{border:1px solid var(--outline);border-radius:8px;margin-top:14px;background:var(--canvas)}
+.quote-checklist{margin-top:20px}
+.quote-checklist h2{margin:0 0 8px;color:var(--ink);font-size:1rem;font-weight:800}
+.quote-checklist>div{border:1px solid var(--outline);border-radius:8px}
+.quote-checklist .quote-revision-details+.quote-revision-details{border-top:1px solid var(--outline)}
+.quote-revision-details summary{display:flex;align-items:center;gap:10px;padding:9px 12px;min-height:42px;list-style:none;cursor:pointer;color:var(--ink);font-size:.83rem;font-weight:700}
+.quote-revision-details summary::-webkit-details-marker{display:none}
+.quote-revision-details summary::before{content:'›';font-size:1.05rem;line-height:1;color:var(--blue)}
+.quote-revision-details[open] summary::before{transform:rotate(90deg)}
+.quote-revision-details summary:hover{background:var(--blue-pale)}
+.quote-revision-count{margin-left:auto;white-space:nowrap;color:var(--muted);font-size:.74rem;font-variant-numeric:tabular-nums}
+.quote-revision-count.met-target{color:var(--blue);background:var(--blue-pale);border-radius:4px;padding:2px 5px}
+.quote-revision-evidence{list-style:none;margin:0;padding:0 12px}
+.quote-revision-quote{display:flex;align-items:flex-start;justify-content:space-between;gap:8px 12px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.quote-revision-quote>div{flex:1 1 205px;min-width:0}
+.quote-revision-text{font-size:.85rem;font-weight:750;line-height:1.4;overflow-wrap:anywhere}
+.quote-revision-meta,.quote-revision-tags,.quote-revision-guidance{margin-top:3px;color:var(--muted);font-size:.74rem;line-height:1.4}
+.quote-revision-tags{color:var(--blue)}
+.quote-revision-topic-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:5px 12px 12px}
 .quote-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,.43fr) minmax(120px,.47fr);align-items:end;gap:9px;margin-bottom:12px}
 .quote-filters label{font-size:.74rem;font-weight:700;color:var(--muted);display:block;margin-bottom:5px}
 .quote-filters input,.quote-filters select{font:inherit;font-size:.82rem;color:var(--ink);width:100%;height:41px;border:1.5px solid var(--outline);border-radius:6px;background:var(--paper);padding:8px 10px;min-width:0}

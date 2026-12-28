@@ -22,11 +22,26 @@
   const theme = document.querySelector('#quote-theme');
   const count = document.querySelector('#quote-result-count');
   const review = document.querySelector('#active-recall');
+  const bankTab = document.querySelector('#quote-bank-tab');
+  const revisionTab = document.querySelector('#quote-revision-tab');
+  const viewTabs = [bankTab, revisionTab];
+  const savedCount = document.querySelector('#quote-saved-count');
+  const shortlist = document.querySelector('#quote-shortlist');
+  const shortlistList = document.querySelector('#quote-shortlist-list');
+  const shortlistCount = document.querySelector('#quote-shortlist-count');
+  const revisionEmpty = document.querySelector('#quote-revision-empty');
   const dialog = document.querySelector('#quote-dialog');
   const detail = document.querySelector('#quote-dialog-content');
   const storeKey = 'target-tuition-macbeth-saved-quotes-v1';
-  let saved = new Set();
-  try { const value = JSON.parse(localStorage.getItem(storeKey)||'[]'); if(Array.isArray(value)) saved = new Set(value.filter(id=>quoteById.has(id))); } catch {}
+  function readSaved(fallback = new Set()) {
+    try {
+      const value = JSON.parse(localStorage.getItem(storeKey) || '[]');
+      return new Set(Array.isArray(value) ? value.filter(id => quoteById.has(id)) : []);
+    } catch {
+      return fallback;
+    }
+  }
+  let saved = readSaved();
   const create = (tag, className, text) => {
     const node = document.createElement(tag);
     if (className) node.className=className;
@@ -49,8 +64,116 @@
     const [aa,as]=a.scene.split('.').map(Number),[ba,bs]=b.scene.split('.').map(Number);
     return aa-ba||as-bs;
   });
+  const revisionTarget = 4;
+  const revisionCharacters = ['macbeth', 'lady', 'banquo', 'witches', 'macduff', 'duncan', 'malcolm'];
+  const revisionTopics = [
+    ...addRevisionTopics('#quote-revision-characters', revisionCharacters, characterNames, character,
+      (quote, id) => characterIds(quote).includes(id)),
+    ...addRevisionTopics('#quote-revision-themes', [...usedThemes].sort((a, b) => themeNames.get(a).localeCompare(themeNames.get(b))), themeNames, theme,
+      (quote, id) => quote.tags.includes(id)),
+  ];
+
+  function selectQuoteView(selected, { focus = false, updateHash = false } = {}) {
+    for (const tab of viewTabs) {
+      const active = tab === selected;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+    }
+    if (updateHash) {
+      const hash = selected === revisionTab ? '#revision-quotes' : '#quote-analysis';
+      if (location.hash !== hash) history.replaceState(null, '', hash);
+    }
+    if (focus) selected.focus();
+  }
+
+  function selectQuoteViewFromHash() {
+    const hash = location.hash;
+    if (hash === '#revision-quotes' || hash === '#active-recall') selectQuoteView(revisionTab);
+    if (hash === '#quotes' || hash === '#quote-analysis') selectQuoteView(bankTab);
+  }
+
+  function findTopicQuotes(filter, id) {
+    search.value = '';
+    character.value = '';
+    theme.value = '';
+    filter.value = id;
+    selectQuoteView(bankTab, { updateHash: true });
+    render();
+    filter.focus();
+  }
+
+  function addRevisionTopics(selector, ids, names, filter, matches) {
+    const group = document.querySelector(selector);
+    return ids.map(id => {
+      const candidates = ordered.filter(quote => matches(quote, id));
+      const target = Math.min(revisionTarget, candidates.length);
+      const row = create('details', 'quote-revision-details');
+      const summary = create('summary');
+      const progress = create('span', 'quote-revision-count');
+      const evidence = create('ul', 'quote-revision-evidence');
+      const guidance = create('p', 'quote-revision-guidance');
+      const find = button('Find quotes', 'quote-revision-action', () => findTopicQuotes(filter, id));
+      find.setAttribute('aria-label', 'Find quotes for ' + names.get(id));
+      const actions = create('div', 'quote-revision-topic-actions');
+      summary.append(create('span', '', names.get(id)), progress);
+      actions.append(guidance, find);
+      row.append(summary, evidence, actions);
+      group.append(row);
+      return { candidates, target, progress, evidence, guidance, find };
+    });
+  }
+
+  function renderEvidence(list, entries) {
+    const items = entries.map(quote => {
+      const item = create('li', 'quote-revision-quote');
+      const copy = create('div');
+      const [act, scene] = quote.scene.split('.');
+      copy.append(
+        create('p', 'quote-revision-text', '“' + quote.title + '”'),
+        create('p', 'quote-revision-meta', speaker(quote) + ' · Act ' + act + ', scene ' + scene),
+        create('p', 'quote-revision-tags', tags(quote).join(' · ')),
+      );
+      const analysis = button('Analysis', 'quote-revision-action', () => openAnalysis(quote));
+      analysis.setAttribute('aria-label', 'Analysis of ' + quote.title);
+      item.append(copy, analysis);
+      return item;
+    });
+    list.replaceChildren(...items);
+    list.hidden = !items.length;
+  }
+
+  function updateRevision() {
+    const deck = ordered.filter(quote => saved.has(quote.id));
+    savedCount.textContent = deck.length ? ' (' + deck.length + ')' : '';
+    shortlistCount.textContent = String(deck.length);
+    shortlist.hidden = !deck.length;
+    review.disabled = !deck.length;
+    revisionEmpty.hidden = Boolean(deck.length);
+    renderEvidence(shortlistList, deck);
+
+    for (const topic of revisionTopics) {
+      const chosen = topic.candidates.filter(quote => saved.has(quote.id));
+      const scenes = new Set(chosen.map(quote => quote.scene));
+      const meetsTarget = chosen.length >= topic.target;
+      const hasOtherScene = topic.candidates.some(quote => !scenes.has(quote.scene));
+      topic.progress.textContent = chosen.length > topic.target
+        ? chosen.length + ' saved'
+        : chosen.length + '/' + topic.target + ' saved';
+      topic.progress.classList.toggle('met-target', meetsTarget);
+      topic.find.hidden = chosen.length === topic.candidates.length;
+      if (!chosen.length) {
+        topic.guidance.textContent = 'Start by saving evidence for this topic.';
+      } else {
+        const sceneCount = 'Evidence from ' + scenes.size + (scenes.size === 1 ? ' scene.' : ' scenes.');
+        const nextStep = scenes.size < 3 && hasOtherScene ? ' Try a quote from another scene.' : '';
+        topic.guidance.textContent = sceneCount + nextStep;
+      }
+      renderEvidence(topic.evidence, chosen);
+    }
+  }
+
   function updateSavedUI() {
-    review.textContent = saved.size ? 'Review saved ('+saved.size+')' : 'Review saved';
     list.querySelectorAll('.quote-bookmark').forEach(b=>{
       const selected=saved.has(b.dataset.quote);
       b.setAttribute('aria-pressed',String(selected));
@@ -62,6 +185,7 @@
     if (saved.has(q.id)) saved.delete(q.id); else saved.add(q.id);
     try{localStorage.setItem(storeKey,JSON.stringify([...saved]));}catch{}
     updateSavedUI();
+    updateRevision();
   }
   function analysisPoints(q,parent) {
     for(const [heading,notes] of q.analysisPoints||[]){
@@ -352,10 +476,38 @@
   search.addEventListener('input',render);
   character.addEventListener('change',render);
   theme.addEventListener('change',render);
+  for (const tab of viewTabs) {
+    tab.addEventListener('click', () => selectQuoteView(tab, { updateHash: true }));
+    tab.addEventListener('keydown', event => {
+      const destinations = {
+        ArrowLeft: tab === bankTab ? revisionTab : bankTab,
+        ArrowRight: tab === bankTab ? revisionTab : bankTab,
+        Home: bankTab,
+        End: revisionTab,
+      };
+      const next = destinations[event.key];
+      if (!next) return;
+      event.preventDefault();
+      selectQuoteView(next, { focus: true, updateHash: true });
+    });
+  }
   review.addEventListener('click',reviewSaved);
   document.querySelector('#quote-dialog-close').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
   dialog.addEventListener('close',()=>flashcardResize?.disconnect());
-  addEventListener("pageshow",()=>requestAnimationFrame(()=>{render();updateSavedUI();}));
-  render();updateSavedUI();
+  function refreshSaved() {
+    saved = readSaved(saved);
+    updateSavedUI();
+    updateRevision();
+  }
+  addEventListener('storage', event => {
+    if (event.key === storeKey || event.key === null) refreshSaved();
+  });
+  addEventListener('pageshow', event => {
+    if (event.persisted) refreshSaved();
+  });
+  addEventListener('hashchange', selectQuoteViewFromHash);
+  selectQuoteViewFromHash();
+  render();
+  updateRevision();
 })();

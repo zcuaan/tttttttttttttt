@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="target-tuition-courses.css?v=textbook-1">
-<link rel="stylesheet" href="macbeth-quotes.css?v=4">
+<link rel="stylesheet" href="macbeth-quotes.css?v=revision-1">
 </head>
 <body class="textbook course-page">
 <a class="skip" href="#main-content">Skip to main content</a>
@@ -68,14 +68,38 @@
       </div>
       <div class="quote-bank-band" id="quote-analysis">
         <div class="study-section-inner">
-          <div class="quote-bank-heading"><h2>QUOTE BANK</h2><button type="button" id="active-recall" class="saved-review">Review saved</button></div>
-          <div class="quote-filters" role="group" aria-label="Filter quotations">
-            <div class="quote-search-wrap"><label for="quote-search">Search</label><input id="quote-search" type="search" placeholder="Search quotations, characters or themes" autocomplete="off"></div>
-            <div><label for="quote-character">Character</label><select id="quote-character"><option value="">All characters</option></select></div>
-            <div><label for="quote-theme">Theme</label><select id="quote-theme"><option value="">All themes</option></select></div>
+          <div class="quote-view-tabs" role="tablist" aria-label="Quote views">
+            <button type="button" id="quote-bank-tab" role="tab" aria-controls="quote-bank-view" aria-selected="true">Quote Bank</button>
+            <button type="button" id="quote-revision-tab" role="tab" aria-controls="revision-quotes" aria-selected="false" tabindex="-1">My Revision Quotes<span id="quote-saved-count"></span></button>
           </div>
-          <div class="quote-bank-meta"><span id="quote-result-count" role="status" aria-live="polite"></span><span>Videos and model paragraphs in development</span></div>
-          <div id="quote-list" class="quote-list"><p class="quote-empty">Loading quotations…</p></div>
+          <div id="quote-bank-view" role="tabpanel" aria-labelledby="quote-bank-tab">
+            <div class="quote-filters" role="group" aria-label="Filter quotations">
+              <div class="quote-search-wrap"><label for="quote-search">Search</label><input id="quote-search" type="search" placeholder="Search quotations, characters or themes" autocomplete="off"></div>
+              <div><label for="quote-character">Character</label><select id="quote-character"><option value="">All characters</option></select></div>
+              <div><label for="quote-theme">Theme</label><select id="quote-theme"><option value="">All themes</option></select></div>
+            </div>
+            <div class="quote-bank-meta"><span id="quote-result-count" role="status" aria-live="polite"></span><span>Videos and model paragraphs in development</span></div>
+            <div id="quote-list" class="quote-list"><p class="quote-empty">Loading quotations…</p></div>
+          </div>
+          <div id="revision-quotes" role="tabpanel" aria-labelledby="quote-revision-tab" tabindex="0" hidden>
+            <div class="quote-revision-intro">
+              <p>Aim for four useful quotes per main topic, with evidence for three different points.</p>
+              <button type="button" id="active-recall" class="quote-revision-action" disabled>Practise active recall</button>
+            </div>
+            <p id="quote-revision-empty" class="quote-revision-empty">Bookmark quotes in the Quote Bank to build your shortlist.</p>
+            <details id="quote-shortlist" class="quote-revision-details quote-shortlist" hidden>
+              <summary><span>All saved quotes</span><span id="quote-shortlist-count" class="quote-revision-count"></span></summary>
+              <ul id="quote-shortlist-list" class="quote-revision-evidence"></ul>
+            </details>
+            <section class="quote-checklist" aria-labelledby="quote-revision-characters-heading">
+              <h2 id="quote-revision-characters-heading">Characters</h2>
+              <div id="quote-revision-characters"></div>
+            </section>
+            <section class="quote-checklist" aria-labelledby="quote-revision-themes-heading">
+              <h2 id="quote-revision-themes-heading">Themes</h2>
+              <div id="quote-revision-themes"></div>
+            </section>
+          </div>
         </div>
       </div>
     </section>
@@ -173,7 +197,7 @@ document.querySelector("#close").onclick=()=>dialog.close();document.querySelect
   function selectFromHash(){
     const hash=location.hash.slice(1);
     if(!hash)return;
-    const key=/^module-[1-6]$/.test(hash)?"learn":(["quote-analysis","active-recall"].includes(hash)?"quotes":hashes[hash]);
+    const key=/^module-[1-6]$/.test(hash)?"learn":(["quote-analysis","active-recall","revision-quotes"].includes(hash)?"quotes":hashes[hash]);
     if(key){selectTab(document.getElementById("tab-"+key));const target=document.getElementById(hash);if(target&&target.tagName==="DETAILS")target.open=true;}
   }
   tabs.forEach((tab,index)=>{
@@ -195,6 +219,6 @@ document.querySelector("#close").onclick=()=>dialog.close();document.querySelect
 </script>
 <script src="macbeth-quotes-data.js?v=1"></script>
 <script src="macbeth-flashcards.js?v=1"></script>
-<script src="macbeth-quotes.js?v=5"></script>
+<script src="macbeth-quotes.js?v=revision-1"></script>
 </body>
 </html>
