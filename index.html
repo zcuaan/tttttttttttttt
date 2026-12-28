@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#F7F9FC">
+<meta name="theme-color" content="#FAF8F4">
 <meta name="description" content="Explore GCSE English Literature and Science courses from Target Tuition Courses.">
 <title>Courses | Target Tuition Courses</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="target-tuition-courses.css?v=campus-6">
+<link rel="stylesheet" href="target-tuition-courses.css?v=textbook-1">
 </head>
-<body>
+<body class="textbook catalogue-page">
 <a class="skip" href="#main-content">Skip to main content</a>
 <div class="shell">
 <header class="site-header">
@@ -26,28 +26,31 @@
 <main class="workspace" id="main-content" tabindex="-1">
   <div class="workspace-inner">
     <header class="welcome catalogue-intro">
-      <h1>Courses</h1>
-      <p class="subtitle">Choose your course.</p>
+      <h1 class="retro-title"><span class="visually-hidden">Courses</span><svg class="title-art" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 105" aria-hidden="true" focusable="false"><text x="272" y="79" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="74" font-weight="900" letter-spacing="-4" fill="#C1533B" stroke="#C1533B" stroke-width="2.2" stroke-linejoin="round">COURSES</text><text x="275" y="74" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-size="74" font-weight="900" letter-spacing="-4" fill="#FAF8F4" stroke="#C1533B" stroke-width="1.7" stroke-linejoin="round">COURSES</text></svg></h1>
+      <p class="subtitle">GCSE revision with Target Tuition.</p>
+      <nav class="catalogue-filters" aria-label="Filter courses">
+        <button class="catalogue-filter" type="button" data-filter="all" aria-pressed="true">All courses</button>
+        <button class="catalogue-filter" type="button" data-filter="lit" aria-pressed="false">English Literature</button>
+        <button class="catalogue-filter" type="button" data-filter="science" aria-pressed="false">Science</button>
+      </nav>
     </header>
-    <section class="collection" id="lit-with-oli" aria-labelledby="lit-heading">
+    <section class="collection" id="lit-with-oli" aria-labelledby="lit-heading" data-subject="lit"><div class="section-inner">
       <div class="collection-heading">
-        <h2 id="lit-heading">Lit with Oli</h2>
+        <h2 id="lit-heading">LIT WITH OLI</h2>
         <p>GCSE English Literature</p>
       </div>
       <div class="course-grid visual-courses">
         <a class="course-card course-card-available" href="macbeth.html" aria-label="View Lit with Oli: Macbeth course">
           <div class="course-stage selected-course-stage"><img class="selected-course-icon" src="assets/course-icons/selected-v1/macbeth.jpg" alt="" width="600" height="600"></div>
           <div class="course-body">
-            <p class="course-type">Shakespeare</p>
             <h3>Macbeth</h3>
             <p class="course-author">William Shakespeare</p>
-            <div class="course-bottom"><span class="course-meta">6 modules</span><span class="course-action">View course</span></div>
+            <div class="course-bottom"><span class="course-action">View course</span></div>
           </div>
         </a>
         <article class="course-card course-card-planned">
           <div class="course-stage selected-course-stage"><img class="selected-course-icon" src="assets/course-icons/selected-v1/romeo-and-juliet.jpg" alt="" width="600" height="600" loading="lazy"></div>
           <div class="course-body">
-            <p class="course-type">Shakespeare</p>
             <h3>Romeo &amp; Juliet</h3>
             <p class="course-author">William Shakespeare</p>
             <div class="course-bottom"><span class="course-status">Coming soon</span></div>
@@ -56,7 +59,6 @@
         <article class="course-card course-card-planned">
           <div class="course-stage selected-course-stage"><img class="selected-course-icon" src="assets/course-icons/selected-v1/an-inspector-calls.jpg" alt="" width="600" height="600" loading="lazy"></div>
           <div class="course-body">
-            <p class="course-type">Modern drama</p>
             <h3>An Inspector Calls</h3>
             <p class="course-author">J. B. Priestley</p>
             <div class="course-bottom"><span class="course-status">Coming soon</span></div>
@@ -65,7 +67,6 @@
         <article class="course-card course-card-planned">
           <div class="course-stage selected-course-stage"><img class="selected-course-icon" src="assets/course-icons/selected-v1/a-christmas-carol.jpg" alt="" width="600" height="600" loading="lazy"></div>
           <div class="course-body">
-            <p class="course-type">19th-century novel</p>
             <h3>A Christmas Carol</h3>
             <p class="course-author">Charles Dickens</p>
             <div class="course-bottom"><span class="course-status">Coming soon</span></div>
@@ -74,7 +75,6 @@
         <article class="course-card course-card-planned">
           <div class="course-stage selected-course-stage"><img class="selected-course-icon" src="assets/course-icons/selected-v1/aqa-power-and-conflict.jpg" alt="" width="600" height="600" loading="lazy"></div>
           <div class="course-body">
-            <p class="course-type">Poetry</p>
             <h3>Power &amp; Conflict</h3>
             <p class="course-author">AQA poetry anthology</p>
             <div class="course-bottom"><span class="course-status">Coming soon</span></div>
@@ -83,7 +83,6 @@
         <article class="course-card course-card-planned">
           <div class="course-stage selected-course-stage"><img class="selected-course-icon" src="assets/course-icons/selected-v1/aqa-love-and-relationships.jpg" alt="" width="600" height="600" loading="lazy"></div>
           <div class="course-body">
-            <p class="course-type">Poetry</p>
             <h3>Love &amp; Relationships</h3>
             <p class="course-author">AQA poetry anthology</p>
             <div class="course-bottom"><span class="course-status">Coming soon</span></div>
@@ -91,42 +90,49 @@
         </article>
       </div>
       <p class="additional-planned">Also planned: <strong>Jekyll &amp; Hyde</strong></p>
+      </div>
     </section>
-    <section class="collection" id="science" aria-labelledby="science-heading">
-      <div class="collection-heading"><h2 id="science-heading">GCSE Science</h2><p>AQA</p></div>
+    <section class="collection" id="science" aria-labelledby="science-heading" data-subject="science"><div class="section-inner">
+      <div class="collection-heading"><h2 id="science-heading">GCSE SCIENCE</h2><p>AQA</p></div>
       <div class="course-grid visual-courses">
         <article class="course-card course-card-planned">
           <div class="course-stage selected-course-stage"><img class="selected-course-icon" src="assets/course-icons/selected-v1/aqa-biology.jpg" alt="" width="600" height="600" loading="lazy"></div>
           <div class="course-body">
-            <p class="course-type">GCSE Science</p>
             <h3>Biology</h3>
-            <p class="course-author">AQA</p>
             <div class="course-bottom"><span class="course-status">Coming soon</span></div>
           </div>
         </article>
         <article class="course-card course-card-planned">
           <div class="course-stage selected-course-stage"><img class="selected-course-icon" src="assets/course-icons/selected-v1/aqa-chemistry.jpg" alt="" width="600" height="600" loading="lazy"></div>
           <div class="course-body">
-            <p class="course-type">GCSE Science</p>
             <h3>Chemistry</h3>
-            <p class="course-author">AQA</p>
             <div class="course-bottom"><span class="course-status">Coming soon</span></div>
           </div>
         </article>
         <article class="course-card course-card-planned">
           <div class="course-stage selected-course-stage"><img class="selected-course-icon" src="assets/course-icons/selected-v1/aqa-physics.jpg" alt="" width="600" height="600" loading="lazy"></div>
           <div class="course-body">
-            <p class="course-type">GCSE Science</p>
             <h3>Physics</h3>
-            <p class="course-author">AQA</p>
             <div class="course-bottom"><span class="course-status">Coming soon</span></div>
           </div>
         </article>
+      </div>
       </div>
     </section>
     <footer class="footer">Target Tuition Courses</footer>
   </div>
 </main>
 </div>
+<script>
+(() => {
+ const buttons = [...document.querySelectorAll(".catalogue-filter")];
+ const sections = [...document.querySelectorAll(".collection[data-subject]")];
+ function setFilter(value) {
+  buttons.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.filter === value)));
+  sections.forEach(s => s.hidden = value !== "all" && s.dataset.subject !== value);
+ }
+ buttons.forEach(b => b.addEventListener("click", () => setFilter(b.dataset.filter)));
+})();
+</script>
 </body>
 </html>
