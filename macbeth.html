@@ -3,30 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#DFF2EF">
+<meta name="theme-color" content="#F7F7F3">
 <meta name="description" content="Explore the Macbeth course from Lit with Oli: characters, themes, Shakespeare's craft and exam technique.">
 <title>Lit with Oli: Macbeth | Target Tuition Courses</title>
-<link rel="stylesheet" href="target-tuition-courses.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="target-tuition-courses.css?v=campus-1">
 </head>
 <body>
 <a class="skip" href="#main-content">Skip to main content</a>
 <div class="shell">
-<aside class="sidebar" aria-label="Target Tuition Courses navigation">
-  <div class="sidebar-head">
+<header class="site-header">
+  <div class="site-header-inner">
     <a class="brand" href="index.html" aria-label="Target Tuition Courses home">
       <span class="brand-mark" aria-hidden="true">TT</span>
-      <span class="brand-copy"><span>Target Tuition</span><span>Courses</span></span>
+      <span class="brand-copy">target tuition <span>courses</span></span>
     </a>
-    <a class="mobile-courses" href="index.html">All courses</a>
+    <nav aria-label="Main navigation"><a class="all-courses" href="index.html">All courses</a></nav>
   </div>
-  <nav class="nav" aria-label="Courses">
-    <a class="nav-button" href="index.html">All courses</a>
-    <p class="nav-group-label">Lit with Oli</p>
-    <a class="nav-button" href="macbeth.html" aria-current="page"><span class="nav-indicator" aria-hidden="true"></span>Macbeth</a>
-    <div class="nav-button unavailable"><span class="nav-indicator red" aria-hidden="true"></span>An Inspector Calls <span class="nav-status">Soon</span></div>
-    <div class="nav-button unavailable"><span class="nav-indicator gold" aria-hidden="true"></span>A Christmas Carol <span class="nav-status">Soon</span></div>
-  </nav>
-</aside>
+</header>
 <main class="workspace" id="main-content" tabindex="-1">
   <div class="workspace-inner">
     <nav class="breadcrumb" aria-label="Breadcrumb">
@@ -38,50 +34,56 @@
       <div>
         <span class="series">Lit with Oli</span>
         <h1 id="course-title">Macbeth</h1>
-        <p class="subtitle">William Shakespeare · GCSE English Literature</p>
-        <p class="hero-meta"><span class="video-glyph" aria-hidden="true"></span>6 lessons<span class="meta-dot" aria-hidden="true"></span>4 topics</p>
+        <p class="subtitle">William Shakespeare</p>
+        <p class="hero-meta">6 lessons <span class="meta-dot" aria-hidden="true"></span> GCSE English Literature</p>
       </div>
       <span class="cover-art cover-macbeth" aria-hidden="true"></span>
     </header>
     <div class="course-tabs" role="tablist" aria-label="Macbeth study tools">
-      <button class="course-tab" id="tab-lessons" type="button" role="tab" aria-selected="true" aria-controls="panel-lessons" tabindex="0">Lessons</button>
-      <button class="course-tab" id="tab-constellation" type="button" role="tab" aria-selected="false" aria-controls="panel-constellation" tabindex="-1">Quote Constellation</button>
-      <button class="course-tab" id="tab-circuits" type="button" role="tab" aria-selected="false" aria-controls="panel-circuits" tabindex="-1">Paragraph Circuits</button>
-      <button class="course-tab" id="tab-engine" type="button" role="tab" aria-selected="false" aria-controls="panel-engine" tabindex="-1">Paragraph Engine</button>
-      <button class="course-tab" id="tab-writing-lab" type="button" role="tab" aria-selected="false" aria-controls="panel-writing-lab" tabindex="-1">Writing Lab</button>
-      <button class="course-tab" id="tab-exam-bank" type="button" role="tab" aria-selected="false" aria-controls="panel-exam-bank" tabindex="-1">Exam Question Bank</button>
+      <button class="course-tab" id="tab-learn" type="button" role="tab" aria-selected="true" aria-controls="panel-learn" tabindex="0">Learn</button>
+      <button class="course-tab" id="tab-quotes" type="button" role="tab" aria-selected="false" aria-controls="panel-quotes" tabindex="-1">Quotes</button>
+      <button class="course-tab" id="tab-practise" type="button" role="tab" aria-selected="false" aria-controls="panel-practise" tabindex="-1">Practise</button>
     </div>
-    <section class="course-panel" id="panel-lessons" role="tabpanel" aria-labelledby="tab-lessons" tabindex="0">
-    <div class="heading-row"><h2>Lessons</h2><span class="count" id="count" role="status">6 lessons</span></div>
-<div class="filters" role="group" aria-label="Filter lessons by topic">
-<button class="filter" data-filter="all" aria-pressed="true">All lessons</button>
-<button class="filter" data-filter="Characters" aria-pressed="false">Characters</button>
-<button class="filter" data-filter="Themes" aria-pressed="false">Themes</button>
-<button class="filter" data-filter="Shakespeare's craft" aria-pressed="false">Shakespeare's craft</button>
-<button class="filter" data-filter="Exam technique" aria-pressed="false">Exam technique</button>
-</div>
-<div class="lesson-list" id="lesson-list"></div>
-<p class="empty" id="empty" hidden>No lessons in this category yet.</p>
+    <section class="course-panel" id="panel-learn" role="tabpanel" aria-labelledby="tab-learn" tabindex="0">
+      <div id="featured-lesson" class="featured-lesson" aria-labelledby="featured-title"></div>
+      <div class="course-progress" aria-label="Course progress">
+        <div class="progress-copy"><span>Course progress</span><span id="progress-text">0 of 6 lessons completed</span></div>
+        <progress id="course-progress" max="6" value="0" aria-labelledby="progress-text">0 of 6</progress>
+        <p class="progress-note">Progress tracking will begin when the lesson videos are available.</p>
+      </div>
+      <div class="heading-row"><h2>Up next</h2><span class="count" id="count">5 lessons</span></div>
+      <div class="lesson-list" id="lesson-list"></div>
+      <noscript><p class="empty">Enable JavaScript to preview the lessons.</p></noscript>
     </section>
-    <section class="course-panel tool-panel" id="panel-constellation" role="tabpanel" aria-labelledby="tab-constellation" tabindex="0" hidden>
-      <h2>Quote Constellation</h2>
-      <p class="tool-status">Coming soon.</p>
+    <section class="course-panel tools-section" id="panel-quotes" role="tabpanel" aria-labelledby="tab-quotes" tabindex="0" hidden>
+      <h2>Quote revision</h2>
+      <div class="tool-list">
+        <details class="tool-card" id="quote-constellation">
+          <summary><span class="tool-copy"><span class="tool-title">Quote Constellation</span><span class="tool-desc">Explore connections between key quotations, characters and themes.</span></span><span class="tool-status">Coming soon</span><span class="tool-arrow" aria-hidden="true">›</span></summary>
+          <div class="tool-detail"><p>Quote Constellation is not available yet.</p></div>
+        </details>
+      </div>
     </section>
-    <section class="course-panel tool-panel" id="panel-circuits" role="tabpanel" aria-labelledby="tab-circuits" tabindex="0" hidden>
-      <h2>Paragraph Circuits</h2>
-      <p class="tool-status">Coming soon.</p>
-    </section>
-    <section class="course-panel tool-panel" id="panel-engine" role="tabpanel" aria-labelledby="tab-engine" tabindex="0" hidden>
-      <h2>Paragraph Engine</h2>
-      <p class="tool-status">Coming soon.</p>
-    </section>
-    <section class="course-panel tool-panel" id="panel-writing-lab" role="tabpanel" aria-labelledby="tab-writing-lab" tabindex="0" hidden>
-      <h2>Writing Lab</h2>
-      <p class="tool-status">Coming soon.</p>
-    </section>
-    <section class="course-panel tool-panel" id="panel-exam-bank" role="tabpanel" aria-labelledby="tab-exam-bank" tabindex="0" hidden>
-      <h2>Exam Question Bank</h2>
-      <p class="tool-status">Coming soon.</p>
+    <section class="course-panel tools-section" id="panel-practise" role="tabpanel" aria-labelledby="tab-practise" tabindex="0" hidden>
+      <h2>Practise your writing</h2>
+      <div class="tool-list">
+        <details class="tool-card" id="paragraph-circuits">
+          <summary><span class="tool-copy"><span class="tool-title">Paragraph Circuits</span><span class="tool-desc">Practise the skills that make an analytical paragraph work.</span></span><span class="tool-status">Coming soon</span><span class="tool-arrow" aria-hidden="true">›</span></summary>
+          <div class="tool-detail"><p>Paragraph Circuits is not available yet.</p></div>
+        </details>
+        <details class="tool-card" id="paragraph-engine">
+          <summary><span class="tool-copy"><span class="tool-title">Paragraph Engine</span><span class="tool-desc">Build stronger paragraphs from ideas and evidence.</span></span><span class="tool-status">Coming soon</span><span class="tool-arrow" aria-hidden="true">›</span></summary>
+          <div class="tool-detail"><p>Paragraph Engine is not available yet.</p></div>
+        </details>
+        <details class="tool-card" id="writing-lab">
+          <summary><span class="tool-copy"><span class="tool-title">Writing Lab</span><span class="tool-desc">Develop and refine your Macbeth essay writing.</span></span><span class="tool-status">Coming soon</span><span class="tool-arrow" aria-hidden="true">›</span></summary>
+          <div class="tool-detail"><p>Writing Lab is not available yet.</p></div>
+        </details>
+        <details class="tool-card" id="exam-question-bank">
+          <summary><span class="tool-copy"><span class="tool-title">Exam Question Bank</span><span class="tool-desc">Put your knowledge into practice with exam-style questions.</span></span><span class="tool-status">Coming soon</span><span class="tool-arrow" aria-hidden="true">›</span></summary>
+          <div class="tool-detail"><p>The Exam Question Bank is not available yet.</p></div>
+        </details>
+      </div>
     </section>
     <footer class="footer">Target Tuition Courses</footer>
   </div>
@@ -103,46 +105,76 @@ const LESSONS=[
 ];
 const list=document.querySelector("#lesson-list"),dialog=document.querySelector("#lesson-dialog"),count=document.querySelector("#count");
 function el(tag,cls,text){const node=document.createElement(tag);node.className=cls;if(text)node.textContent=text;return node}
-for(const lesson of LESSONS){
- const row=el("button","lesson");row.type="button";row.dataset.category=lesson.category;row.setAttribute("aria-label","Preview "+lesson.title);
- const img=el("img","thumb");img.src=lesson.art;img.alt="";img.width=92;img.height=92;
- const copy=el("span","lesson-copy");copy.append(el("span","lesson-category",lesson.category),el("span","lesson-title",lesson.title),el("span","lesson-desc",lesson.desc));
- const play=el("span","play");play.setAttribute("aria-hidden","true");
- row.append(img,copy,play);list.append(row);
- row.addEventListener("click",()=>{document.querySelector("#modal-art").src=lesson.art;document.querySelector("#modal-category").textContent=lesson.category;document.querySelector("#modal-title").textContent=lesson.title;document.querySelector("#modal-desc").textContent=lesson.desc;dialog.showModal()});
+function artwork(lesson,cls){const img=el("img",cls);img.src=lesson.art;img.alt="";img.width=92;img.height=92;return img}
+function openLesson(lesson){
+ document.querySelector("#modal-art").src=lesson.art;
+ document.querySelector("#modal-category").textContent=lesson.category;
+ document.querySelector("#modal-title").textContent=lesson.title;
+ document.querySelector("#modal-desc").textContent=lesson.desc;
+ dialog.showModal();
 }
-document.querySelectorAll(".filter").forEach(button=>button.addEventListener("click",()=>{
- document.querySelectorAll(".filter").forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
- let n=0;for(const row of list.children){row.hidden=button.dataset.filter!=="all"&&row.dataset.category!==button.dataset.filter;if(!row.hidden)n++}
- count.textContent=n+" "+(n===1?"lesson":"lessons");document.querySelector("#empty").hidden=n!==0;
-}));
+const first=LESSONS[0],featured=document.querySelector("#featured-lesson");
+const featureLayout=el("div","featured-top");
+const featureCopy=el("div","featured-copy");
+const title=el("h2","featured-title",first.title);title.id="featured-title";
+featureCopy.append(el("p","featured-label","Start here · Lesson 1"),title,el("p","featured-desc",first.desc));
+featureLayout.append(artwork(first,"featured-art"),featureCopy);
+const featureAction=el("div","featured-action");
+const preview=el("button","primary-button","Preview lesson");preview.type="button";preview.addEventListener("click",()=>openLesson(first));
+featureAction.append(el("span","feature-status","Video coming soon"),preview);
+featured.append(featureLayout,featureAction);
+for(const [index,lesson] of LESSONS.entries()){
+ if(index===0)continue;
+ const row=el("button","lesson");row.type="button";row.dataset.category=lesson.category;row.setAttribute("aria-label","Preview lesson "+(index+1)+": "+lesson.title);
+ const copy=el("span","lesson-copy");
+ copy.append(el("span","lesson-category","Lesson "+(index+1)+" · "+lesson.category),el("span","lesson-title",lesson.title),el("span","lesson-desc",lesson.desc));
+ const arrow=el("span","lesson-arrow","›");arrow.setAttribute("aria-hidden","true");
+ row.append(artwork(lesson,"thumb"),copy,arrow);list.append(row);
+ row.addEventListener("click",()=>openLesson(lesson));
+}
+count.textContent=(LESSONS.length-1)+" lessons";
+document.querySelector("#course-progress").max=LESSONS.length;
+document.querySelector("#progress-text").textContent="0 of "+LESSONS.length+" lessons completed";
 document.querySelector("#close").onclick=()=>dialog.close();document.querySelector("#back").onclick=()=>dialog.close();dialog.addEventListener("click",e=>{if(e.target===dialog)dialog.close()});
 </script>
 <script>
 (() => {
-  const tabs = Array.from(document.querySelectorAll('.course-tab'));
-  function selectTab(selected, focus = false) {
-    tabs.forEach(tab => {
-      const active = tab === selected;
-      tab.setAttribute('aria-selected', String(active));
-      tab.tabIndex = active ? 0 : -1;
-      document.getElementById(tab.getAttribute('aria-controls')).hidden = !active;
+  const tabs=Array.from(document.querySelectorAll(".course-tab"));
+  const hashes={learn:"learn",lessons:"learn",quotes:"quotes",constellation:"quotes","quote-constellation":"quotes",practise:"practise",circuits:"practise","paragraph-circuits":"practise",engine:"practise","paragraph-engine":"practise","writing-lab":"practise","exam-bank":"practise","exam-question-bank":"practise"};
+  function selectTab(selected,focus=false,updateURL=false){
+    tabs.forEach(tab=>{
+      const active=tab===selected;
+      tab.setAttribute("aria-selected",String(active));
+      tab.tabIndex=active?0:-1;
+      document.getElementById(tab.getAttribute("aria-controls")).hidden=!active;
     });
-    if (focus) selected.focus();
+    if(updateURL){
+      const hash="#"+selected.id.slice(4);
+      if(location.hash!==hash)history.replaceState(null,"",hash);
+    }
+    if(focus)selected.focus();
   }
-  tabs.forEach((tab, index) => {
-    tab.addEventListener('click', () => selectTab(tab));
-    tab.addEventListener('keydown', event => {
+  function selectFromHash(){
+    const hash=location.hash.slice(1);
+    if(!hash)return;
+    const key=hashes[hash];
+    if(key){selectTab(document.getElementById("tab-"+key));const target=document.getElementById(hash);if(target&&target.tagName==="DETAILS")target.open=true;}
+  }
+  tabs.forEach((tab,index)=>{
+    tab.addEventListener("click",()=>selectTab(tab,false,true));
+    tab.addEventListener("keydown",event=>{
       let next;
-      if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-      else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
-      else if (event.key === 'Home') next = 0;
-      else if (event.key === 'End') next = tabs.length - 1;
+      if(event.key==="ArrowRight")next=(index+1)%tabs.length;
+      else if(event.key==="ArrowLeft")next=(index-1+tabs.length)%tabs.length;
+      else if(event.key==="Home")next=0;
+      else if(event.key==="End")next=tabs.length-1;
       else return;
       event.preventDefault();
-      selectTab(tabs[next], true);
+      selectTab(tabs[next],true,true);
     });
   });
+  selectFromHash();
+  addEventListener("hashchange",selectFromHash);
 })();
 </script>
 </body>
