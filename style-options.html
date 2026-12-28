@@ -6,7 +6,7 @@
 *{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f5f6f8;color:#1e2632;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
 button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #1672ce;outline-offset:3px}
 .page{max-width:1600px;margin:auto;padding:30px 25px 48px}.intro{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:25px}.intro h1{font-size:27px;letter-spacing:-.045em;margin:0 0 5px}.intro p{margin:0;font-size:14px;color:#67737f}.selection{font-size:13px;font-weight:650;color:#21618e;white-space:nowrap}
-.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.option{min-width:0}
+.options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.option{min-width:0}
 .option-heading{display:flex;align-items:start;justify-content:space-between;margin:0 0 10px;gap:8px}.option-heading strong{font-size:15px;letter-spacing:-.02em;display:block}.option-heading p{font-size:12px;color:#657180;margin:4px 0 0}.choose{border:1px solid #d6dce4;background:white;border-radius:7px;color:#273442;min-height:33px;padding:7px 10px;font-size:12px;font-weight:700;white-space:nowrap}.choose:hover{background:#edf3f8}.choose[aria-pressed=true]{background:#17364c;color:white;border-color:#17364c}
 .option.selected .mock{outline:3px solid #2277aa;outline-offset:3px}
 .mock{
@@ -54,11 +54,25 @@ button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #1672c
 .retro .cover{border-radius:8px}
 .retro .mock-header{border-bottom-color:#C3C9AE}
 
-@media(max-width:1120px){.options{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.vintage{--bg:#F5E9D6;--header:#F5E9D6;--ink:#59392F;--muted:#79554A;--hero:#F9EBD7;--hero-ink:#A23C25;--hero-muted:#8B402D;--card:#FCF1E0;--accent:#AE3D25;--accent-ink:#FFF6E7;--tab:#F8ECD8;--tab-active:#EBC6B9;--tab-ink:#703A2C;--border:#DDB29E;--radius:10px;--title-font:"Fredoka",Inter,sans-serif;--title-weight:700}
+.vintage .hero{border:1px solid #BC694E;position:relative;isolation:isolate;overflow:hidden}
+.vintage .hero::before{content:"";position:absolute;z-index:-1;width:108px;height:108px;border-radius:50%;background:#EDC28E;right:15px;bottom:-53px}
+.vintage .hero::after{content:"";position:absolute;z-index:-1;width:45px;height:45px;border-radius:50%;background:#EAC6BD;right:62px;top:-20px}
+.vintage .hero h2{font-size:35px;letter-spacing:-.035em;color:#A23C25}
+.vintage .hero-series{font-weight:750}
+.vintage .brand-dot{border-color:#AE3D25}
+.vintage .feature-label{color:#A23C25}
+.vintage .tab.active{border-color:#C87860;color:#733427}
+.vintage .feature,.vintage .next-lesson{border-color:#D5A28D}
+.vintage .cta{border-radius:7px}
+.vintage .cover{border:1px solid #BD7D60}
+
+@media(max-width:1390px){.options{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:660px){.page{padding:19px 12px 30px}.intro{display:block;margin-bottom:20px}.intro h1{font-size:23px}.selection{margin-top:8px}.options{grid-template-columns:minmax(0,1fr);gap:24px}.option-heading{margin-bottom:9px}}
 </style></head>
 <body><main class="page">
-<div class="intro"><div><h1>Choose a website style</h1><p>Same Macbeth dashboard, three shortlisted visual styles.</p></div><div id="selection" class="selection" role="status">Select your favourite.</div></div>
+<div class="intro"><div><h1>Choose a website style</h1><p>Same Macbeth dashboard, four shortlisted visual styles.</p></div><div id="selection" class="selection" role="status">Select your favourite.</div></div>
 <div class="options"><section class="option" id="option-4">
 <div class="option-heading"><div><strong>4. Literary modern</strong><p>Ivory · forest ink · muted burgundy</p></div><button type="button" class="choose" data-number="4" data-name="Literary modern" aria-pressed="false">Choose 4</button></div>
 <div class="mock literary" aria-label="Literary modern dashboard mock-up">
@@ -84,6 +98,17 @@ button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #1672c
 <section class="option" id="option-6">
 <div class="option-heading"><div><strong>6. Retro coastal</strong><p>Butter cream · seafoam · dusty pink</p></div><button type="button" class="choose" data-number="6" data-name="Retro coastal" aria-pressed="false">Choose 6</button></div>
 <div class="mock retro" aria-label="Retro coastal dashboard mock-up">
+<div class="mock-header"><span class="mock-brand"><span class="brand-dot" aria-hidden="true"></span>target tuition courses</span><span class="mock-home">All courses</span></div>
+<div class="mock-body"><div class="breadcrumb">Courses / Lit with Oli / Macbeth</div>
+<div class="hero"><div><div class="hero-series">Lit with Oli</div><h2>Macbeth</h2><p>GCSE English Literature</p></div><div class="cover" aria-hidden="true"></div></div>
+<div class="tabs"><span class="tab active">Learn</span><span class="tab">Quotes</span><span class="tab">Practise</span></div>
+<div class="feature"><div class="feature-top"><span class="lesson-art" aria-hidden="true"></span><div class="feature-text"><div class="feature-label">Start here</div><div class="feature-title">Why does Macbeth become a tyrant?</div></div></div><span class="cta">Start lesson&nbsp; ›</span></div>
+<div class="progress"><div class="progress-copy"><span>Course progress</span><span>0 of 6 lessons</span></div><div class="progress-track"></div></div>
+<h3 class="up-next">Up next</h3><div class="next-lesson"><span class="next-art" aria-hidden="true"></span><span>Is Macbeth controlled by fate?</span><span class="arrow" aria-hidden="true">›</span></div>
+</div></div></section>
+<section class="option" id="option-7">
+<div class="option-heading"><div><strong>7. Vintage peach</strong><p>Warm cream · burnt orange · soft peach</p></div><button type="button" class="choose" data-number="7" data-name="Vintage peach" aria-pressed="false">Choose 7</button></div>
+<div class="mock vintage" aria-label="Vintage peach dashboard mock-up">
 <div class="mock-header"><span class="mock-brand"><span class="brand-dot" aria-hidden="true"></span>target tuition courses</span><span class="mock-home">All courses</span></div>
 <div class="mock-body"><div class="breadcrumb">Courses / Lit with Oli / Macbeth</div>
 <div class="hero"><div><div class="hero-series">Lit with Oli</div><h2>Macbeth</h2><p>GCSE English Literature</p></div><div class="cover" aria-hidden="true"></div></div>
