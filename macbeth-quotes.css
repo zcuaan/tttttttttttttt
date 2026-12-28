@@ -60,6 +60,8 @@
 .quote-actions button,.quote-actions a{display:inline-flex;align-items:center;gap:5px;font-size:.78rem;font-weight:650;background:transparent;border:1px solid var(--outline);border-radius:6px;padding:7px 10px;line-height:1.2;min-height:33px;color:var(--brown);text-decoration:none}
 .quote-actions .analysis-button{background:var(--brown);border-color:var(--brown);border-bottom:2px solid var(--brown-dark);color:var(--cream);font-weight:700}
 .quote-actions .analysis-button:hover{background:var(--brown-dark)}
+.quote-actions .quote-model-button:not(:disabled),.quote-dialog .quote-secondary.quote-model-button{background:var(--paper);border-color:var(--brown);color:var(--brown-dark);font-weight:700}
+.quote-actions .quote-model-button:hover:not(:disabled),.quote-dialog .quote-secondary.quote-model-button:hover{background:var(--cream);border-color:var(--brown-dark)}
 .quote-actions button:disabled{color:#6E7377;border-color:#E3E5E5;background:#F8F8F7;cursor:default;opacity:1}
 .quote-bookmark{border:1px solid var(--outline);border-radius:6px;color:var(--blue);background:var(--paper);padding:6px;display:grid;place-items:center;width:35px;height:35px}
 .quote-bookmark .bookmark-shape{width:13px;height:17px;display:block;border:1.6px solid currentColor;border-radius:2px 2px 0 0;clip-path:polygon(0 0,100% 0,100% 100%,50% 77%,0 100%);background:linear-gradient(140deg,transparent 65%,currentColor 65%,currentColor 70%,transparent 70%) bottom left/50% 45% no-repeat,linear-gradient(40deg,transparent 65%,currentColor 65%,currentColor 70%,transparent 70%) bottom right/50% 45% no-repeat}
@@ -79,10 +81,12 @@
 .quote-dialog .quote-secondary{background:var(--paper);border:1px solid var(--outline);border-radius:6px;color:var(--blue);font:inherit;font-size:.8rem;font-weight:700;padding:9px 12px}
 .quote-dialog .primary-button{padding:9px 13px}
 .quote-dialog .recall-prompt{font-size:1rem;font-weight:750;color:var(--ink);margin:14px 0}
-.quote-model-question{margin:0 0 16px;padding:11px 14px;border-left:3px solid var(--blue);background:var(--blue-pale)}
-.quote-model-question h3{margin:0 0 4px;font-size:.75rem;font-weight:750;color:var(--blue)}
+.quote-dialog-model h2{white-space:pre-line}
+.quote-model-question{margin:0 0 16px;padding:11px 14px;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:6px;background:var(--canvas)}
+.quote-model-question h3{margin:0 0 4px;font-size:.72rem;font-weight:800;letter-spacing:.035em;text-transform:uppercase;color:var(--brown)}
 .quote-model-question p{margin:0;font-size:.93rem;font-weight:650;line-height:1.45;color:var(--ink)}
-.quote-model-answer{margin:16px 0 0;font-size:.95rem;line-height:1.67;color:var(--ink)}
+.quote-model-answer{margin:18px 0 0;font-size:.95rem;line-height:1.72}
+.quote-dialog .quote-model-answer p{margin:0;color:var(--ink);font-size:inherit;line-height:inherit}
 @media(max-width:700px){
  .quote-map-band{padding:18px 16px}.quote-map-card{gap:11px;padding:13px}.quote-map-card .map-icon{width:43px;height:43px}.quote-map-card .map-icon .study-icon{transform:scale(1.35)}.quote-map-copy h2{font-size:1rem}.quote-map-copy p{font-size:.75rem}.quote-map-card .primary-button{font-size:.74rem;min-height:35px;padding:8px 9px}
  .quote-bank-band{padding:24px 16px 30px}.quote-filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}.quote-search-wrap{grid-column:1/-1}.quote-row{padding:14px 11px;gap:8px}.quote-row h3{font-size:.94rem}.quote-actions{gap:5px}.quote-actions button,.quote-actions a{font-size:.72rem;padding:7px 8px}.quote-bank-meta{font-size:.72rem}.quote-dialog .modal-inner{padding:22px 16px}
@@ -101,6 +105,11 @@
 .quote-grade-option:hover span{background:var(--blue-pale)}
 .quote-grade-option input:checked + span{background:var(--blue);color:var(--paper)}
 .quote-grade-option input:focus-visible + span{outline:2px solid var(--blue);outline-offset:2px}
+.quote-dialog-model .quote-grade-options{gap:0;padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0}
+.quote-dialog-model .quote-grade-option span{border-radius:4px 4px 0 0;border-bottom:3px solid transparent;color:var(--brown)}
+.quote-dialog-model .quote-grade-option:hover span{background:var(--canvas)}
+.quote-dialog-model .quote-grade-option input:checked + span{background:var(--canvas);border-bottom-color:var(--red);color:var(--brown-dark)}
+.quote-dialog-model .quote-grade-option input:focus-visible + span{outline-color:var(--brown);outline-offset:-2px}
 .quote-flashcard{container-type:inline-size;margin:0}
 .quote-flashcard-context{margin:13px 0 0;color:var(--muted);font-size:.8rem;line-height:1.45}
 .quote-flashcard-diagram{display:grid;gap:clamp(28px,4.8cqw,38px);position:relative;padding:19px 0 0}

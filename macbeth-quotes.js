@@ -400,7 +400,7 @@
   }
 
   function dialogIntro(kind,title,meta){
-    dialog.classList.remove('quote-dialog-graded');
+    dialog.classList.remove('quote-dialog-graded', 'quote-dialog-model');
     detail.replaceChildren();
     detail.append(create('p','quote-dialog-kind',kind),create('h2','',title),create('p','quote-dialog-meta',meta));
   }
@@ -412,6 +412,7 @@
     const flashcardData = typeof macbethFlashcards === 'undefined' ? undefined : macbethFlashcards[q.id];
     let card;
     if (q.id === 'flower' || flashcardData) {
+      dialog.classList.remove('quote-dialog-model');
       dialog.classList.add('quote-dialog-graded');
       detail.replaceChildren(create('p', 'quote-dialog-kind', 'Quote analysis'));
       card = gradedAnalysis(q, meta, flashcardData);
@@ -425,7 +426,7 @@
     });
     actions.append(saveButton);
     if (models[q.id] || q.paragraph) {
-      actions.append(button('See model paragraph', 'quote-secondary', () =>
+      actions.append(button('See model paragraph', 'quote-secondary quote-model-button', () =>
         openParagraph(q, Number(card?.dataset.grade ?? 5))));
     }
     detail.append(actions);
@@ -436,7 +437,8 @@
     if (!model && !q.paragraph) return;
     const wasOpen = dialog.open;
     flashcardResize?.disconnect();
-    dialogIntro('Model paragraph','“'+q.title+'”',speaker(q)+' · '+tags(q).join(' · '));
+    dialogIntro('Model paragraph','“'+q.title.replaceAll(' / ', '\n')+'”',speaker(q)+' · '+tags(q).join(' · '));
+    dialog.classList.add('quote-dialog-model');
     let gradeControl;
     if (model) {
       const question = create('div', 'quote-model-question');
@@ -481,7 +483,7 @@
         const video=create('a','','Video');video.href=q.videoUrl;actions.append(video);
       }else{const video=button('Video','');video.disabled=true;video.title='Video in development';actions.append(video);}
       actions.append(button('Analysis','analysis-button',()=>openAnalysis(q)));
-      const paragraph=button('Model paragraph','',()=>openParagraph(q));
+      const paragraph=button('Model paragraph','quote-model-button',()=>openParagraph(q));
       paragraph.disabled = !models[q.id] && !q.paragraph;
       if (paragraph.disabled) paragraph.title = 'Model paragraph in development';
       actions.append(paragraph);
