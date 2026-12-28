@@ -24,6 +24,7 @@
   const speaker = q => q.speakerName || characterNames.get(q.speaker) || q.speaker;
   const tags = q => q.tags.map(t => themeNames.get(t)||t);
   const sceneLabel = q => {
+    if (q.id === 'butcher') return 'Act 5, final scene';
     const [act, scene] = q.scene.split('.');
     return 'Act ' + act + ', scene ' + scene;
   };
@@ -241,7 +242,7 @@
       ],
       bottom: [
         ['but', 'Plosive b sounds', ['The sharp /b/ in “But be” cuts through the softer /l/.', 'The sound shifts from an inviting welcome to a threat.']],
-        ['serpent', 'Biblical imagery', ['The serpent may recall the snake that tempts Eve.', 'Lady Macbeth urges Macbeth to play the serpent while tempting him to kill Duncan.']],
+        ['serpent', 'Biblical imagery', ['The serpent may recall the snake that tempts Eve to eat the forbidden fruit in Genesis.', 'Lady Macbeth urges Macbeth to play the serpent while tempting him to kill Duncan.']],
         ['under', 'Hospitality as cover', ['“Under’t” → flower hides serpent. Welcome hides the murder plot.', 'Later, Macbeth weighs up killing Duncan. He knows that “as his host”, he should protect him.', 'Macbeth uses the trust Duncan puts in a host to hide the danger.']],
       ],
     },
@@ -442,6 +443,7 @@
     }
     detail.append(actions);
     openDialog();
+    dialog.scrollTop = 0;
   }
   function openParagraph(q, initialGrade = 5) {
     const model = models[q.id];
@@ -478,7 +480,7 @@
     const rows=ordered.filter(q=>{
       if(character.value&&!characterIds(q).includes(character.value))return false;
       if(theme.value&&!q.tags.includes(theme.value))return false;
-      const haystack=normalize([q.title,speaker(q),...characterIds(q).map(id=>characterNames.get(id)),...tags(q),...q.tags.map(id=>aliases[id]||'')].join(' '));
+      const haystack=normalize([q.title,q.searchText,speaker(q),...characterIds(q).map(id=>characterNames.get(id)),...tags(q),...q.tags.map(id=>aliases[id]||'')].join(' '));
       return tokens.every(token=>haystack.includes(token));
     });
     count.textContent=rows.length+' of '+quotes.length+' quotations';
@@ -512,21 +514,43 @@
     function show(){
       const q=deck[index];
       dialogIntro('Active recall · '+(index+1)+' of '+deck.length,'Recall the quotation',quoteMeta(q));
-      const words=q.title.trim().split(/\s+/);
-      const hint=words.slice(0,words.length>5?2:1).join(' ');
-      detail.append(create('p','recall-prompt', q.recallPrompt || '“'+hint+' …”'));
-      const answer=create('div','');answer.hidden=true;
-      answer.append(create('h2','','“'+q.title+'”'));analysisPoints(q,answer);detail.append(answer);
-      const controls=create('div','quote-dialog-actions');
-      const reveal=button('Reveal quotation & analysis','primary-button',()=>{
-        answer.hidden=false;reveal.hidden=true;next.hidden=false;
+      const prompt = create('p', 'recall-prompt', q.recallPrompt);
+      prompt.id = 'quote-recall-prompt';
+      detail.append(prompt);
+
+      const answer = create('div', '');
+      answer.hidden = true;
+      const heading = create('h2', 'quote-recall-answer', '“' + q.title.replaceAll(' / ', '\n') + '”');
+      heading.tabIndex = -1;
+      answer.append(heading);
+      analysisPoints(q, answer);
+      detail.append(answer);
+
+      const controls = create('div', 'quote-dialog-actions');
+      const reveal = button('Reveal quotation & analysis', 'primary-button', () => {
+        answer.hidden = false;
+        reveal.hidden = true;
+        next.hidden = false;
+        heading.focus();
       });
-      const next=button(index===deck.length-1?'Finish':'Next quotation','primary-button',()=>{
-        index++;if(index>=deck.length){dialog.close();return;}show();
-      }); next.hidden=true;
-      controls.append(reveal,next);detail.append(controls);
+      reveal.setAttribute('aria-describedby', prompt.id);
+      const next = button(index === deck.length - 1 ? 'Finish' : 'Next quotation', 'primary-button', () => {
+        index++;
+        if (index === deck.length) {
+          dialog.close();
+          return;
+        }
+        show().focus();
+      });
+      next.hidden = true;
+      controls.append(reveal, next);
+      detail.append(controls);
+      return reveal;
     }
-    show();openDialog();
+
+    const reveal = show();
+    openDialog();
+    reveal.focus();
   }
   search.addEventListener('input',render);
   character.addEventListener('change',render);
