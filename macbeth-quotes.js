@@ -155,5 +155,6 @@
   review.addEventListener('click',reviewSaved);
   document.querySelector('#quote-dialog-close').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+  addEventListener("pageshow",()=>requestAnimationFrame(()=>{render();updateSavedUI();}));
   render();updateSavedUI();
 })();
