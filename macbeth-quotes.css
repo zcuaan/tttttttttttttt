@@ -81,7 +81,7 @@
 .quote-dialog .quote-secondary{background:var(--paper);border:1px solid var(--outline);border-radius:6px;color:var(--blue);font:inherit;font-size:.8rem;font-weight:700;padding:9px 12px}
 .quote-dialog .primary-button{padding:9px 13px}
 .quote-dialog .recall-prompt{font-size:1rem;font-weight:750;color:var(--ink);margin:14px 0}
-.quote-dialog-model h2{white-space:pre-line}
+.quote-dialog-model h2,.quote-dialog .quote-recall-answer{white-space:pre-line}
 .quote-model-question{margin:0 0 16px;padding:11px 14px;border:1px solid var(--line);border-left:3px solid var(--red);border-radius:6px;background:var(--canvas)}
 .quote-model-question h3{margin:0 0 4px;font-size:.72rem;font-weight:800;letter-spacing:.035em;text-transform:uppercase;color:var(--brown)}
 .quote-model-question p{margin:0;font-size:.93rem;font-weight:650;line-height:1.45;color:var(--ink)}

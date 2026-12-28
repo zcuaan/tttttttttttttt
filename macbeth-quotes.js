@@ -11,11 +11,24 @@
     fair:['macbeth'], water:['macbeth'], neptune:['lady'], sleep:['lady'],
     fears:['banquo'], scorpions:['lady','banquo'], 'blood-blood':['banquo'],
     'apparition-line':['macbeth','witches'], wren:['macduff','son'], bleed:['malcolm'],
-    spot:['doctor','gentlewoman'], shadow:['lady'], butcher:['macbeth','lady']
+    spot:['doctor','gentlewoman'], shadow:['lady'], butcher:['macbeth','lady'],
+    cannons:['macbeth','banquo','duncan'], 'milk-kindness':['macbeth'],
+    'boneless-gums':['macbeth'], 'dagger-vision':['duncan'], 'amen-throat':['lady','duncan'],
+    'mousing-owl':['ross','duncan'], 'rugged-looks':['macbeth'], 'cabined-cribbed':['fleance','banquo'],
+    'fled-worm':['banquo','fleance'], 'banquet-look':['lady','banquo'], 'fatal-end':['witches','macbeth'],
+    'untie-winds':['witches'], 'double-sure':['macduff','apparition','witches'],
+    'family-slaughtered':['macduff','lady-macduff','son','macbeth'], 'grief-anger':['macduff'],
+    'mind-heart':['witches','malcolm'], 'poor-player':['lady'], 'voice-sword':['macbeth']
   };
   const characterIds = q => [...new Set([q.speaker,...(relevant[q.id]||[]),...characters.filter(c=>c.evidence?.includes(q.id)).map(c=>c.id)])];
-  const speaker = q => characterNames.get(q.speaker) || q.speaker;
+  const speaker = q => q.speakerName || characterNames.get(q.speaker) || q.speaker;
   const tags = q => q.tags.map(t => themeNames.get(t)||t);
+  const sceneLabel = q => {
+    if (q.id === 'butcher') return 'Act 5, final scene';
+    const [act, scene] = q.scene.split('.');
+    return 'Act ' + act + ', scene ' + scene;
+  };
+  const quoteMeta = q => [speaker(q), sceneLabel(q), ...tags(q)].join(' · ');
   const normalize = text => String(text).toLowerCase().normalize('NFKC').replace(/[’‘']/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
   const aliases = {gender:'gender masculinity manhood femininity',prophecy:'witches supernatural prophecy fate free will',control:'control power',ambition:'power ambition',fear:'fear insecurity anxiety',blood:'blood symbols imagery',deception:'deception appearance reality evil',violence:'violence disorder horror',kingship:'kingship power tyranny king',loyalty:'loyalty betrayal treachery',sympathy:'pity sympathy',death:'death loss grief'};
   const search = document.querySelector('#quote-search');
@@ -130,10 +143,9 @@
     const items = entries.map(quote => {
       const item = create('li', 'quote-revision-quote');
       const copy = create('div');
-      const [act, scene] = quote.scene.split('.');
       copy.append(
         create('p', 'quote-revision-text', '“' + quote.title + '”'),
-        create('p', 'quote-revision-meta', speaker(quote) + ' · Act ' + act + ', scene ' + scene),
+        create('p', 'quote-revision-meta', speaker(quote) + ' · ' + sceneLabel(quote)),
         create('p', 'quote-revision-tags', tags(quote).join(' · ')),
       );
       const analysis = button('Analysis', 'quote-revision-action', () => {
@@ -230,7 +242,7 @@
       ],
       bottom: [
         ['but', 'Plosive b sounds', ['The sharp /b/ in “But be” cuts through the softer /l/.', 'The sound shifts from an inviting welcome to a threat.']],
-        ['serpent', 'Biblical imagery', ['The serpent may recall the snake that tempts Eve.', 'Lady Macbeth urges Macbeth to play the serpent while tempting him to kill Duncan.']],
+        ['serpent', 'Biblical imagery', ['The serpent may recall the snake that tempts Eve to eat the forbidden fruit in Genesis.', 'Lady Macbeth urges Macbeth to play the serpent while tempting him to kill Duncan.']],
         ['under', 'Hospitality as cover', ['“Under’t” → flower hides serpent. Welcome hides the murder plot.', 'Later, Macbeth weighs up killing Duncan. He knows that “as his host”, he should protect him.', 'Macbeth uses the trust Duncan puts in a host to hide the danger.']],
       ],
     },
@@ -408,7 +420,7 @@
     if(!dialog.open)dialog.showModal();
   }
   function openAnalysis(q) {
-    const meta = speaker(q)+' · '+tags(q).join(' · ');
+    const meta = quoteMeta(q);
     const flashcardData = typeof macbethFlashcards === 'undefined' ? undefined : macbethFlashcards[q.id];
     let card;
     if (q.id === 'flower' || flashcardData) {
@@ -431,13 +443,14 @@
     }
     detail.append(actions);
     openDialog();
+    dialog.scrollTop = 0;
   }
   function openParagraph(q, initialGrade = 5) {
     const model = models[q.id];
     if (!model && !q.paragraph) return;
     const wasOpen = dialog.open;
     flashcardResize?.disconnect();
-    dialogIntro('Model paragraph','“'+q.title.replaceAll(' / ', '\n')+'”',speaker(q)+' · '+tags(q).join(' · '));
+    dialogIntro('Model paragraph','“'+q.title.replaceAll(' / ', '\n')+'”',quoteMeta(q));
     dialog.classList.add('quote-dialog-model');
     let gradeControl;
     if (model) {
@@ -467,7 +480,7 @@
     const rows=ordered.filter(q=>{
       if(character.value&&!characterIds(q).includes(character.value))return false;
       if(theme.value&&!q.tags.includes(theme.value))return false;
-      const haystack=normalize([q.title,speaker(q),...characterIds(q).map(id=>characterNames.get(id)),...tags(q),...q.tags.map(id=>aliases[id]||'')].join(' '));
+      const haystack=normalize([q.title,q.searchText,speaker(q),...characterIds(q).map(id=>characterNames.get(id)),...tags(q),...q.tags.map(id=>aliases[id]||'')].join(' '));
       return tokens.every(token=>haystack.includes(token));
     });
     count.textContent=rows.length+' of '+quotes.length+' quotations';
@@ -500,22 +513,44 @@
     let index=0;
     function show(){
       const q=deck[index];
-      dialogIntro('Active recall · '+(index+1)+' of '+deck.length,'Recall the quotation',speaker(q)+' · '+tags(q).join(' · '));
-      const words=q.title.trim().split(/\s+/);
-      const hint=words.slice(0,words.length>5?2:1).join(' ');
-      detail.append(create('p','recall-prompt','“'+hint+' …”'));
-      const answer=create('div','');answer.hidden=true;
-      answer.append(create('h2','','“'+q.title+'”'));analysisPoints(q,answer);detail.append(answer);
-      const controls=create('div','quote-dialog-actions');
-      const reveal=button('Reveal quotation & analysis','primary-button',()=>{
-        answer.hidden=false;reveal.hidden=true;next.hidden=false;
+      dialogIntro('Active recall · '+(index+1)+' of '+deck.length,'Recall the quotation',quoteMeta(q));
+      const prompt = create('p', 'recall-prompt', q.recallPrompt);
+      prompt.id = 'quote-recall-prompt';
+      detail.append(prompt);
+
+      const answer = create('div', '');
+      answer.hidden = true;
+      const heading = create('h2', 'quote-recall-answer', '“' + q.title.replaceAll(' / ', '\n') + '”');
+      heading.tabIndex = -1;
+      answer.append(heading);
+      analysisPoints(q, answer);
+      detail.append(answer);
+
+      const controls = create('div', 'quote-dialog-actions');
+      const reveal = button('Reveal quotation & analysis', 'primary-button', () => {
+        answer.hidden = false;
+        reveal.hidden = true;
+        next.hidden = false;
+        heading.focus();
       });
-      const next=button(index===deck.length-1?'Finish':'Next quotation','primary-button',()=>{
-        index++;if(index>=deck.length){dialog.close();return;}show();
-      }); next.hidden=true;
-      controls.append(reveal,next);detail.append(controls);
+      reveal.setAttribute('aria-describedby', prompt.id);
+      const next = button(index === deck.length - 1 ? 'Finish' : 'Next quotation', 'primary-button', () => {
+        index++;
+        if (index === deck.length) {
+          dialog.close();
+          return;
+        }
+        show().focus();
+      });
+      next.hidden = true;
+      controls.append(reveal, next);
+      detail.append(controls);
+      return reveal;
     }
-    show();openDialog();
+
+    const reveal = show();
+    openDialog();
+    reveal.focus();
   }
   search.addEventListener('input',render);
   character.addEventListener('change',render);

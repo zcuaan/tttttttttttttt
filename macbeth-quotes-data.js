@@ -324,6 +324,8 @@ const characters = [
       "spot"
     ]
   },
+  { id: 'old-man', title: 'Old Man' },
+  { id: 'hecate', title: 'Hecate' },
 ];
 const themes = [
   { id: 'guilt', title: 'Guilt', description: 'The Macbeths’ responses to Duncan’s murder diverge, then converge as its consequences catch up with them.' },
@@ -366,6 +368,7 @@ const themes = [
 ];
 const quotes = [
   {
+    "recallPrompt": "What does Lady Macbeth cry as she tries to remove imagined blood from her hand in her sleep?",
     id: 'spot', title: 'Out, damned spot!', label: '“Out, damned spot!”',
     speaker: 'lady', scene: '5.1', tags: ['guilt', 'control', 'blood', 'sympathy'], related: ['water', 'neptune', 'unsex', 'sleep', 'butcher'],
     analysisPoints: [
@@ -383,6 +386,7 @@ const quotes = [
     ],
   },
   {
+    "recallPrompt": "What does Lady Macbeth say will clear them of their deed after Duncan’s murder?",
     id: 'water', title: 'A little water clears us of this deed', label: '“A little water…”', speaker: 'lady', scene: '2.2', tags: ['guilt', 'blood'], related: ['spot', 'neptune', 'sleep'],
     analysisPoints: [
       ["“Little” = minimises the problem", ["She treats murder as something a quick wash can fix.", "Macbeth imagines a whole ocean and still thinks it won’t be enough."]],
@@ -391,6 +395,7 @@ const quotes = [
     ],
   },
   {
+    "recallPrompt": "What question does Macbeth ask about a sea god’s ocean and the blood on his hand?",
     id: 'neptune', title: 'Will all great Neptune’s ocean wash this blood / Clean from my hand?', label: '“Neptune’s ocean”', speaker: 'macbeth', scene: '2.2', tags: ['guilt', 'blood', 'fear'], related: ['water', 'spot', 'blood-blood'],
     analysisPoints: [
       ["“All great Neptune’s ocean” = exaggerated scale", ["Even a god’s whole ocean seems too small to wash away Macbeth’s guilt.", "Lady Macbeth’s “little water” makes his fear sound even greater."]],
@@ -399,6 +404,7 @@ const quotes = [
     ],
   },
   {
+    "recallPrompt": "What does Lady Macbeth say Macbeth was when he dared to go ahead with the plan to kill Duncan?",
     id: 'man', title: 'When you durst do it, then you were a man', label: '“When you durst…”', speaker: 'lady', scene: '1.7', tags: ['gender', 'ambition', 'control'], related: ['feel', 'vault', 'unsex'],
     analysisPoints: [
       ["“When … then” = a condition", ["Lady Macbeth makes his claim to manhood depend on his willingness to kill Duncan."]],
@@ -407,6 +413,7 @@ const quotes = [
     ],
   },
   {
+    "recallPrompt": "How does Macduff respond when Malcolm tells him to face the loss of his family like a man?",
     id: 'feel', title: 'I must also feel it as a man', label: '“Feel it as a man”', speaker: 'macduff', scene: '4.3', tags: ['gender', 'sympathy', 'death', 'loyalty'], related: ['man', 'wren', 'bleed'],
     analysisPoints: [
       ["“Must” = he insists", ["Macduff refuses to rush past grief when Malcolm urges him to fight back."]],
@@ -415,6 +422,7 @@ const quotes = [
     ],
   },
   {
+    "recallPrompt": "How does Macbeth describe his only motive for killing Duncan through the image of a leap?",
     id: 'vault', title: 'Vaulting ambition', label: '“Vaulting ambition”', speaker: 'macbeth', scene: '1.7', tags: ['ambition', 'fear', 'sympathy'], related: ['man', 'darkness', 'shadow', 'fears'],
     analysisPoints: [
       ["“Vaulting” = a leap that goes too far", ["The image turns ambition into a kind of overreaching. The leap already contains the risk of a fall."]],
@@ -423,14 +431,16 @@ const quotes = [
     ],
   },
   {
+    "recallPrompt": "What does Banquo call the Witches when he warns Macbeth that true predictions can lead people into harm?",
     id: 'darkness', title: 'Instruments of darkness', label: '“Instruments of darkness”', speaker: 'banquo', scene: '1.3', tags: ['prophecy', 'ambition', 'deception'], related: ['fair', 'vault', 'apparition-line', 'fears'],
     analysisPoints: [
       ["“Instruments” = tools", ["Banquo sees the Witches as agents of harm, even when they tell the truth."]],
       ["“Darkness” = evil and hidden motives", ["An offer can sound generous while hiding what it will cost."]],
-      ["The warning = Banquo reads the prophecy differently", ["Both men stand to gain, but Banquo asks what the Witches want from them. Macbeth starts imagining murder."]],
+      ["The warning = Banquo reads the prophecy differently", ["Both men stand to gain. Banquo warns that the Witches might use a small truth to lure them into harm. Macbeth starts imagining murder."]],
     ],
   },
   {
+    "recallPrompt": "What reversal do the Witches chant after agreeing to meet Macbeth?",
     id: 'fair', title: 'Fair is foul, and foul is fair', label: '“Fair is foul”', speaker: 'witches', scene: '1.1', tags: ['prophecy', 'deception'], related: ['darkness', 'flower', 'apparition-line'],
     analysisPoints: [
       ["“Fair” and “foul” = opposites", ["The Witches swap them round, making goodness and evil hard to tell apart."]],
@@ -439,6 +449,7 @@ const quotes = [
     ],
   },
   {
+    "recallPrompt": "How does Duncan describe the trust he put in the former Thane of Cawdor?",
     id: 'trust', title: 'An absolute trust', label: '“An absolute trust”', speaker: 'duncan', scene: '1.4', tags: ['kingship', 'loyalty', 'deception'], related: ['vault', 'flower', 'butcher'],
     analysisPoints: [
       ["“Absolute” = complete", ["Duncan admits how completely he trusted the former Thane of Cawdor."]],
@@ -447,7 +458,9 @@ const quotes = [
     ],
   },
   {
+    "recallPrompt": "What praise does the wounded Captain attach to Macbeth’s name when he describes the defeat of the rebel Macdonwald?",
     "id": "brave",
+    "searchText": "Sergeant",
     "title": "brave Macbeth",
     "label": "“brave Macbeth”",
     "speaker": "captain",
@@ -483,6 +496,7 @@ const quotes = [
     ]
   },
   {
+    "recallPrompt": "What brief command does Lady Macbeth give the spirits to ask them to change her before Duncan arrives?",
     "id": "unsex",
     "title": "unsex me here",
     "label": "“unsex me here”",
@@ -521,6 +535,7 @@ const quotes = [
     ]
   },
   {
+    "recallPrompt": "Which two images does Lady Macbeth use to tell Macbeth how to welcome Duncan while hiding the murder plot?",
     "id": "flower",
     "title": "look like th’ innocent flower, / But be the serpent under’t",
     "label": "“the innocent flower … the serpent”",
@@ -558,6 +573,7 @@ const quotes = [
     ]
   },
   {
+    "recallPrompt": "What accusation does Macbeth think he hears about what he has done to sleep after killing Duncan?",
     "id": "sleep",
     "title": "Macbeth does murder sleep",
     "label": "“Macbeth does murder sleep”",
@@ -595,6 +611,7 @@ const quotes = [
     ]
   },
   {
+    "recallPrompt": "What does Macbeth say about how deeply his worries about Banquo trouble him once he is king?",
     "id": "fears",
     "title": "Our fears in Banquo stick deep",
     "label": "“Our fears in Banquo stick deep”",
@@ -633,6 +650,7 @@ const quotes = [
     ]
   },
   {
+    "recallPrompt": "What creatures does Macbeth say fill his mind while he is worrying about Banquo and Fleance?",
     "id": "scorpions",
     "title": "full of scorpions is my mind",
     "label": "“full of scorpions is my mind”",
@@ -671,6 +689,7 @@ const quotes = [
     ]
   },
   {
+    "recallPrompt": "What saying about blood does Macbeth repeat to Lady Macbeth after Banquo’s ghost disrupts the banquet?",
     "id": "blood-blood",
     "title": "It will have blood, they say; blood will have blood",
     "label": "“blood will have blood”",
@@ -709,6 +728,7 @@ const quotes = [
     ]
   },
   {
+    "recallPrompt": "What words does the bloody child use to describe the people who supposedly cannot harm Macbeth?",
     "id": "apparition-line",
     "title": "none of woman born",
     "label": "“none of woman born”",
@@ -746,6 +766,7 @@ const quotes = [
     ]
   },
   {
+    "recallPrompt": "What bird does Lady Macduff use as an example of a parent that fights to defend its young?",
     "id": "wren",
     "title": "the poor wren",
     "label": "“the poor wren”",
@@ -784,6 +805,7 @@ const quotes = [
     ]
   },
   {
+    "recallPrompt": "What repeated cry does Macduff address to Scotland when he and Malcolm discuss Macbeth’s rule?",
     "id": "bleed",
     "title": "Bleed, bleed, poor country!",
     "label": "“Bleed, bleed, poor country!”",
@@ -823,6 +845,7 @@ const quotes = [
     ]
   },
   {
+    "recallPrompt": "What insubstantial image does Macbeth use for life after he hears of Lady Macbeth’s death?",
     "id": "shadow",
     "title": "Life’s but a walking shadow",
     "label": "“Life’s but a walking shadow”",
@@ -861,6 +884,7 @@ const quotes = [
     ]
   },
   {
+    "recallPrompt": "What two labels does Malcolm give Macbeth and Lady Macbeth in his final speech?",
     "id": "butcher",
     "title": "this dead butcher and his fiend-like queen",
     "label": "“this dead butcher and his fiend-like queen”",
@@ -899,6 +923,215 @@ const quotes = [
         ]
       ]
     ]
+  },
+  {
+    id: "cannons", title: "As cannons overcharged with double cracks",
+    "searchText": "Sergeant",
+    speaker: "captain", scene: "1.2",
+    tags: ["violence", "loyalty"], related: ["brave", "butcher"],
+    recallPrompt: "What does the wounded Captain compare Macbeth and Banquo to when he describes their renewed attack?",
+    analysisPoints: [
+      ["“cannons”", ["A cannon is a powerful weapon. The Captain says both soldiers strike with that kind of force."]],
+      ["“overcharged”", ["The cannons are loaded with an extra charge, suggesting the men fight with unusual force."]],
+      ["“double cracks”", ["The ‘cracks’ are the sounds of cannon fire. ‘Double’ makes the attack sound even fiercer."]],
+    ],
+  },
+  {
+    id: "milk-kindness", title: "Too full o’ th’ milk of human kindness",
+    speaker: "lady", scene: "1.5",
+    tags: ["ambition", "gender", "control"], related: ["unsex", "man", "feel"],
+    searchText: "too full of the milk of human kindness",
+    recallPrompt: "How does Lady Macbeth describe the quality she fears will keep Macbeth from taking the quickest route to the crown?",
+    analysisPoints: [
+      ["“Too full”", ["Lady Macbeth thinks Macbeth has more kindness than he can afford if he wants the crown quickly."]],
+      ["“milk”", ["The image of ‘milk’ suggests feeding and caring for someone."]],
+      ["“human kindness”", ["‘Human kindness’ is the ordinary compassion she expects Macbeth to feel."]],
+    ],
+  },
+  {
+    id: "boneless-gums", title: "I would, while it was smiling in my face, / Have plucked my nipple from his boneless gums / And dashed the brains out",
+    speaker: "lady", scene: "1.7",
+    tags: ["violence", "gender", "control"], related: ["man", "milk-kindness", "wren"],
+    recallPrompt: "What imagined action does Lady Macbeth use to shame Macbeth for backing away from killing Duncan?",
+    analysisPoints: [
+      ["“I would”", ["She describes something she says she would do to keep a promise."]],
+      ["“smiling in my face”", ["The baby looks at her and smiles. It trusts the person holding it."]],
+      ["“boneless gums”", ["The detail shows how young and defenceless the baby is."]],
+    ],
+  },
+  {
+    id: "dagger-vision", title: "Is this a dagger which I see before me, / The handle toward my hand?",
+    speaker: "macbeth", scene: "2.1",
+    tags: ["fear", "prophecy", "violence"], related: ["vault", "amen-throat", "banquet-look"],
+    recallPrompt: "What question does Macbeth ask when he thinks he sees a weapon before going to Duncan’s room?",
+    analysisPoints: [
+      ["“Is this”", ["Macbeth asks whether the object he sees is real."]],
+      ["“a dagger”", ["He sees the kind of weapon he is about to use against Duncan."]],
+      ["“I see before me”", ["Macbeth can see the dagger but finds that he cannot hold it."]],
+    ],
+  },
+  {
+    id: "amen-throat", title: "But wherefore could not I pronounce ‘Amen’? / I had most need of blessing, and ‘Amen’ / Stuck in my throat",
+    speaker: "macbeth", scene: "2.2",
+    tags: ["guilt", "fear", "death"], related: ["sleep", "water", "neptune"],
+    recallPrompt: "What religious word does Macbeth say he could not pronounce after killing Duncan, and how does he describe the experience?",
+    analysisPoints: [
+      ["“wherefore”", ["‘Wherefore’ means ‘why’. Macbeth is disturbed that he could not join in the prayer."]],
+      ["“most need of blessing”", ["He feels he needs God’s protection or forgiveness now that he has killed Duncan."]],
+      ["“Stuck in my throat”", ["Macbeth makes the word sound as if it is physically trapped in his throat."]],
+    ],
+  },
+  {
+    id: "mousing-owl", title: "A falcon, towering in her pride of place, / Was by a mousing owl hawked at and killed",
+    speaker: "old-man", scene: "2.4",
+    tags: ["kingship", "violence", "prophecy"], related: ["brave", "bleed", "butcher"],
+    recallPrompt: "Which two birds does the Old Man describe after Duncan’s murder, and what unexpected thing happens?",
+    analysisPoints: [
+      ["“towering in her pride of place”", ["The falcon was flying high. Its height makes the attack unexpected."]],
+      ["“mousing owl”", ["The owl normally hunts mice, so a falcon is surprising prey."]],
+      ["“hawked at and killed”", ["The owl attacks and kills the falcon. The ordinary roles have been overturned."]],
+    ],
+  },
+  {
+    id: "rugged-looks", title: "Sleek o’er your rugged looks. / Be bright and jovial among your guests tonight",
+    speaker: "lady", scene: "3.2",
+    tags: ["deception", "control", "kingship", "fear"], related: ["flower", "scorpions", "banquet-look"],
+    recallPrompt: "What does Lady Macbeth tell Macbeth to do with his worried expression before the banquet?",
+    analysisPoints: [
+      ["“Sleek o’er”", ["Lady Macbeth tells him to smooth over his troubled expression."]],
+      ["“rugged looks”", ["His face is showing the worry he feels."]],
+      ["“bright and jovial”", ["She wants him to look cheerful and welcoming."]],
+    ],
+  },
+  {
+    id: "cabined-cribbed", title: "Whole as the marble, founded as the rock … / But now I am cabined, cribbed, confined",
+    speaker: "macbeth", scene: "3.4",
+    tags: ["fear", "control", "kingship"], related: ["fears", "scorpions", "fled-worm"],
+    recallPrompt: "How does Macbeth contrast the security he imagined with how he feels when he learns Fleance has escaped?",
+    analysisPoints: [
+      ["“Whole as the marble”", ["Macbeth imagines feeling as solid and unbroken as marble."]],
+      ["“founded as the rock”", ["A foundation is the solid base that holds a building up."]],
+      ["“cabined, cribbed, confined”", ["All three words suggest that Macbeth feels shut in."]],
+    ],
+  },
+  {
+    id: "fled-worm", title: "There the grown serpent lies. The worm that’s fled / Hath nature that in time will venom breed",
+    speaker: "macbeth", scene: "3.4",
+    tags: ["fear", "prophecy", "violence", "kingship"], related: ["fears", "cabined-cribbed", "flower"],
+    recallPrompt: "What two creatures does Macbeth use for Banquo and Fleance when the murderer tells him Fleance escaped?",
+    analysisPoints: [
+      ["“grown serpent”", ["Macbeth calls the dead Banquo a full-grown snake."]],
+      ["“worm that’s fled”", ["The ‘worm’ is Fleance, pictured as a smaller snake that has escaped."]],
+      ["“in time will venom breed”", ["Macbeth thinks Fleance will become dangerous when he is older."]],
+    ],
+  },
+  {
+    id: "banquet-look", title: "Prithee, see there! Behold! Look! Lo! How say you? / Why, what care I?",
+    speaker: "macbeth", scene: "3.4",
+    tags: ["fear", "guilt", "control", "prophecy"], related: ["dagger-vision", "rugged-looks", "blood-blood"],
+    recallPrompt: "What string of commands and questions does Macbeth use when he tries to point out Banquo’s ghost?",
+    analysisPoints: [
+      ["“Prithee, see there”", ["‘Prithee’ means ‘please’. Macbeth wants Lady Macbeth to see what he sees."]],
+      ["“Behold! Look! Lo!”", ["Macbeth keeps telling her to look. The short bursts make him sound frightened."]],
+      ["“what care I?”", ["Macbeth asks as if the ghost does not bother him, even though his reaction shows fear."]],
+    ],
+  },
+  {
+    id: "fatal-end", title: "This night I’ll spend / Unto a dismal and a fatal end",
+    speaker: "hecate", scene: "3.5",
+    tags: ["prophecy", "control", "fear"], related: ["darkness", "apparition-line", "mind-heart"],
+    recallPrompt: "What kind of ending does Hecate say she will spend the night preparing?",
+    analysisPoints: [
+      ["“This night I’ll spend”", ["Hecate says she will use the night to prepare her plan."]],
+      ["“dismal and a fatal end”", ["She expects a grim outcome that will end in death."]],
+    ],
+  },
+  {
+    id: "witch-cauldron", title: "Finger of birth-strangled babe / Ditch-delivered by a drab",
+    speaker: "witches", speakerName: "Third Witch", scene: "4.1",
+    tags: ["prophecy", "violence", "death"], related: ["fair", "wren", "apparition-line"],
+    recallPrompt: "What disturbing ingredient involving a child does the Third Witch name in the cauldron scene?",
+    analysisPoints: [
+      ["“Finger”", ["A small part of the baby’s body is treated as an ingredient."]],
+      ["“birth-strangled babe”", ["‘Birth’ should mark the start of a life. Here the baby dies as it begins."]],
+      ["“Ditch-delivered by a drab”", ["The child is born in a ditch. The Witch calls the mother a ‘drab’, a derogatory word for a prostitute."]],
+    ],
+  },
+  {
+    id: "untie-winds", title: "Though you untie the winds and let them fight / Against the churches",
+    speaker: "macbeth", scene: "4.1",
+    tags: ["prophecy", "ambition", "control", "kingship"], related: ["apparition-line", "double-sure", "mousing-owl"],
+    recallPrompt: "What does Macbeth say he is willing to let the Witches unleash while demanding answers from them?",
+    analysisPoints: [
+      ["“Though”", ["Macbeth is saying he wants an answer even if the things he describes happen."]],
+      ["“untie the winds”", ["The metaphor pictures winds as if they can be held down and let loose."]],
+      ["“Against the churches”", ["The wind is imagined attacking religious buildings like an enemy."]],
+    ],
+  },
+  {
+    id: "double-sure", title: "Then live, Macduff. What need I fear of thee? / But yet I’ll make assurance double sure, / And take a bond of fate. Thou shalt not live",
+    speaker: "macbeth", scene: "4.1",
+    tags: ["prophecy", "fear", "control", "violence"], related: ["apparition-line", "fears", "family-slaughtered"],
+    recallPrompt: "How does Macbeth reverse himself about Macduff after the bloody child’s prophecy?",
+    analysisPoints: [
+      ["“Then live, Macduff”", ["Macbeth first decides he can let Macduff live because the prophecy makes him feel safe."]],
+      ["“assurance double sure”", ["He wants an extra guarantee that he will be safe."]],
+      ["“Thou shalt not live”", ["Macbeth reverses his earlier decision and now says Macduff must die."]],
+    ],
+  },
+  {
+    id: "family-slaughtered", title: "Your wife and babes / Savagely slaughtered",
+    speaker: "ross", scene: "4.3",
+    tags: ["violence", "death", "sympathy", "kingship"], related: ["wren", "bleed", "feel"],
+    recallPrompt: "What brief words does Ross finally use to tell Macduff what happened to his family?",
+    analysisPoints: [
+      ["“Your wife and babes”", ["Ross names the closest members of Macduff’s family. ‘Babes’ stresses how young the children are."]],
+      ["“Savagely slaughtered”", ["Both words make the deaths sound cruel and brutal."]],
+    ],
+  },
+  {
+    id: "grief-anger", title: "Let grief / Convert to anger. Blunt not the heart, enrage it",
+    speaker: "malcolm", scene: "4.3",
+    tags: ["gender", "violence", "sympathy", "loyalty"], related: ["feel", "family-slaughtered", "voice-sword"],
+    recallPrompt: "What does Malcolm tell Macduff to turn his grief into after Ross brings the news?",
+    analysisPoints: [
+      ["“Let grief”", ["Malcolm recognises that Macduff is grieving and tells him what to do with that feeling."]],
+      ["“Convert to anger”", ["Malcolm wants the grief to change into anger that will help Macduff fight."]],
+      ["“Blunt not the heart”", ["‘Blunt’ means make less sharp. Malcolm thinks anger will strengthen Macduff’s resolve."]],
+    ],
+  },
+  {
+    id: "mind-heart", title: "The mind I sway by, and the heart I bear, / Shall never sag with doubt nor shake with fear",
+    speaker: "macbeth", scene: "5.3",
+    tags: ["fear", "prophecy", "kingship", "control"], related: ["apparition-line", "double-sure", "shadow"],
+    recallPrompt: "What does Macbeth claim his mind and heart will never do as the enemy army approaches?",
+    analysisPoints: [
+      ["“mind I sway by”", ["Macbeth says he rules through his own judgement. ‘Sway’ refers to holding power."]],
+      ["“Shall never”", ["Macbeth promises that his courage and judgement will hold."]],
+      ["“sag with doubt nor shake with fear”", ["‘Sag’ and ‘shake’ give doubt and fear visible effects on the body."]],
+    ],
+  },
+  {
+    id: "poor-player", title: "A poor player / That struts and frets his hour upon the stage",
+    speaker: "macbeth", scene: "5.5",
+    tags: ["death", "control", "sympathy", "kingship"], related: ["shadow", "rugged-looks", "brave"],
+    recallPrompt: "What kind of performer does Macbeth compare life to after he hears of Lady Macbeth’s death?",
+    analysisPoints: [
+      ["“poor player”", ["A ‘player’ is an actor. ‘Poor’ makes him sound pitiful or unimpressive."]],
+      ["“struts and frets”", ["The actor walks proudly and worries. The two verbs give him confidence and anxiety at once."]],
+      ["“his hour upon the stage”", ["‘Hour’ gives the actor a short time before he has to leave."]],
+    ],
+  },
+  {
+    id: "voice-sword", title: "I have no words. / My voice is in my sword",
+    speaker: "macduff", scene: "5.8",
+    tags: ["violence", "loyalty", "death", "kingship"], related: ["feel", "grief-anger", "butcher"],
+    recallPrompt: "What does Macduff say will speak for him when he confronts Macbeth?",
+    analysisPoints: [
+      ["“I have no words”", ["Macduff says he has nothing more to say to Macbeth. He challenges him to fight."]],
+      ["“My voice”", ["Macduff makes ‘voice’ stand for what he wants to communicate through his action."]],
+      ["“in my sword”", ["The sword will express what words cannot settle between the two men."]],
+    ],
   },
 ];
 
