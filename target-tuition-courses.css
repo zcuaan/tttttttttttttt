@@ -454,3 +454,18 @@ a.course-card:hover .course-stage .cover-art{transform:translateY(-3px)}
  .study-contents .module-preview-label{white-space:normal;text-align:right}
 }
 @media(prefers-reduced-motion:reduce){.course-stage .cover-art{transition:none}}
+
+/* Selected course icons v1: original cut-paper art, presented edge-to-edge. */
+.visual-courses .selected-course-stage{display:block;height:auto;aspect-ratio:1;max-height:none;padding:0;background:#F5F6F8;border-radius:8px;outline:none}
+.selected-course-icon{display:block;width:100%;height:100%;object-fit:contain;border-radius:8px}
+.visual-courses .course-card-available .selected-course-stage{outline:0}
+.visual-courses .course-card-available:hover .selected-course-stage{outline:2px solid var(--blue);outline-offset:2px}
+.visual-courses .course-card-available:focus-visible{outline-offset:5px}
+.visual-courses .course-body{padding-top:12px}
+.visual-courses .course-body h3{font-size:1.12rem}
+.additional-planned{color:var(--muted);font-size:.82rem;border-top:1px solid var(--line);margin-top:24px;padding-top:14px}
+.additional-planned strong{font-weight:650}
+.collection + .collection{margin-top:0}
+.cover-art.selected-course-thumb{background:none;aspect-ratio:1;height:auto;object-fit:contain;max-width:100%}
+@media(max-width:760px){.visual-courses .course-body h3{font-size:1rem}}
+@media(max-width:520px){.visual-courses .course-body h3{font-size:.94rem}.visual-courses .selected-course-stage,.selected-course-icon{border-radius:7px}}
