@@ -167,5 +167,157 @@ const macbethModelParagraphs = {
       "7": "Shakespeare uses Malcolm’s closing speech to judge what Macbeth and Lady Macbeth did to gain power. “Butcher” changes how we hear the praise Macbeth received at the beginning, when the Captain called him “brave Macbeth”. His violence first helped defend Duncan, while later he used it to take and keep the crown. “Fiend-like” also gives Lady Macbeth a harsh public label. Because the audience has seen her sleepwalking and trying to wash her hands, we know she suffered in private as well as causing harm. Malcolm’s verdict makes the damage clear while leaving some of her experience outside his account.",
       "9": "Shakespeare gives Malcolm the last public judgement of Macbeth’s rule. “Dead” makes Macbeth someone who can no longer answer for himself, while “butcher” defines him by the people he killed. At the start, the Captain’s “brave Macbeth” gives honour to a man who uses violence in Duncan’s service. Malcolm’s word at the end shows what that same capacity for violence has become when used to keep power. His comparison of Lady Macbeth to a fiend also makes sense as a judgement of the harm she helped cause, but the audience knows more about her than that judgement can contain. We saw her try to wash away imagined blood in her sleep. The closing speech marks the end of their rule while leaving the audience to bring its fuller knowledge of their choices and suffering to Malcolm’s verdict."
     }
-  }
+  },
+  "cannons": {
+    question: "How does Shakespeare present Macbeth’s violence as admirable in the opening battle report?",
+    paragraphs: {
+      "5": "Shakespeare presents Macbeth’s violence as useful to Scotland at the start of the play. The wounded Captain tells Duncan that Macbeth and Banquo fight ‘as cannons overcharged with double cracks’. The comparison shows that both men attack their enemies with enormous force. Their violence wins praise because they use it to defend Duncan.",
+      "7": "In the opening battle report, Shakespeare makes Macbeth’s violence part of his public reputation. The Captain compares Macbeth and Banquo to ‘cannons’, turning their renewed attack into an explosion. ‘Overcharged’ and ‘double’ make their response sound even stronger than expected after the enemy regroups. The repeated hard sounds in ‘cannons’ and ‘cracks’ help Duncan and the audience imagine the force of the battle. Macbeth earns honour because that force serves his king.",
+      "9": "Shakespeare’s opening praise of Macbeth already contains a reason to fear him. The Captain’s ‘cannons’ simile celebrates the force that Macbeth and Banquo use to protect Duncan, while ‘overcharged’ makes that force sound excessive. The doubling in ‘double cracks’ and ‘doubly redoubled’ pushes the praise to the point where the soldiers sound almost like weapons. At the end, Malcolm calls Macbeth a ‘butcher’ after he turns his violence on his own people. The change in public judgement depends on whom his violence serves and whom it harms.",
+    },
+  },
+  "milk-kindness": {
+    question: "How does Shakespeare present Lady Macbeth’s attitude towards kindness?",
+    paragraphs: {
+      "5": "Lady Macbeth sees Macbeth’s kindness as a problem because she wants him to take the quickest route to the crown. She says he is ‘too full’ of the ‘milk of human kindness’. Milk suggests caring for someone, so the image shows that she expects Macbeth to have feelings for other people. She worries those feelings will make it hard for him to harm Duncan.",
+      "7": "Shakespeare uses the image of ‘milk’ to show how Lady Macbeth measures character by what it can achieve. Milk suggests nourishment, which makes Macbeth’s kindness sound like a natural part of him. However, ‘too full’ makes this quality sound excessive. Lady Macbeth thinks that ordinary compassion will slow down his pursuit of the crown. Her private speech allows the audience to hear her turn a virtue into a weakness before she begins to pressure him.",
+      "9": "The repeated imagery of filling and feeding reveals what Lady Macbeth thinks ambition requires. She fears Macbeth is ‘too full’ of the ‘milk of human kindness’, reducing a nourishing quality to a practical obstacle. Shortly afterwards she asks to be filled ‘top-full / Of direst cruelty’ and offers her own ‘milk for gall’. Her response to Macbeth’s nature is to try to remake her own. The adjective ‘human’ makes the cost of that exchange particularly clear. When Macduff later insists on feeling grief ‘as a man’, the play gives courage room to include the sympathy she tries to remove.",
+    },
+  },
+  "boneless-gums": {
+    question: "How does Shakespeare make Lady Macbeth’s persuasion disturbing in Act 1, Scene 7?",
+    paragraphs: {
+      "5": "Lady Macbeth tries to make Macbeth feel ashamed of changing his mind about killing Duncan. She says she would harm a baby even while it was ‘smiling in my face’ if she had promised to do it. The smile shows that the baby trusts her. Shakespeare makes her speech disturbing by showing how far she says she would go to keep her word.",
+      "7": "Shakespeare makes Lady Macbeth’s persuasion shocking by moving from a close image of care to sudden violence. The baby’s ‘boneless gums’ show how young and helpless it is. The phrase ‘smiling in my face’ also makes the child’s trust clear. Against those details, the verb ‘dashed’ makes the imagined action violent and abrupt. Lady Macbeth uses that shock to pressure Macbeth, implying that he has less resolve than she claims to have.",
+      "9": "Lady Macbeth distorts the value of keeping a promise. Her opening ‘I would’ and later condition ‘had I so sworn’ make the violence hypothetical, allowing her to stage an extreme test of resolve in words. The child’s smile makes that test a deliberate betrayal of trust, a pattern that returns when Macbeth murders the king who depends on him as a host. Later, the family Macbeth has killed includes Lady Macduff’s children. The movement from imagined violence to actual loss exposes the kind of loyalty Lady Macbeth asks Macbeth to prove.",
+    },
+  },
+  "dagger-vision": {
+    question: "How does Shakespeare use the dagger vision to show Macbeth’s state of mind before Duncan’s murder?",
+    paragraphs: {
+      "5": "Shakespeare uses the dagger to show that Macbeth is frightened before killing Duncan. He asks, ‘Is this a dagger which I see before me?’ because he is unsure whether the weapon is real. The fact that he sees the weapon he plans to use shows how strongly the murder is already on his mind.",
+      "7": "Macbeth’s soliloquy lets the audience hear him trying to work out what he can trust. ‘Is this’ opens with a question, even though ‘I see’ sounds like a claim to clear evidence. He then tries to hold the dagger and discovers that his sight and touch disagree. Shakespeare gives his fear the shape of the weapon he intends to use, making the murder feel present in his mind before he carries it out.",
+      "9": "The dagger seems to offer Macbeth a guide at the moment when he must own his decision. He asks ‘Is this a dagger’ and then imagines it directing him towards Duncan, but calls it the same kind of weapon he ‘was to use’. His language lets the vision seem to lead him while revealing that he has already chosen the route. At the banquet Lady Macbeth calls it an ‘air-drawn dagger’ as he reacts to Banquo’s ghost. Shakespeare turns private uncertainty into a problem that the court can see.",
+    },
+  },
+  "amen-throat": {
+    question: "How does Shakespeare present Macbeth’s guilt through his inability to say ‘Amen’?",
+    paragraphs: {
+      "5": "Macbeth’s guilt appears as soon as he returns from killing Duncan. He says his ‘Amen’ ‘stuck in my throat’ when he heard a servant pray. This makes the word sound physically trapped. Macbeth feels he needs a blessing more than ever, so being unable to join in the prayer makes him more frightened about what he has done.",
+      "7": "Shakespeare makes Macbeth struggle to explain why he could not answer a prayer. The question ‘wherefore could not I pronounce “Amen”?’ shows that the silence troubles him. He says he had ‘most need of blessing’, making the inability to respond especially painful. The line break delays ‘Stuck in my throat’ after ‘Amen’, which briefly holds up the sentence as the prayer itself was held up. His guilt is shown through a loss of control over his own voice.",
+      "9": "Macbeth can tell Lady Macbeth the word ‘Amen’, yet he remembers being unable to say it when it would have joined him to another person’s prayer. Shakespeare makes that difference matter by having him stress his ‘most need of blessing’. For a Christian audience, the moment can suggest Macbeth fears a separation from God. Lady Macbeth soon offers washing as a practical solution, but Macbeth’s anxiety concerns what he has become through the act. His fear is a judgement he experiences before the murder is publicly discovered.",
+    },
+  },
+  "mousing-owl": {
+    question: "How does Shakespeare use the natural world to show the effects of Duncan’s murder?",
+    paragraphs: {
+      "5": "Shakespeare shows that Duncan’s murder has disturbed Scotland through the Old Man’s story about the birds. A ‘mousing owl’ kills a falcon that was flying high. This is surprising because the owl usually hunts much smaller prey. The unusual attack helps the audience see Duncan’s murder as an event that turns the expected order upside down.",
+      "7": "The falcon’s ‘pride of place’ suggests both its height in the air and the high position Duncan holds as king. Shakespeare contrasts this with the ‘mousing owl’, whose usual prey is much smaller. When the owl kills the falcon, the birds act out a reversal like the murder of a king by his subject. The Old Man’s account extends the disturbance beyond Macbeth’s castle by showing how people interpret strange events after Duncan’s death.",
+      "9": "Shakespeare builds the reversal into the grammar of the Old Man’s account. The first line lets the falcon appear to rule the sky, ‘towering in her pride of place’. The passive ‘was … killed’ makes it the object of another creature’s action. The sudden movement from height to helplessness resembles Duncan’s fall in a society that treated kingship as a source of order. Ross follows the report with another disturbance involving Duncan’s horses. The speakers use the natural world to express the scale of a political crime they are only beginning to understand.",
+    },
+  },
+  "rugged-looks": {
+    question: "How does Shakespeare present the pressure to keep up appearances after Macbeth becomes king?",
+    paragraphs: {
+      "5": "Lady Macbeth tells Macbeth to hide his worries before the banquet. She says to ‘sleek o’er’ his ‘rugged looks’, meaning he should smooth out his troubled expression. She asks him to be ‘bright and jovial’ so that his guests see a cheerful king. Shakespeare shows that Macbeth still has to pretend even after getting the crown.",
+      "7": "Lady Macbeth treats Macbeth’s face as something that can be edited for the public. The command ‘sleek o’er’ suggests smoothing a rough surface, while ‘rugged looks’ implies that his fear is already showing. Her next command asks him to be ‘bright and jovial’, a convincing performance of hospitality. The contrast makes Shakespeare’s point about their kingship clear. They can invite nobles to a banquet, but they have to work to look confident in front of them.",
+      "9": "Shakespeare revisits Lady Macbeth’s earlier instruction to look like an ‘innocent flower’. In Act 3, ‘sleek o’er your rugged looks’ once again presents public behaviour as a surface that can cover private danger. Macbeth has already arranged Banquo’s murder without telling her, so she is advising him how to host a gathering whose violence she does not fully understand. When he announces that he will ‘play the humble host’, his word ‘play’ makes her advice sound theatrical. Banquo’s ghost then exposes the strain that a pleasant expression was meant to hide.",
+    },
+  },
+  "cabined-cribbed": {
+    question: "How does Shakespeare present the insecurity of Macbeth’s kingship when Fleance escapes?",
+    paragraphs: {
+      "5": "Shakespeare shows that Macbeth still feels unsafe after becoming king. When he learns that Fleance escaped, he says he feels ‘cabined, cribbed, confined’. These words all suggest being trapped. He had hoped that Banquo and Fleance dying would make him feel ‘founded as the rock’, so the news shows how quickly his confidence disappears.",
+      "7": "Macbeth first imagines the safety the murders might have given him, using the similes ‘whole as the marble’ and ‘founded as the rock’. Both images suggest something solid and stable. ‘But now’ interrupts that vision and leads into the alliterative tricolon ‘cabined, cribbed, confined’. The repeated hard sounds give enclosure a tight, insistent rhythm. Shakespeare contrasts the security Macbeth wants from kingship with the fear that rules his actual experience of it.",
+      "9": "The stone images describe a future Macbeth believes he almost secured. He says he ‘had else been perfect’, as though killing Banquo and Fleance would have given his rule ‘rock’ as a foundation. The shift to ‘cabined, cribbed, confined’ reveals that his position depends on a boy whose future he cannot control. Banquo’s death is therefore insufficient even before his ghost appears. Shakespeare makes the tyrant’s problem visible in the gap between the durability of the stone and the speed with which news of one escape can undo his confidence.",
+    },
+  },
+  "fled-worm": {
+    question: "How does Shakespeare show that Macbeth’s fear of the future shapes how he sees other people?",
+    paragraphs: {
+      "5": "Macbeth sees Fleance as a future danger after he hears that the boy has escaped. He calls Banquo a ‘grown serpent’ and Fleance a ‘worm’ that will ‘venom breed’. The images show that he thinks Fleance will grow up to threaten him. Shakespeare shows how the prophecy about Banquo’s family keeps Macbeth fearful even after Banquo is dead.",
+      "7": "The snake images turn a father and son into two stages of a threat Macbeth imagines. The ‘grown serpent’ is already dead, yet the ‘worm that’s fled’ keeps Macbeth thinking ahead. ‘In time’ admits a delay, while ‘will’ makes the danger sound certain to him. Shakespeare shows that Macbeth judges Fleance by a future role suggested by prophecy, even though the boy has done nothing to threaten him.",
+      "9": "The serpent metaphor shows how Macbeth puts his own violent logic onto his victims. Lady Macbeth had told him to be ‘the serpent’ when deceiving Duncan. Now Macbeth describes the man he has had murdered as a ‘grown serpent’. He admits that Fleance has ‘no teeth for th’ present’, even as he predicts that the boy ‘will venom breed’. Certainty about the future lets Macbeth treat an innocent person as a present enemy. The repeated serpent image allows the audience to distinguish Macbeth’s account of danger from the violence he actually orders.",
+    },
+  },
+  "banquet-look": {
+    question: "How does Shakespeare use Macbeth’s speech at the banquet to show his loss of control?",
+    paragraphs: {
+      "5": "Macbeth loses control when he sees Banquo’s ghost in front of his guests. He cries ‘Behold! Look! Lo!’ because he wants Lady Macbeth to see it too. The short commands show how frightened he is. When he then asks ‘what care I?’, his words sound unconvincing because he has already shown how upset he is.",
+      "7": "Shakespeare breaks Macbeth’s verse into a series of urgent commands and questions. ‘Prithee’ begins as a plea, but ‘Behold! Look! Lo!’ quickly repeats the same demand. Lady Macbeth sees only a stool, so the orders expose Macbeth’s fear without helping anyone else understand it. His question ‘what care I?’ then tries to recover an appearance of confidence. The quick changes between pleading, commanding and denying fear show how little control he has over the scene.",
+      "9": "The banquet makes Macbeth’s private fear a public problem. Before Duncan’s murder, the dagger vision prompted questions in a soliloquy. At the banquet ‘Prithee, see there!’ seeks a second witness, putting the king in the position of asking other people to confirm his experience. The rapid imperatives try to direct attention like stage directions, but Lady Macbeth sees an empty seat. His abrupt ‘what care I?’ attempts to reclaim the confident part he was meant to play as host. The audience has already watched him lose it.",
+    },
+  },
+  "fatal-end": {
+    question: "How does Hecate’s speech prepare the audience for the danger of Macbeth’s next meeting with the Witches?",
+    paragraphs: {
+      "5": "Hecate tells the Witches that she will spend the night working towards ‘a dismal and a fatal end’. The word ‘fatal’ warns the audience that her plan will lead to death. Macbeth will go to the Witches looking for answers, but this speech lets the audience know in advance that their help is dangerous.",
+      "7": "Hecate’s promise ‘This night I’ll spend’ makes the danger sound planned. She sets a time for preparing the spells and describes the result as a ‘dismal and a fatal end’. The rhyme of ‘spend’ and ‘end’ gives her promise a firm conclusion before Macbeth hears anything. Shakespeare gives the audience knowledge of the plan in advance so that the apparitions’ apparently reassuring words can sound threatening to us.",
+      "9": "Hecate gives the audience a way to hear the apparitions before they appear. The rhyme between ‘spend’ and ‘end’ makes her plan sound purposeful, but its success depends on Macbeth’s response. She goes on to identify ‘security’ as mortals’ chief enemy, pointing to the confidence that the predictions will encourage. Macbeth later promises he will ‘never sag with doubt’ because he takes those reassurances as guarantees. The ending that Hecate prepares gains its force through a weakness Macbeth supplies himself.",
+    },
+  },
+  "witch-cauldron": {
+    question: "How does Shakespeare make the Witches’ ritual disturbing at the start of Act 4?",
+    paragraphs: {
+      "5": "Shakespeare makes the Witches frightening by having the Third Witch add the finger of a ‘birth-strangled babe’ to the cauldron. Birth usually means the start of life, but this baby has already been killed. The Witch treats the finger like a normal ingredient, which shows how familiar cruelty is to her.",
+      "7": "The Third Witch lists the ‘Finger’ of a baby as though it were an ordinary ingredient. The focus on a body part reduces the child to something useful for the spell. ‘Birth-strangled’ then joins the beginning of life to a violent death. The repeated sounds in ‘Ditch-delivered by a drab’ make the line easy to chant, so its rhythm gives order to the horror it describes.",
+      "9": "Shakespeare makes birth an unstable idea before Macbeth trusts a prophecy about it. ‘Birth-strangled’ compresses the start and end of life into one compound, while the ‘Finger’ turns a dead child into an item the Witch can list. The ritual’s neat sound patterns make that violence sound routine. Later the bloody child promises safety from anyone ‘of woman born’. A scene that has already made birth strange encourages the audience to question a category that Macbeth takes for granted.",
+    },
+  },
+  "untie-winds": {
+    question: "What does Macbeth’s demand to the Witches reveal about his priorities as king?",
+    paragraphs: {
+      "5": "Macbeth wants the Witches to answer him even if they cause terrible damage. He imagines them letting the winds ‘fight / Against the churches’. This makes the wind sound like a force attacking people’s places of worship. Shakespeare shows how much Macbeth values his answers because he is prepared for other people to suffer to get them.",
+      "7": "The verb ‘untie’ imagines the winds as forces the Witches can release. Personifying them as fighters against churches gives that release damaging consequences for the whole country. The word ‘though’ frames the destruction as a possibility Macbeth will accept if the Witches tell him what he wants to know. Shakespeare presents a king who puts knowledge about his own future ahead of the security of his subjects.",
+      "9": "The accumulation that begins with ‘Though you untie the winds’ turns Macbeth’s request into a statement of what he is prepared to sacrifice. The attack on ‘churches’ imagines a threat to a source of collective order and refuge. After Duncan’s murder, the Old Man used unnatural weather and animal behaviour to make sense of a breach in the country’s order. Macbeth now volunteers an image of similar disorder before anything happens. He is willing to give up other people’s security in order to pursue certainty for himself.",
+    },
+  },
+  "double-sure": {
+    question: "How does Shakespeare show fear driving Macbeth’s decisions after he hears the apparitions?",
+    paragraphs: {
+      "5": "Macbeth first says ‘Then live, Macduff’ after hearing the prophecy that nobody born of a woman will hurt him. Moments later he says ‘Thou shalt not live’. The change shows that the promise has not taken away his fear. Macbeth thinks that deciding to kill Macduff will make him feel more certain he is safe.",
+      "7": "Shakespeare puts Macbeth’s opposing decisions close together. ‘Then live’ sounds like a conclusion drawn from the apparition’s promise, but ‘But yet’ immediately opens the issue again. Macbeth wants to make ‘assurance double sure’, even though assurance should already mean certainty. His final ‘Thou shalt not live’ makes his order sound firm while the reversals show how much fear lies behind it.",
+      "9": "Macbeth tries to turn an ambiguous prediction into a ‘bond of fate’, borrowing the language of a formal guarantee. His wish to make ‘assurance double sure’ exposes the gap between the certainty he claims and the safety he feels. The quick movement from ‘Then live’ to ‘Thou shalt not live’ also shows how much is his own decision. When he learns that Macduff has fled, he orders the destruction of Macduff’s household. The additional violence helps create the personal motive for the confrontation he was trying to avoid.",
+    },
+  },
+  "family-slaughtered": {
+    question: "How does Shakespeare present the human cost of Macbeth’s rule through Ross’s report?",
+    paragraphs: {
+      "5": "Ross’s report shows that Macbeth’s rule harms families. He tells Macduff that ‘your wife and babes’ were ‘savagely slaughtered’. The word ‘babes’ makes the children sound young and defenceless. ‘Savagely’ shows the cruelty of what was done to them. Shakespeare makes the audience see the suffering caused by Macbeth’s orders through the people Macduff has lost.",
+      "7": "Shakespeare moves from the intimate words ‘your wife and babes’ to the brutal phrase ‘savagely slaughtered’. The possessive ‘your’ turns a report about Scotland into a personal loss for Macduff. The line break leaves the names of his loved ones momentarily hanging before the next line confirms what happened. The repeated ‘s’ in ‘savagely slaughtered’ draws the words together, giving Ross’s brief report a force that a longer description might weaken.",
+      "9": "Macduff asks whether Ross has news about the ‘general cause’ or about an individual person. Ross’s ‘your wife and babes’ makes the country’s struggle painfully specific, while the line break briefly suspends the news before the blunt ‘savagely slaughtered’. Ross refuses to explain how they died because the detail would deepen Macduff’s suffering. The audience has seen the attack start in Act 4, Scene 2, so this scene can show what knowledge of it does to a family member. Macbeth’s violence becomes a shared political wrong through the grief of one person.",
+    },
+  },
+  "grief-anger": {
+    question: "How does Shakespeare present the relationship between grief and action in Malcolm’s advice?",
+    paragraphs: {
+      "5": "Malcolm tells Macduff to ‘let grief / Convert to anger’ after he hears that his family has been murdered. He wants Macduff to use his sadness to find the strength to fight Macbeth. The word ‘convert’ shows that Malcolm thinks one feeling can turn into another. Shakespeare connects the loss of Macduff’s family to his decision to confront Macbeth.",
+      "7": "Malcolm’s commands show how he wants grief to have an active purpose. ‘Convert’ suggests changing its form, while ‘Blunt not the heart’ makes the heart sound like a blade that could lose its edge. Earlier in the speech he calls the loss a ‘whetstone’, something used to sharpen a blade. Shakespeare connects Macduff’s feelings to his role in the campaign, making the strength of his response part of the strength he takes into battle.",
+      "9": "The scene allows grief and revenge to sit uneasily together. Macduff insists he must ‘feel it as a man’ and speaks about his family before Malcolm orders him to ‘Convert’ grief into anger. The whetstone image gives that loss a use in the campaign against Macbeth, but the command also shows a leader shaping another person’s response to bereavement. When Macduff later says ‘My voice is in my sword’, the earlier image comes to life. His sword carries the personal grief that made him ready to face the tyrant.",
+    },
+  },
+  "mind-heart": {
+    question: "How does Shakespeare make Macbeth’s confidence seem fragile as the enemy approaches?",
+    paragraphs: {
+      "5": "Macbeth claims that he will ‘never sag with doubt nor shake with fear’. The word ‘never’ makes him sound certain that he will stay brave as the army comes towards him. He puts his trust in the Witches’ promises. This makes his confidence fragile because he depends on what he thinks their words mean.",
+      "7": "Shakespeare gives Macbeth a balanced claim about ‘the mind I sway by’ and ‘the heart I bear’. The matching phrases make his mind and emotions sound under control. ‘Shall never’ then makes that confidence absolute. Yet the verbs ‘sag’ and ‘shake’ bring the physical signs of fear into the speech. Macbeth describes what he is afraid of becoming even as he insists that it can never happen.",
+      "9": "Macbeth’s claim to rule by his own ‘mind’ comes immediately after he repeats the spirits’ promises. That sequence makes the balanced line about mind and heart sound like an assertion of independent judgement supported by borrowed certainty. ‘Shall never’ leaves no room for a different reading of the prophecies. Later Birnam Wood appears to move and Macduff explains his birth. Both events expose gaps in Macbeth’s reading, so the confidence of this carefully balanced speech helps the audience measure how much he has staked on an uncertain interpretation.",
+    },
+  },
+  "poor-player": {
+    question: "How does the image of the ‘poor player’ show Macbeth’s changing view of power and life?",
+    paragraphs: {
+      "5": "Macbeth compares life to a ‘poor player’ after Lady Macbeth dies. A player is an actor, and ‘his hour upon the stage’ suggests that he has only a short time to perform. Macbeth once worked hard to gain power, but the image shows that he now thinks even an important life passes quickly.",
+      "7": "Shakespeare gives the actor two actions that sit uneasily together. He ‘struts’ as though he thinks he matters, then ‘frets’ as though he fears what may happen. The ‘hour upon the stage’ places a limit on both the proud display and the worry. The image fits Macbeth’s experience as king, since he has tried to appear powerful while repeatedly fearing that his power will be taken away.",
+      "9": "When Macbeth says a ‘poor player’ has only ‘his hour’, Shakespeare gives him a metaphor the audience can see at work in the theatre itself. The paired verbs ‘struts and frets’ also recall the king who promised to ‘play the humble host’ before fear took over his banquet. The performance once served a purpose by disguising his anxiety. After his wife’s death, even performing authority seems to him to have no lasting consequence. The audience can hear the collapse of his ambition without having to accept his judgement about every life.",
+    },
+  },
+  "voice-sword": {
+    question: "How does Shakespeare present the purpose of Macduff’s violence in his final confrontation with Macbeth?",
+    paragraphs: {
+      "5": "Macduff wants to confront Macbeth for what he has done to his family and Scotland. He says, ‘My voice is in my sword’. The sword stands for the action he is about to take when words can do no more. Shakespeare shows how Macduff’s grief becomes part of his decision to fight.",
+      "7": "Macduff’s short declaration ‘I have no words’ cuts off the possibility of discussion when Macbeth brings up the blood of his family. In ‘My voice is in my sword’, the metaphor makes the weapon carry something he wants to say. The repeated ‘my’ makes the challenge personal. Macduff’s fight matters to Scotland because he is opposing the tyrant, but it is also an answer to a wrong done to his own household.",
+      "9": "Macduff’s declaration gains force from the earlier scene in which he insists he must ‘feel it as a man’. By the time he says ‘My voice is in my sword’, he has already spoken and mourned. The metaphor allows his action to express that grief, recalling Malcolm’s image of the loss as a whetstone for his sword. Macbeth has used violence to guard his own position. Macduff’s challenge is directed at the man responsible for his family’s death, and its outcome allows Scotland to acknowledge a new king.",
+    },
+  },
 };
