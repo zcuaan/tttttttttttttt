@@ -71,6 +71,7 @@
 .quote-grade-option input:checked + span{background:var(--blue);color:var(--paper)}
 .quote-grade-option input:focus-visible + span{outline:2px solid var(--blue);outline-offset:2px}
 .quote-flashcard{container-type:inline-size;margin:0}
+.quote-flashcard-context{margin:13px 0 0;color:var(--muted);font-size:.8rem;line-height:1.45}
 .quote-flashcard-diagram{display:grid;gap:clamp(28px,4.8cqw,38px);position:relative;padding:19px 0 0}
 .quote-flashcard-notes{display:grid;grid-template-columns:repeat(var(--notes-per-row,2),minmax(0,1fr));gap:clamp(12px,3.5cqw,26px)}
 .quote-flashcard-top{grid-row:1}
@@ -80,7 +81,8 @@
 .quote-flashcard-note{max-width:35ch;font-size:.8rem;line-height:1.48;color:var(--ink)}
 .quote-flashcard-note h3{font-size:inherit;margin:0 0 4px}
 .quote-flashcard-note h3::before{content:'';display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;background:color-mix(in srgb,var(--marker) 77%,var(--ink))}
-.quote-flashcard-note p{margin:0}
+.quote-flashcard-note ul{margin:0;padding-inline-start:1em}
+.quote-flashcard-note li+li{margin-top:.22em}
 .quote-flashcard-reading mark{background:transparent;color:inherit;padding-inline:.045em;white-space:nowrap}
 .quote-flashcard-reading .is-highlighted{background:color-mix(in srgb,var(--marker) 28%,transparent)}
 .quote-flashcard[data-grade="9"] .quote-sound{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--marker) 76%,var(--ink));text-underline-offset:.11em;text-decoration-thickness:.045em}
@@ -107,6 +109,7 @@
  body:has(>.quote-print-sheet)>:not(.quote-print-sheet){display:none!important}
  .quote-print-sheet{display:block;print-color-adjust:exact;-webkit-print-color-adjust:exact}
  .quote-print-sheet>h1{font-size:14pt;margin:0 0 14pt}
+ .quote-print-sheet .quote-flashcard-context{margin:0 0 10pt}
  .quote-print-sheet .quote-flashcard-diagram{padding:0;gap:12pt}
  .quote-print-sheet .quote-flashcard-reading{grid-row:1;font-size:24pt}
  .quote-print-sheet .quote-flashcard-top{grid-row:2}

@@ -75,33 +75,33 @@
   const flowerReadings = {
     5: {
       top: [
-        ['look', 'Lady Macbeth gives an order', '“Look like” tells Macbeth to put on an act when Duncan arrives. Lady Macbeth is telling him how to behave.'],
-        ['flower', 'A harmless appearance', 'The flower seems harmless. Calling it “innocent” suggests that Duncan will see no reason to suspect Macbeth.'],
+        ['look', 'Lady Macbeth gives an order', ['“Look like” → Macbeth must act friendly when Duncan arrives.']],
+        ['flower', 'A harmless appearance', ['“Innocent flower” → Macbeth should look harmless so Duncan trusts him.']],
       ],
       bottom: [
-        ['serpent', 'The danger underneath', 'A serpent hidden under a flower can still do harm. Macbeth plans to hurt Duncan while appearing friendly.'],
+        ['serpent', 'The danger underneath', ['“Serpent” → Macbeth welcomes Duncan while planning to kill him.']],
       ],
     },
     7: {
       top: [
-        ['look', 'Paired imperatives', '“Look” and “be” let Lady Macbeth direct both how Macbeth appears and what he does. The commands show her taking charge of the plan.'],
-        ['flower', 'Simile', 'The simile compares Macbeth’s outward behaviour to an “innocent flower”. In a scene about murder, “innocent” makes his appearance of blamelessness part of the disguise.'],
+        ['look', 'Paired imperatives', ['“Look” → how Macbeth must appear.', '“Be” → what Macbeth must become.', 'Lady Macbeth gives both orders. She takes charge.']],
+        ['flower', 'Simile', ['“Innocent” → Macbeth looks like he has nothing to hide.', 'That makes his welcome easier for Duncan to trust.']],
       ],
       bottom: [
-        ['but', 'Contrast', '“But” turns from what Duncan will see to the threat he cannot see. The flower and serpent let the audience picture both at once.'],
-        ['under', 'Concealment', '“Under’t” makes the flower a hiding place. Macbeth’s welcome works the same way when he uses it to hide his plan from Duncan.'],
+        ['but', 'Contrast', ['“But” turns from a harmless flower to a dangerous serpent.', 'It puts the friendly welcome and the threat side by side.']],
+        ['under', 'Concealment', ['“Under’t” means “under it”.', 'The flower hides the serpent. Macbeth’s welcome hides the plot.']],
       ],
     },
     9: {
       top: [
-        ['look', 'Paired imperatives', '“Look” makes innocence something Macbeth can perform on command. The move to “be” asks him to take on the role of the threat beneath that performance.'],
-        ['like', 'Soft l sounds', 'The repeated /l/ in “Look like” and “flower” can give the opening a gentle sound that suits the harmless image.'],
-        ['flower', 'Simile and dramatic irony', 'The “innocent flower” suggests blamelessness. When Duncan later praises the castle’s “pleasant seat”, the audience knows what he cannot see. The welcome hides the threat inside.'],
+        ['look', 'Paired imperatives', ['“Look like” → put on a performance of innocence.', '“Be” → become the threat behind that performance.']],
+        ['like', 'Soft l sounds', ['The /l/ in “Look like” and “flower” can make the welcome sound inviting.', 'That false welcome helps lure Duncan in.']],
+        ['flower', 'Simile and dramatic irony', ['“Innocent flower” → simile makes Macbeth seem harmless.', 'Later, Duncan arrives at Macbeth’s castle and calls its setting a “pleasant seat”.', 'Duncan feels safe. The audience knows about the murder plot → dramatic irony.']],
       ],
       bottom: [
-        ['but', 'Plosive b sounds', 'The repeated /b/ in “But be” can make the turn sound abrupt. The shift from the softer opening makes the move from welcome to threat audible.'],
-        ['serpent', 'Biblical imagery', 'The serpent may recall the tempter in Eden. Lady Macbeth tells Macbeth to become the serpent while she herself tempts him towards wrongdoing.'],
-        ['under', 'Hospitality as cover', '“Under’t” makes the flower a hiding place. Macbeth later acknowledges his duty “as his host”. Lady Macbeth’s advice turns that duty to protect Duncan into a way to betray him.'],
+        ['but', 'Plosive b sounds', ['The sharp /b/ in “But be” cuts through the softer /l/.', 'The sound shifts from an inviting welcome to a threat.']],
+        ['serpent', 'Biblical imagery', ['The serpent may recall the snake that tempts Eve.', 'Lady Macbeth urges Macbeth to play the serpent while tempting him to kill Duncan.']],
+        ['under', 'Hospitality as cover', ['“Under’t” → flower hides serpent. Welcome hides the murder plot.', 'Later, Macbeth weighs up killing Duncan. He knows that “as his host”, he should protect him.', 'Macbeth uses the trust Duncan puts in a host to hide the danger.']],
       ],
     },
   };
@@ -137,7 +137,9 @@
     const top = create('div', 'quote-flashcard-notes quote-flashcard-top');
     const bottom = create('div', 'quote-flashcard-notes quote-flashcard-bottom');
     diagram.append(leaders, reading, top, bottom);
-    card.append(diagram, create('figcaption', 'quote-flashcard-source', meta));
+    const context = create('p', 'quote-flashcard-context',
+      'Before King Duncan arrives, Lady Macbeth tells Macbeth how to welcome him while hiding their plan to kill him.');
+    card.append(context, diagram, create('figcaption', 'quote-flashcard-source', meta));
 
     let connections = [];
     function alignLeaders() {
@@ -169,12 +171,14 @@
         const row = side === 'top' ? top : bottom;
         row.replaceChildren();
         row.style.setProperty('--notes-per-row', entries.length);
-        for (const [word, title, explanation] of entries) {
+        for (const [word, title, cues] of entries) {
           const phrase = reading.querySelector('[data-phrase="'+word+'"]');
           const tone = 'quote-tone-'+flowerTones[word];
           const note = create('div', 'quote-flashcard-note '+tone);
           note.id = 'flower-analysis-'+word;
-          note.append(create('h3', '', title), create('p', '', explanation));
+          const bullets = create('ul');
+          for (const cue of cues) bullets.append(create('li', '', cue));
+          note.append(create('h3', '', title), bullets);
           row.append(note);
           phrase.setAttribute('aria-describedby', note.id);
           if (phrase.matches('mark')) phrase.classList.add('is-highlighted');
