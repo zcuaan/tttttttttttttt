@@ -4,6 +4,7 @@
   const characterNames = new Map(characters.map(c => [c.id,c.title]));
   const themeNames = new Map(themes.map(t => [t.id,t.title]));
   const quoteById = new Map(quotes.map(q => [q.id,q]));
+  const models = typeof macbethModelParagraphs === 'undefined' ? {} : macbethModelParagraphs;
   const relevant = {
     brave:['macbeth'], trust:['macbeth'], unsex:['lady'], flower:['macbeth'],
     man:['macbeth'], feel:['malcolm'], vault:['duncan'], darkness:['witches','macbeth'],
@@ -240,6 +241,24 @@
   const flashcardGrades = [5, 7, 9];
   const flashcardTones = ['command', 'flower', 'serpent'];
 
+  function gradePicker(selectedGrade, selectGrade) {
+    const picker = create('fieldset', 'quote-grade-picker');
+    const choices = create('div', 'quote-grade-options');
+    for (const grade of flashcardGrades) {
+      const option = create('label', 'quote-grade-option');
+      const radio = create('input');
+      radio.type = 'radio';
+      radio.name = 'macbeth-quote-grade';
+      radio.value = grade;
+      radio.checked = grade === selectedGrade;
+      option.append(radio, create('span', '', 'Grade '+grade));
+      choices.append(option);
+    }
+    picker.append(create('legend', '', 'Choose your level'), choices);
+    picker.addEventListener('change', event => selectGrade(Number(event.target.value)));
+    return picker;
+  }
+
   function annotateQuote(reading, title, anchors) {
     const fragments = anchors.map(([words, ...notes], index) => ({
       words, notes, position: title.indexOf(words), key: 'part-'+index,
@@ -370,26 +389,14 @@
     }
 
     const toolbar = create('div', 'quote-grade-toolbar');
-    const picker = create('fieldset', 'quote-grade-picker');
-    const choices = create('div', 'quote-grade-options');
-    for (const grade of flashcardGrades) {
-      const option = create('label', 'quote-grade-option');
-      const radio = create('input');
-      radio.type = 'radio';
-      radio.name = 'macbeth-quote-grade';
-      radio.value = grade;
-      radio.checked = grade === 5;
-      option.append(radio, create('span', '', 'Grade '+grade));
-      choices.append(option);
-    }
-    picker.append(create('legend', '', 'Choose your level'), choices);
-    picker.addEventListener('change', event => selectGrade(event.target.value));
+    const picker = gradePicker(5, selectGrade);
     toolbar.append(picker, button('Print', 'quote-secondary', () => printFlashcard(card)));
     selectGrade(5);
     flashcardResize?.disconnect();
     flashcardResize = new ResizeObserver(alignLeaders);
     flashcardResize.observe(diagram);
     detail.append(toolbar, card);
+    return card;
   }
 
   function dialogIntro(kind,title,meta){
@@ -403,10 +410,11 @@
   function openAnalysis(q) {
     const meta = speaker(q)+' · '+tags(q).join(' · ');
     const flashcardData = typeof macbethFlashcards === 'undefined' ? undefined : macbethFlashcards[q.id];
+    let card;
     if (q.id === 'flower' || flashcardData) {
       dialog.classList.add('quote-dialog-graded');
       detail.replaceChildren(create('p', 'quote-dialog-kind', 'Quote analysis'));
-      gradedAnalysis(q, meta, flashcardData);
+      card = gradedAnalysis(q, meta, flashcardData);
     } else {
       dialogIntro('Quote analysis','“'+q.title+'”',meta);
       analysisPoints(q,detail);
@@ -416,14 +424,41 @@
       toggleSave(q);saveButton.textContent=saved.has(q.id)?'Remove from saved':'Save for active recall';
     });
     actions.append(saveButton);
+    if (models[q.id] || q.paragraph) {
+      actions.append(button('See model paragraph', 'quote-secondary', () =>
+        openParagraph(q, Number(card?.dataset.grade ?? 5))));
+    }
     detail.append(actions);
     openDialog();
   }
-  function openParagraph(q){
-    if(!q.paragraph)return;
+  function openParagraph(q, initialGrade = 5) {
+    const model = models[q.id];
+    if (!model && !q.paragraph) return;
+    const wasOpen = dialog.open;
+    flashcardResize?.disconnect();
     dialogIntro('Model paragraph','“'+q.title+'”',speaker(q)+' · '+tags(q).join(' · '));
-    detail.append(create('p','recall-prompt',q.paragraph));
+    let gradeControl;
+    if (model) {
+      const question = create('div', 'quote-model-question');
+      question.append(create('h3', '', 'Practice question'), create('p', '', model.question));
+      const answer = create('div', 'quote-model-answer');
+      answer.setAttribute('role', 'region');
+      const paragraph = create('p');
+      answer.append(paragraph);
+      function selectGrade(grade) {
+        answer.setAttribute('aria-label', 'Grade '+grade+' model paragraph');
+        paragraph.textContent = model.paragraphs[grade];
+      }
+      const picker = gradePicker(initialGrade, selectGrade);
+      gradeControl = picker.querySelector('input:checked');
+      selectGrade(initialGrade);
+      detail.append(question, picker, answer);
+    } else {
+      detail.append(create('p','recall-prompt',q.paragraph));
+    }
     openDialog();
+    dialog.scrollTop = 0;
+    if (wasOpen) (gradeControl ?? dialog.querySelector('#quote-dialog-close')).focus();
   }
   function render(){
     const tokens=normalize(search.value).split(' ').filter(Boolean);
@@ -447,7 +482,9 @@
       }else{const video=button('Video','');video.disabled=true;video.title='Video in development';actions.append(video);}
       actions.append(button('Analysis','analysis-button',()=>openAnalysis(q)));
       const paragraph=button('Model paragraph','',()=>openParagraph(q));
-      paragraph.disabled=!q.paragraph; if(!q.paragraph)paragraph.title='Model paragraph in development';actions.append(paragraph);
+      paragraph.disabled = !models[q.id] && !q.paragraph;
+      if (paragraph.disabled) paragraph.title = 'Model paragraph in development';
+      actions.append(paragraph);
       article.append(heading,save,actions);list.append(article);
     }
     updateSavedUI();
