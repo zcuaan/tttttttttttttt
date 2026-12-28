@@ -72,7 +72,147 @@
       section.append(ul); parent.append(section);
     }
   }
+  const flowerReadings = {
+    5: {
+      top: [
+        ['look', 'Lady Macbeth gives an order', '“Look like” tells Macbeth to put on an act when Duncan arrives. Lady Macbeth is telling him how to behave.'],
+        ['flower', 'A harmless appearance', 'The flower seems harmless. Calling it “innocent” suggests that Duncan will see no reason to suspect Macbeth.'],
+      ],
+      bottom: [
+        ['serpent', 'The danger underneath', 'A serpent hidden under a flower can still do harm. Macbeth plans to hurt Duncan while appearing friendly.'],
+      ],
+    },
+    7: {
+      top: [
+        ['look', 'Paired imperatives', '“Look” and “be” let Lady Macbeth direct both how Macbeth appears and what he does. The commands show her taking charge of the plan.'],
+        ['flower', 'Simile', 'The simile compares Macbeth’s outward behaviour to an “innocent flower”. In a scene about murder, “innocent” makes his appearance of blamelessness part of the disguise.'],
+      ],
+      bottom: [
+        ['but', 'Contrast', '“But” turns from what Duncan will see to the threat he cannot see. The flower and serpent let the audience picture both at once.'],
+        ['under', 'Concealment', '“Under’t” makes the flower a hiding place. Macbeth’s welcome works the same way when he uses it to hide his plan from Duncan.'],
+      ],
+    },
+    9: {
+      top: [
+        ['look', 'Paired imperatives', '“Look” makes innocence something Macbeth can perform on command. The move to “be” asks him to take on the role of the threat beneath that performance.'],
+        ['like', 'Soft l sounds', 'The repeated /l/ in “Look like” and “flower” can give the opening a gentle sound that suits the harmless image.'],
+        ['flower', 'Simile and dramatic irony', 'The “innocent flower” suggests blamelessness. When Duncan later praises the castle’s “pleasant seat”, the audience knows what he cannot see. The welcome hides the threat inside.'],
+      ],
+      bottom: [
+        ['but', 'Plosive b sounds', 'The repeated /b/ in “But be” can make the turn sound abrupt. The shift from the softer opening makes the move from welcome to threat audible.'],
+        ['serpent', 'Biblical imagery', 'The serpent may recall the tempter in Eden. Lady Macbeth tells Macbeth to become the serpent while she herself tempts him towards wrongdoing.'],
+        ['under', 'Hospitality as cover', '“Under’t” makes the flower a hiding place. Macbeth later acknowledges his duty “as his host”. Lady Macbeth’s advice turns that duty to protect Duncan into a way to betray him.'],
+      ],
+    },
+  };
+  const flowerTones = { look: 'command', like: 'soft', flower: 'flower', but: 'turn', serpent: 'serpent', under: 'hidden' };
+  const svgNamespace = 'http://www.w3.org/2000/svg';
+  let flashcardResize;
+
+  function printFlashcard(card) {
+    const sheet = create('article', 'quote-print-sheet');
+    const copy = card.cloneNode(true);
+    copy.querySelector('.quote-flashcard-leaders').remove();
+    for (const node of copy.querySelectorAll('[id], [aria-describedby]')) {
+      node.removeAttribute('id');
+      node.removeAttribute('aria-describedby');
+    }
+    sheet.append(create('h1', '', 'Quote analysis · Grade '+card.dataset.grade), copy);
+    document.querySelector('.quote-print-sheet')?.remove();
+    document.body.append(sheet);
+    window.addEventListener('afterprint', () => sheet.remove(), { once: true });
+    window.print();
+  }
+
+  function flowerAnalysis(meta) {
+    const card = create('figure', 'quote-flashcard');
+    const diagram = create('div', 'quote-flashcard-diagram');
+    const reading = create('blockquote', 'quote-flashcard-reading');
+    reading.innerHTML =
+      '<div>“<mark class="quote-tone-command" data-phrase="look"><span class="quote-sound quote-tone-soft">l</span>ook <span class="quote-sound quote-tone-soft" data-phrase="like">l</span>ike</mark> th’ <mark class="quote-tone-flower" data-phrase="flower">innocent f<span class="quote-sound quote-tone-soft">l</span>ower</mark>,</div>' +
+      '<div><mark class="quote-tone-turn" data-phrase="but"><span class="quote-sound quote-tone-turn">B</span>ut <span class="quote-sound quote-tone-turn">b</span>e</mark> the <mark class="quote-tone-serpent" data-phrase="serpent">serpent</mark> <mark class="quote-tone-hidden" data-phrase="under">under’t</mark>”</div>';
+    const leaders = document.createElementNS(svgNamespace, 'svg');
+    leaders.setAttribute('class', 'quote-flashcard-leaders');
+    leaders.setAttribute('aria-hidden', 'true');
+    const top = create('div', 'quote-flashcard-notes quote-flashcard-top');
+    const bottom = create('div', 'quote-flashcard-notes quote-flashcard-bottom');
+    diagram.append(leaders, reading, top, bottom);
+    card.append(diagram, create('figcaption', 'quote-flashcard-source', meta));
+
+    let connections = [];
+    function alignLeaders() {
+      const bounds = diagram.getBoundingClientRect();
+      if (!bounds.width) return;
+      const quote = reading.getBoundingClientRect();
+      for (const { phrase, note, path, side } of connections) {
+        const word = phrase.getBoundingClientRect();
+        const callout = note.getBoundingClientRect();
+        const above = side === 'top';
+        const wordX = word.left + word.width / 2 - bounds.left;
+        const noteX = callout.left + callout.width / 2 - bounds.left;
+        const wordY = (above ? quote.top - 5 : quote.bottom + 5) - bounds.top;
+        const noteY = (above ? callout.bottom + 6 : callout.top - 6) - bounds.top;
+        const bendY = (wordY + noteY) / 2;
+        path.setAttribute('d', 'M '+wordX+' '+wordY+' V '+bendY+' H '+noteX+' V '+noteY);
+      }
+    }
+
+    function selectGrade(grade) {
+      card.dataset.grade = grade;
+      connections = [];
+      leaders.replaceChildren();
+      for (const phrase of reading.querySelectorAll('[data-phrase]')) {
+        phrase.classList.remove('is-highlighted');
+        phrase.removeAttribute('aria-describedby');
+      }
+      for (const [side, entries] of Object.entries(flowerReadings[grade])) {
+        const row = side === 'top' ? top : bottom;
+        row.replaceChildren();
+        row.style.setProperty('--notes-per-row', entries.length);
+        for (const [word, title, explanation] of entries) {
+          const phrase = reading.querySelector('[data-phrase="'+word+'"]');
+          const tone = 'quote-tone-'+flowerTones[word];
+          const note = create('div', 'quote-flashcard-note '+tone);
+          note.id = 'flower-analysis-'+word;
+          note.append(create('h3', '', title), create('p', '', explanation));
+          row.append(note);
+          phrase.setAttribute('aria-describedby', note.id);
+          if (phrase.matches('mark')) phrase.classList.add('is-highlighted');
+
+          const path = document.createElementNS(svgNamespace, 'path');
+          path.setAttribute('class', tone);
+          leaders.append(path);
+          connections.push({ phrase, note, path, side });
+        }
+      }
+      alignLeaders();
+    }
+
+    const toolbar = create('div', 'quote-grade-toolbar');
+    const picker = create('fieldset', 'quote-grade-picker');
+    const choices = create('div', 'quote-grade-options');
+    for (const grade of [5, 7, 9]) {
+      const option = create('label', 'quote-grade-option');
+      const radio = create('input');
+      radio.type = 'radio';
+      radio.name = 'macbeth-quote-grade';
+      radio.value = grade;
+      radio.checked = grade === 5;
+      option.append(radio, create('span', '', 'Grade '+grade));
+      choices.append(option);
+    }
+    picker.append(create('legend', '', 'Choose your level'), choices);
+    picker.addEventListener('change', event => selectGrade(event.target.value));
+    toolbar.append(picker, button('Print', 'quote-secondary', () => printFlashcard(card)));
+    selectGrade(5);
+    flashcardResize?.disconnect();
+    flashcardResize = new ResizeObserver(alignLeaders);
+    flashcardResize.observe(diagram);
+    detail.append(toolbar, card);
+  }
+
   function dialogIntro(kind,title,meta){
+    dialog.classList.remove('quote-dialog-graded');
     detail.replaceChildren();
     detail.append(create('p','quote-dialog-kind',kind),create('h2','',title),create('p','quote-dialog-meta',meta));
   }
@@ -80,8 +220,15 @@
     if(!dialog.open)dialog.showModal();
   }
   function openAnalysis(q) {
-    dialogIntro('Quote analysis','“'+q.title+'”',speaker(q)+' · '+tags(q).join(' · '));
-    analysisPoints(q,detail);
+    const meta = speaker(q)+' · '+tags(q).join(' · ');
+    if (q.id === 'flower') {
+      dialog.classList.add('quote-dialog-graded');
+      detail.replaceChildren(create('p', 'quote-dialog-kind', 'Quote analysis'));
+      flowerAnalysis(meta);
+    } else {
+      dialogIntro('Quote analysis','“'+q.title+'”',meta);
+      analysisPoints(q,detail);
+    }
     const actions=create('div','quote-dialog-actions');
     const saveButton=button(saved.has(q.id)?'Remove from saved':'Save for active recall','quote-secondary',()=>{
       toggleSave(q);saveButton.textContent=saved.has(q.id)?'Remove from saved':'Save for active recall';
@@ -155,6 +302,7 @@
   review.addEventListener('click',reviewSaved);
   document.querySelector('#quote-dialog-close').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
+  dialog.addEventListener('close',()=>flashcardResize?.disconnect());
   addEventListener("pageshow",()=>requestAnimationFrame(()=>{render();updateSavedUI();}));
   render();updateSavedUI();
 })();
