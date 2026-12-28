@@ -85,13 +85,19 @@ button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #1672c
 
 
 
-.campus{--bg:#F8F7F2;--header:#FFFFFF;--ink:#293B3D;--muted:#64716C;--hero:#E7EEE7;--hero-ink:#28529A;--hero-muted:#456255;--card:#FFFFFF;--accent:#2856A3;--accent-ink:#FFFFFF;--tab:#FFFFFF;--tab-active:#E4EBF6;--tab-ink:#254475;--border:#DDE2D9;--radius:10px;--title-weight:900}
-.campus .hero{border:1px solid #D6E0D2;box-shadow:inset 0 -3px 0 #B9654F}
-.campus .hero-series{color:#3F654F}
+
+.campus{--bg:#F7F7F3;--header:#FFFFFF;--ink:#283331;--muted:#626E69;--hero:transparent;--hero-ink:#243B60;--hero-muted:#5E6B65;--card:#FFFFFF;--accent:#2856A3;--accent-ink:#FFFFFF;--tab:#FFFFFF;--tab-active:#E9EFE8;--tab-ink:#394941;--border:#DDE2DB;--radius:9px;--title-weight:800}
+.campus .mock-header{border-bottom-color:#DEE3DE}
+.campus .hero{border:0;border-bottom:1px solid #D9DFD7;border-radius:0;padding:7px 1px 16px;min-height:0;box-shadow:none}
+.campus .hero-series{font-weight:700;color:#A34A36}
+.campus .hero h2{letter-spacing:-.04em}
 .campus .brand-dot{border-color:#2856A3;box-shadow:inset 0 0 0 1px #B9654F}
-.campus .feature-label{color:#A34D39}
-.campus .tab.active{border-color:#CFDCEF;color:#204984}
-.campus .progress-track{background:#E1E8DD}
+.campus .cover{border-radius:5px}
+.campus .feature-label{color:#42634F}
+.campus .tab.active{border-color:#C7D7C8;color:#355843}
+.campus .feature{box-shadow:none}
+.campus .cta{width:max-content;max-width:100%;padding:9px 14px;margin-left:auto;border-radius:6px;box-shadow:none}
+.campus .progress-track{background:#E0E7E0}
 .campus .progress-copy span:last-child{color:#476652}
 .campus .next-lesson{border-left:3px solid #84A18B}
 @media(max-width:1120px){.options{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -166,7 +172,7 @@ button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #1672c
 <h3 class="up-next">Up next</h3><div class="next-lesson"><span class="next-art" aria-hidden="true"></span><span>Is Macbeth controlled by fate?</span><span class="arrow" aria-hidden="true">›</span></div>
 </div></div></section>
 <section class="option" id="option-10">
-<div class="option-heading"><div><strong>10. Campus classic</strong><p>Chalk white · uniform blue · sage · track red</p></div><button type="button" class="choose" data-number="10" data-name="Campus classic" aria-pressed="false">Choose 10</button></div>
+<div class="option-heading"><div><strong>10. Campus classic</strong><p>Chalk white · school blue · chalkboard green · track red</p></div><button type="button" class="choose" data-number="10" data-name="Campus classic" aria-pressed="false">Choose 10</button></div>
 <div class="mock campus" aria-label="Campus classic dashboard mock-up">
 <div class="mock-header"><span class="mock-brand"><span class="brand-dot" aria-hidden="true"></span>target tuition courses</span><span class="mock-home">All courses</span></div>
 <div class="mock-body"><div class="breadcrumb">Courses / Lit with Oli / Macbeth</div>
