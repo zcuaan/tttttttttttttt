@@ -33,6 +33,7 @@
   const dialog = document.querySelector('#quote-dialog');
   const detail = document.querySelector('#quote-dialog-content');
   const storeKey = 'target-tuition-macbeth-saved-quotes-v1';
+  let revisionAnalysisOrigin;
   function readSaved(fallback = new Set()) {
     try {
       const value = JSON.parse(localStorage.getItem(storeKey) || '[]');
@@ -134,7 +135,11 @@
         create('p', 'quote-revision-meta', speaker(quote) + ' · Act ' + act + ', scene ' + scene),
         create('p', 'quote-revision-tags', tags(quote).join(' · ')),
       );
-      const analysis = button('Analysis', 'quote-revision-action', () => openAnalysis(quote));
+      const analysis = button('Analysis', 'quote-revision-action', () => {
+        revisionAnalysisOrigin = { trigger: analysis, section: list.closest('details') };
+        openAnalysis(quote);
+      });
+      analysis.dataset.analysisQuote = quote.id;
       analysis.setAttribute('aria-label', 'Analysis of ' + quote.title);
       item.append(copy, analysis);
       return item;
@@ -310,7 +315,7 @@
     const bottom = create('div', 'quote-flashcard-notes quote-flashcard-bottom');
     diagram.append(leaders, reading, top, bottom);
     const context = create('p', 'quote-flashcard-context', flashcardData?.context ??
-      'Before King Duncan arrives, Lady Macbeth tells Macbeth how to welcome him while hiding their plan to kill him.');
+      'Before King Duncan arrives, Lady Macbeth tells Macbeth to welcome him while hiding her plan to have him killed.');
     card.append(context, diagram, create('figcaption', 'quote-flashcard-source', meta));
 
     let connections = [];
@@ -494,7 +499,17 @@
   review.addEventListener('click',reviewSaved);
   document.querySelector('#quote-dialog-close').addEventListener('click',()=>dialog.close());
   dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
-  dialog.addEventListener('close',()=>flashcardResize?.disconnect());
+  dialog.addEventListener('close', () => {
+    if (dialog.open) return;
+    flashcardResize?.disconnect();
+    const origin = revisionAnalysisOrigin;
+    revisionAnalysisOrigin = undefined;
+    if (!origin || origin.trigger.isConnected) return;
+    const { trigger, section } = origin;
+    const replacement = section.querySelector('[data-analysis-quote="' + trigger.dataset.analysisQuote + '"]');
+    const fallback = section.hidden ? revisionTab : section.querySelector('summary');
+    (replacement ?? fallback)?.focus({ preventScroll: true });
+  });
   function refreshSaved() {
     saved = readSaved(saved);
     updateSavedUI();

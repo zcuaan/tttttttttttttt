@@ -104,7 +104,7 @@ const macbethFlashcards = {
     ],
   },
   water: {
-    context: 'Macbeth has killed Duncan and returned with blood on his hands. Lady Macbeth tells him to wash and get rid of the evidence.',
+    context: 'After Macbeth kills Duncan, Lady Macbeth goes back to leave the daggers with Duncan’s guards. When she returns, she says a little water will clean their hands.',
     anchors: [
       ['little',
         ['She makes it sound easy', '“Little” makes washing away the evidence seem quick and simple.'],
@@ -206,16 +206,16 @@ const macbethFlashcards = {
     ],
   },
   'apparition-line': {
-    context: 'Macbeth goes back to the Witches for answers. An armed warning tells him to beware Macduff, then a second apparition gives him this promise.',
+    context: 'Macbeth goes back to the Witches for answers. An armed head warns him about Macduff. The next apparition, a bloody child, gives him this promise.',
     anchors: [
       ['none',
         ['Sounds like everyone is ruled out', 'Macbeth hears “none” and thinks nobody can hurt him.'],
         ['An absolute word', '“None” sounds like a guarantee. Macbeth takes it to mean that he is safe from everybody.'],
-        ['What he wants to hear', 'Macbeth has already been warned to beware Macduff. He lets the confident word “none” outweigh that warning.', 'His choice of interpretation helps explain why he takes the promise as permission to feel safe.']],
+        ['Confidence and doubt', 'After hearing “none”, Macbeth first dismisses the danger from Macduff.', 'He then decides to kill Macduff anyway, so he can feel doubly sure. The promise gives him confidence and leaves him fearful.']],
       ['of woman born',
         ['There is a loophole', 'Macduff later tells Macbeth he was cut from his mother’s womb. The promise has a hidden exception.'],
         ['Equivocation', 'The words sound as though they cover every person, but the prophecy uses “born” in a narrower sense than Macbeth expects.'],
-        ['A promise with two readings', 'Macbeth hears “born” as a word that covers everyone. Later, Macduff explains that he was cut from his mother’s womb.', 'The prophecy can be literally true and still lead Macbeth to a false conclusion.']],
+        ['A promise with two readings', 'Macbeth hears “born” as a word that covers everyone. Later, Macduff explains that he was cut from his mother’s womb.', 'The bloody child may hint at that unusual birth. Macbeth hears the assurance and misses the clue.']],
     ],
   },
   wren: {
@@ -249,7 +249,7 @@ const macbethFlashcards = {
     ],
   },
   bleed: {
-    context: 'In England, Macduff tries to persuade Malcolm to help Scotland. As they talk, he speaks about the country’s suffering under Macbeth.',
+    context: 'In England, Malcolm doubts whether he can trust Macduff. Macduff cries out for Scotland, which is suffering under Macbeth’s rule.',
     anchors: [
       ['Bleed, bleed',
         ['Scotland is hurt', 'Macduff speaks about Scotland as if it were a person who is bleeding.'],
@@ -267,7 +267,7 @@ const macbethFlashcards = {
       ['Out',
         ['A command', 'Lady Macbeth orders an imagined spot of blood to go away. It stays.'],
         ['The command no longer works', 'Earlier, Lady Macbeth gives orders that help Macbeth cover up the murder. Here she cannot make a stain disappear.'],
-        ['Her old manner survives', '“Out” has the force of a command, like the orders she gave before killing Duncan.', 'The audience sees her try to use that same force against a memory she cannot control.']],
+        ['Her old manner survives', '“Out” has the force of a command, like the orders she gave Macbeth before he killed Duncan.', 'The audience sees her try to use that same force against a memory she cannot control.']],
       ['damned',
         ['She curses the spot', '“Damned” shows how desperate and angry she feels about the stain.'],
         ['A sense of judgement', '“Damned” curses the blood but can also suggest that Lady Macbeth feels condemned herself.'],
