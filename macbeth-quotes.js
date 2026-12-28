@@ -108,6 +108,47 @@
   const flowerTones = { look: 'command', like: 'soft', flower: 'flower', but: 'turn', serpent: 'serpent', under: 'hidden' };
   const svgNamespace = 'http://www.w3.org/2000/svg';
   let flashcardResize;
+  const flashcardGrades = [5, 7, 9];
+  const flashcardTones = ['command', 'flower', 'serpent'];
+
+  function annotateQuote(reading, title, anchors) {
+    const fragments = anchors.map(([words, ...notes], index) => ({
+      words, notes, position: title.indexOf(words), key: 'part-'+index,
+      tone: flashcardTones[index % flashcardTones.length],
+    })).sort((a, b) => a.position-b.position);
+    const tones = Object.fromEntries(fragments.map(fragment => [fragment.key, fragment.tone]));
+    const readings = Object.fromEntries(flashcardGrades.map((grade, index) => {
+      const entries = fragments.map(fragment => {
+        const [heading, ...cues] = fragment.notes[index];
+        return [fragment.key, heading, cues];
+      });
+      const split = Math.ceil(entries.length / 2);
+      return [grade, { top: entries.slice(0, split), bottom: entries.slice(split) }];
+    }));
+
+    let line = create('div');
+    reading.append(line);
+    line.append('“');
+    function appendText(value) {
+      const parts = value.split(' / ');
+      line.append(parts[0]);
+      for (const next of parts.slice(1)) {
+        line = create('div', '', next);
+        reading.append(line);
+      }
+    }
+    let offset = 0;
+    for (const fragment of fragments) {
+      appendText(title.slice(offset, fragment.position));
+      const mark = create('mark', 'quote-tone-'+fragment.tone, fragment.words);
+      mark.dataset.phrase = fragment.key;
+      line.append(mark);
+      offset = fragment.position+fragment.words.length;
+    }
+    appendText(title.slice(offset));
+    line.append('”');
+    return { readings, tones };
+  }
 
   function printFlashcard(card) {
     const sheet = create('article', 'quote-print-sheet');
@@ -124,20 +165,27 @@
     window.print();
   }
 
-  function flowerAnalysis(meta) {
+  function gradedAnalysis(q, meta, flashcardData) {
     const card = create('figure', 'quote-flashcard');
     const diagram = create('div', 'quote-flashcard-diagram');
     const reading = create('blockquote', 'quote-flashcard-reading');
-    reading.innerHTML =
-      '<div>“<mark class="quote-tone-command" data-phrase="look"><span class="quote-sound quote-tone-soft">l</span>ook <span class="quote-sound quote-tone-soft" data-phrase="like">l</span>ike</mark> th’ <mark class="quote-tone-flower" data-phrase="flower">innocent f<span class="quote-sound quote-tone-soft">l</span>ower</mark>,</div>' +
-      '<div><mark class="quote-tone-turn" data-phrase="but"><span class="quote-sound quote-tone-turn">B</span>ut <span class="quote-sound quote-tone-turn">b</span>e</mark> the <mark class="quote-tone-serpent" data-phrase="serpent">serpent</mark> <mark class="quote-tone-hidden" data-phrase="under">under’t</mark>”</div>';
+    let readings = flowerReadings;
+    let tones = flowerTones;
+    if (flashcardData) {
+      ({ readings, tones } = annotateQuote(reading, q.title, flashcardData.anchors));
+      reading.classList.toggle('is-long', q.title.length > 54);
+    } else {
+      reading.innerHTML =
+        '<div>“<mark class="quote-tone-command" data-phrase="look"><span class="quote-sound quote-tone-soft">l</span>ook <span class="quote-sound quote-tone-soft" data-phrase="like">l</span>ike</mark> th’ <mark class="quote-tone-flower" data-phrase="flower">innocent f<span class="quote-sound quote-tone-soft">l</span>ower</mark>,</div>' +
+        '<div><mark class="quote-tone-turn" data-phrase="but"><span class="quote-sound quote-tone-turn">B</span>ut <span class="quote-sound quote-tone-turn">b</span>e</mark> the <mark class="quote-tone-serpent" data-phrase="serpent">serpent</mark> <mark class="quote-tone-hidden" data-phrase="under">under’t</mark>”</div>';
+    }
     const leaders = document.createElementNS(svgNamespace, 'svg');
     leaders.setAttribute('class', 'quote-flashcard-leaders');
     leaders.setAttribute('aria-hidden', 'true');
     const top = create('div', 'quote-flashcard-notes quote-flashcard-top');
     const bottom = create('div', 'quote-flashcard-notes quote-flashcard-bottom');
     diagram.append(leaders, reading, top, bottom);
-    const context = create('p', 'quote-flashcard-context',
+    const context = create('p', 'quote-flashcard-context', flashcardData?.context ??
       'Before King Duncan arrives, Lady Macbeth tells Macbeth how to welcome him while hiding their plan to kill him.');
     card.append(context, diagram, create('figcaption', 'quote-flashcard-source', meta));
 
@@ -167,13 +215,13 @@
         phrase.classList.remove('is-highlighted');
         phrase.removeAttribute('aria-describedby');
       }
-      for (const [side, entries] of Object.entries(flowerReadings[grade])) {
+      for (const [side, entries] of Object.entries(readings[grade])) {
         const row = side === 'top' ? top : bottom;
         row.replaceChildren();
         row.style.setProperty('--notes-per-row', entries.length);
         for (const [word, title, cues] of entries) {
           const phrase = reading.querySelector('[data-phrase="'+word+'"]');
-          const tone = 'quote-tone-'+flowerTones[word];
+          const tone = 'quote-tone-'+tones[word];
           const note = create('div', 'quote-flashcard-note '+tone);
           note.id = 'flower-analysis-'+word;
           const bullets = create('ul');
@@ -195,7 +243,7 @@
     const toolbar = create('div', 'quote-grade-toolbar');
     const picker = create('fieldset', 'quote-grade-picker');
     const choices = create('div', 'quote-grade-options');
-    for (const grade of [5, 7, 9]) {
+    for (const grade of flashcardGrades) {
       const option = create('label', 'quote-grade-option');
       const radio = create('input');
       radio.type = 'radio';
@@ -225,10 +273,11 @@
   }
   function openAnalysis(q) {
     const meta = speaker(q)+' · '+tags(q).join(' · ');
-    if (q.id === 'flower') {
+    const flashcardData = typeof macbethFlashcards === 'undefined' ? undefined : macbethFlashcards[q.id];
+    if (q.id === 'flower' || flashcardData) {
       dialog.classList.add('quote-dialog-graded');
       detail.replaceChildren(create('p', 'quote-dialog-kind', 'Quote analysis'));
-      flowerAnalysis(meta);
+      gradedAnalysis(q, meta, flashcardData);
     } else {
       dialogIntro('Quote analysis','“'+q.title+'”',meta);
       analysisPoints(q,detail);
