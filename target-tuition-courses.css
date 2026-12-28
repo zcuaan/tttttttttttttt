@@ -330,3 +330,25 @@ body{background:var(--canvas)}
 }
 @media(max-width:360px){.module-card summary{grid-template-columns:30px minmax(0,1fr) 9px;gap:6px}.module-count{display:none}.module-preview{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.module-arrow{transition:none}}
+
+/* Compact course catalogue — approved six-artwork sheet, including its lower row. */
+.cover-power,.cover-romeo,.cover-jekyll{--cover-y:97.69%;background-position:var(--cover-x,5.08744%) var(--cover-y);background-size:332.103321% 202.020202%;aspect-ratio:271/297}
+.cover-power{--cover-x:5.08744%;background-color:#34464b}
+.cover-romeo{--cover-x:49.92051%;background-color:#755147}
+.cover-jekyll{--cover-x:94.75358%;background-color:#313f3b}
+.compact-courses{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.compact-courses .course-card{display:grid;grid-template-columns:82px minmax(0,1fr);gap:13px;align-items:center;padding:13px;border:1px solid var(--outline);min-height:146px;border-radius:11px}
+.compact-courses .course-card>.cover-art{width:82px;border-radius:6px;align-self:start;margin-top:2px}
+.compact-courses .course-body{align-self:stretch;padding:0;gap:4px;min-width:0}
+.compact-courses .course-type{font-size:.68rem;color:var(--blue);font-weight:700;line-height:1.35}
+.compact-courses .course-card-planned .course-type{color:var(--green)}
+.compact-courses .course-body h3{font-size:1rem;line-height:1.25;font-weight:800;letter-spacing:-.025em;overflow-wrap:break-word}
+.compact-courses .course-author{font-size:.78rem;line-height:1.4}
+.compact-courses .course-bottom{margin-top:auto;padding-top:6px;justify-content:flex-start;align-items:center;gap:7px}
+.compact-courses .course-meta{font-size:.72rem}
+.compact-courses .course-action{padding:6px 9px;min-height:30px;font-size:.74rem;gap:5px;box-shadow:0 2px 0 #1D407C}
+.compact-courses .course-status{color:var(--muted);font-size:.73rem;font-weight:600}
+.compact-courses .course-card-available{border-color:var(--blue-edge);box-shadow:0 3px 0 #DEE8F8}
+@media(max-width:940px){.compact-courses{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.compact-courses{grid-template-columns:minmax(0,1fr);gap:11px}.compact-courses .course-card{grid-template-columns:72px minmax(0,1fr);min-height:117px;gap:13px;padding:11px}.compact-courses .course-card>.cover-art{width:72px}.compact-courses .course-body h3{font-size:1rem}.compact-courses .course-bottom{gap:10px}}
+@media(max-width:360px){.compact-courses .course-card{grid-template-columns:62px minmax(0,1fr);gap:10px}.compact-courses .course-card>.cover-art{width:62px}}
