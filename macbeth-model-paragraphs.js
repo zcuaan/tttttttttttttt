@@ -41,7 +41,7 @@ const macbethModelParagraphs = {
     }
   },
   "flower": {
-    "question": "How does Shakespeare present deception in *Macbeth*?",
+    "question": "How does Shakespeare present deception in Macbeth?",
     "paragraphs": {
       "5": "Shakespeare presents deception as looking friendly so that someone trusts you. Before Duncan arrives, Lady Macbeth tells Macbeth to look like an “innocent flower”. A flower seems harmless, so she wants Duncan to feel safe around him. She then tells Macbeth to be “the serpent under’t”. A serpent suggests danger, and it is hidden beneath the flower. Macbeth’s welcome is meant to hide the danger Duncan is in when he comes to stay.",
       "7": "Shakespeare shows how Macbeth’s welcome can hide the plot against Duncan. Lady Macbeth first tells Macbeth to “look like” an “innocent flower”, giving him an image of how to appear to his guest. She then tells him to “be” the serpent. The two commands give Macbeth a friendly role to perform in front of Duncan and a dangerous purpose to conceal. The word “under’t” connects the images because the serpent is hidden beneath the flower. In the same way, the welcome Duncan sees will give Macbeth a way to hide the murder plot from him.",
