@@ -1,20 +1,20 @@
 // Each anchor pairs an exact quote fragment with its Grade 5, 7 and 9 callouts.
 const macbethFlashcards = {
   fair: {
-    context: 'At the start of the play, the three Witches agree to meet Macbeth after the battle. He has yet to meet them.',
+    context: 'In the opening scene, the Witches agree to meet Macbeth after a battle. They chant this just before they leave.',
     anchors: [
-      ['Fair',
-        ['What looks good', '“Fair” here means good or pleasing.'],
-        ['Opposites', '“Fair” and “foul” usually mean opposite things. The Witches put them together.'],
-        ['Bait in the prophecy', 'Later, the Witches offer Macbeth a future crown. It sounds like good news, but pursuing it leads him towards murder.']],
-      ['foul',
-        ['What is bad', '“Foul” means bad. The Witches say something that looks good can still be harmful.'],
-        ['Appearance and reality', '“Fair is foul” makes it hard to judge what something really is by how it first appears.'],
-        ['Macbeth echoes the Witches', 'Before meeting them, Macbeth calls the day both “foul and fair”.', 'The audience hears the echo and can link him to the Witches before he knows them.']],
-      ['foul is fair',
-        ['Words swapped round', 'The second half puts the same two words in reverse order.'],
-        ['Reversal', '“Foul is fair” reverses “fair is foul”. Neither word keeps its usual place.'],
-        ['A rule that defeats itself', 'The reversal sounds like a rule, but it leaves the audience with no clear way to tell good from bad.', 'That uncertainty prepares us for promises that turn out differently from how Macbeth hears them.']],
+      ["Fair",
+        ["Good news", "“Fair” means good or pleasing. Later, the Witches’ prediction that Macbeth will be king sounds like good news to him."],
+        ["Paradox", "“Fair is foul” treats good and bad as if they are the same. The word “is” makes that impossible claim sound certain."],
+        ["Two claims sound equally certain", "The repeated “is” makes each side of the paradox sound like a rule.", "King James I took witchcraft seriously. An early audience might hear Macbeth’s echo of the chant as a sign that the Witches already have a hold on him."]],
+      ["foul",
+        ["A deadly choice", "“Foul” means bad. Macbeth tries to make the prediction come true by killing King Duncan."],
+        ["Macbeth echoes the chant", "Before the Witches speak to him, Macbeth calls the day “foul and fair”. The audience hears their words in his first line.", "That echo makes their later prediction feel like a threat, even as Macbeth hears it as good news."],
+        ["Macbeth changes “is” to “and”", "Macbeth’s first line lets both descriptions fit the same day.", "One scene earlier, the Captain calls him “brave” while describing him cutting a rebel open. The court already sees some brutal acts as heroic."]],
+      ["foul is fair",
+        ["The words swap places", "Good and bad trade places in the second half. The Witches make the audience doubt what sounds like good news."],
+        ["Chiasmus", "“Foul is fair” reverses the words and keeps the same rhythm. Each claim sounds as confident as its opposite."],
+        ["From chiasmus to equivocation", "Near the end, Macduff reveals that he was cut from his mother’s womb. Macbeth realises the Witches’ promise about anyone “of woman born” had a “double sense”.", "Shakespeare shows why equivocation works. Macbeth trusts the meaning he wants to hear."]],
     ],
   },
   brave: {
