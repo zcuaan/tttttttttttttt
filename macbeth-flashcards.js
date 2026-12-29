@@ -10,7 +10,7 @@ const macbethFlashcards = {
       ["foul",
         ["A deadly choice", "“Foul” means bad. Macbeth tries to make the prediction come true by killing King Duncan."],
         ["Macbeth echoes the chant", "Before the Witches speak to him, Macbeth calls the day “foul and fair”. The audience hears their words in his first line.", "That echo makes their later prediction feel like a threat, even as Macbeth hears it as good news."],
-        ["Macbeth can see both sides", "In his first line, Macbeth says “foul and fair”. “And” lets both descriptions fit.", "The Captain has just called him “brave” while describing him killing a rebel. The victory earns praise even though the killing is brutal."]],
+        ["Macbeth can see both sides", "In his first line, Macbeth says “foul and fair”. “And” lets both descriptions fit.", "The Captain has just called him “brave” while describing how he cut down the rebel Macdonwald. The victory earns praise even though the killing is brutal."]],
       ["foul is fair",
         ["The words swap places", "Good and bad trade places in the second half. The Witches make the audience doubt what sounds like good news."],
         ["Chiasmus", "“Foul is fair” reverses the words and keeps the same rhythm. Each claim sounds as confident as its opposite."],
