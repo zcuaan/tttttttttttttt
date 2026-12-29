@@ -224,14 +224,14 @@
     },
     9: {
       top: [
-        ['look', 'Paired imperatives', ['“Look like” → put on a performance of innocence.', '“Be” → become the threat behind that performance.']],
-        ['like', 'Soft l sounds', ['The /l/ in “Look like” and “flower” can make the welcome sound inviting.', 'That false welcome helps lure Duncan in.']],
-        ['flower', 'Simile and dramatic irony', ['“Innocent flower” → simile makes Macbeth seem harmless.', 'Later, Duncan arrives at Macbeth’s castle and calls its setting a “pleasant seat”.', 'Duncan feels safe. The audience knows about the murder plot → dramatic irony.']],
+        ["look", "Two commands, two roles", ["“Look like” tells Macbeth what to show Duncan.", "“Be” tells Macbeth what threat to conceal."]],
+        ["like", "Soft l sounds", ["The /l/ in “look like” and “flower” can make the welcome sound inviting."]],
+        ["flower", "The audience knows the plan", ["Later, Duncan calls the castle a “pleasant seat”. He feels safe. The audience already knows his hosts plan to kill him."]],
       ],
       bottom: [
-        ['but', 'Plosive b sounds', ['The sharp /b/ in “But be” cuts through the softer /l/.', 'The sound shifts from an inviting welcome to a threat.']],
-        ['serpent', 'Biblical imagery', ['The serpent may recall the snake that tempts Eve.', 'Lady Macbeth urges Macbeth to play the serpent while tempting him to kill Duncan.']],
-        ['under', 'Hospitality as cover', ['“Under’t” → flower hides serpent. Welcome hides the murder plot.', 'Later, Macbeth weighs up killing Duncan. He knows that “as his host”, he should protect him.', 'Macbeth uses the trust Duncan puts in a host to hide the danger.']],
+        ["but", "The change in sound", ["The sharp b sounds in “But be” break into the softer l sounds as the serpent appears."]],
+        ["serpent", "The serpent can recall Eve", ["The biblical serpent tempts Eve. Lady Macbeth urges Macbeth to play the serpent while tempting him to kill Duncan."]],
+        ["under", "A host can hide the danger", ["“Under’t” makes the flower a hiding place. Before the murder Macbeth admits that “as his host” he ought to protect Duncan.", "That duty is the very thing that makes his welcome believable."]],
       ],
     },
   };
