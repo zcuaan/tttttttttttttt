@@ -1,15 +1,13 @@
 // Reviewed model paragraphs, grouped by Quote Bank ID and grade.
 const macbethModelParagraphs = {
   "fair": {
-    "question": "How does Shakespeare use the Witches to make appearances seem unreliable?",
     "paragraphs": {
       "5": "Shakespeare makes the Witches hard to trust from the start. In “Fair is foul, and foul is fair”, “fair” means good and “foul” means bad. The Witches swap the words round, making good and bad harder to tell apart. This matters when they predict that Macbeth will be king. He hears good news and decides to kill King Duncan to take the crown. The opening line warns the audience to look for the danger in what sounds like a good promise.",
       "7": "Shakespeare makes the Witches sound certain even as they make their meaning hard to trust. “Fair is foul” is a paradox because “is” treats good and bad as if they are the same. The chiasmus gives the opposite claim, “foul is fair”, the same confident rhythm. When Macbeth first appears, he calls the day “foul and fair” before the Witches speak to him. The audience hears their words in his first line, so their later prediction that he will be king feels unsettling. Macbeth is drawn to the promise, while the audience has already heard how easily the Witches can turn a judgement round.",
-      "9": "Shakespeare uses the Witches to ask why people trust words that tell them what they want to hear. The opening paradox gives two incompatible judgements the same confident “is”, and the chiasmus gives each claim equal weight. In King James I’s reign, when witchcraft was taken seriously at court, Macbeth’s echo before the Witches speak to him could suggest that they already have a hold on him. Yet his “and” lets both judgements stand together. The Captain has just praised him as “brave” while describing a brutal killing, so the play’s human world can already make violence sound honourable. Near the end, Macduff reveals he was cut from his mother’s womb. Macbeth finally hears the “double sense” in the promise that no one “of woman born” can harm him. The Witches’ equivocation works because Macbeth treats the meaning that makes him feel invincible as the only possible one."
+      "9": "Shakespeare uses the Witches’ opening chant to make the audience question words that sound certain, long before Macbeth learns to do the same. In “Fair is foul, and foul is fair”, the repeated f sound makes two opposites sound alike. The Witches reverse the words but keep the same rhythm and the same confident “is”, so each claim sounds as certain as the one it contradicts. When Macbeth first appears, he calls the day “foul and fair”. His “and” lets both descriptions fit. The Captain has just called him “brave” while describing a brutal killing, so the audience can see how a victory might deserve both words. Later, when Macbeth is told that nobody “of woman born” can harm him, he settles on the meaning that makes him feel safe. Once Macduff reveals that he was cut from his mother’s womb, Macbeth says the Witches kept their promise to his “ear” but broke it to his “hope”. That difference is what the opening prepares us for. Macbeth hears the words correctly, then lets what he hopes for decide what they mean."
     }
   },
   "brave": {
-    "question": "How does Shakespeare use the Captain’s description of Macbeth to shape our first impression of him?",
     "paragraphs": {
       "5": "Shakespeare first presents Macbeth as a brave soldier who fights for King Duncan. The wounded Captain calls him “brave Macbeth” when he reports what happened in battle. “Brave” shows that the Captain admires him because he fought to protect the king and defeat a rebel. Macbeth has yet to appear onstage, so the audience first gets to know him through someone who respects him. This makes him seem loyal and worthy of praise.",
       "7": "Shakespeare gives Macbeth a reputation for bravery before he appears. The Captain calls him “brave Macbeth” in a report to Duncan, so the praise comes in front of the king. The adjective “brave” helps the audience understand why Duncan values him. The Captain also describes how violently Macbeth fought. In this battle, the violence serves Duncan and protects Scotland, which explains why the Captain admires it. This first impression makes Macbeth’s later decision to murder Duncan a clear betrayal of the king whose rule he once defended.",
@@ -17,7 +15,6 @@ const macbethModelParagraphs = {
     }
   },
   "darkness": {
-    "question": "How does Shakespeare present Banquo’s response to the Witches’ predictions?",
     "paragraphs": {
       "5": "Shakespeare presents Banquo as cautious about what the Witches tell Macbeth. He calls them “instruments of darkness” when part of their prediction comes true. “Instruments” means tools, which suggests that Banquo thinks the Witches are working for an evil power. “Darkness” also suggests that their purpose is hidden. Banquo can see why Macbeth wants to believe them, but he warns him that the good news may lead him into danger.",
       "7": "Shakespeare uses Banquo to show why a true prediction might still be dangerous. His description of the Witches as “instruments” makes them sound like tools used to achieve a purpose. Banquo cannot see that purpose clearly, which fits the word “darkness”. Macbeth has just been told that he really is Thane of Cawdor, as the Witches predicted. For Macbeth, this makes a future crown sound possible. Banquo sees how the same piece of good news might make Macbeth trust a promise before he has thought about where it could lead him.",
@@ -25,7 +22,6 @@ const macbethModelParagraphs = {
     }
   },
   "trust": {
-    "question": "How does Shakespeare present the danger of Duncan’s trust?",
     "paragraphs": {
       "5": "Shakespeare shows that Duncan can trust people who later betray him. Duncan says he placed “an absolute trust” in the former Thane of Cawdor, who turned against him. “Absolute” means complete, so Duncan had no doubt about this man’s loyalty. Macbeth then arrives and Duncan welcomes him as a loyal soldier. Because Macbeth later kills Duncan, the audience sees that Duncan is again placing his trust in someone who will harm him.",
       "7": "Shakespeare presents Duncan’s trust as dangerous because he is so certain about the people he rewards. The adjective “absolute” describes how fully he trusted the former Thane of Cawdor. Now that this man has betrayed him, Duncan knows how badly that trust was placed. Macbeth enters just after Duncan admits this. The audience has already heard Macbeth consider murder after the Witches’ prediction, while Duncan sees the soldier who has served him well. The timing creates dramatic irony because Duncan welcomes Macbeth with the same confidence he has just had reason to question.",
@@ -33,7 +29,6 @@ const macbethModelParagraphs = {
     }
   },
   "unsex": {
-    "question": "How does Shakespeare present Lady Macbeth’s attempt to make herself ready for Duncan’s murder?",
     "paragraphs": {
       "5": "Shakespeare presents Lady Macbeth as determined to prepare herself for Duncan’s murder. Before the king comes to stay, she calls on spirits to “unsex me here”. She wants them to take away the qualities she associates with being a woman because she thinks these feelings might make it harder to go through with the murder. The word “here” makes the request sound urgent. She wants the spirits to change her in time for Duncan’s arrival.",
       "7": "Shakespeare presents Lady Macbeth as someone who thinks she must suppress pity before Duncan arrives. The command “unsex” shows how firmly she links pity with being a woman and sees it as a problem for her plan. Yet the pronoun “me” makes Lady Macbeth the person who has to be changed. She gives the order, but she needs the spirits to carry it out for her. “Here” makes her demand immediate. The short command shows both her determination to act and her anxiety about the feelings that might stand in her way.",
@@ -41,7 +36,6 @@ const macbethModelParagraphs = {
     }
   },
   "flower": {
-    "question": "How does Shakespeare present deception in Macbeth?",
     "paragraphs": {
       "5": "Shakespeare presents deception as looking friendly so that someone trusts you. Before Duncan arrives, Lady Macbeth tells Macbeth to look like an “innocent flower”. A flower seems harmless, so she wants Duncan to feel safe around him. She then tells Macbeth to be “the serpent under’t”. A serpent suggests danger, and it is hidden beneath the flower. Macbeth’s welcome is meant to hide the danger Duncan is in when he comes to stay.",
       "7": "Shakespeare shows how Macbeth’s welcome can hide the plot against Duncan. Lady Macbeth first tells Macbeth to “look like” an “innocent flower”, giving him an image of how to appear to his guest. She then tells him to “be” the serpent. The two commands give Macbeth a friendly role to perform in front of Duncan and a dangerous purpose to conceal. The word “under’t” connects the images because the serpent is hidden beneath the flower. In the same way, the welcome Duncan sees will give Macbeth a way to hide the murder plot from him.",
@@ -49,7 +43,6 @@ const macbethModelParagraphs = {
     }
   },
   "man": {
-    "question": "How does Shakespeare present Lady Macbeth’s use of manhood to pressure Macbeth?",
     "paragraphs": {
       "5": "Shakespeare presents Lady Macbeth as someone who uses Macbeth’s pride to change his mind about killing Duncan. When she says “When you durst do it, then you were a man”, she makes being a man depend on whether he dares to go through with the murder. “Durst” means “dared”, so she makes killing Duncan sound like an act of courage. By questioning Macbeth’s bravery, she makes it harder for him to stand by his decision to stop.",
       "7": "Shakespeare shows Lady Macbeth using the idea of manhood to turn Macbeth’s hesitation into something he feels he must defend. “When” and “then” make her approval depend on a condition. In her view he earns the title of “a man” by daring to carry out the murder. The word “durst” shifts attention from Duncan’s death to Macbeth’s courage. Just before this, Macbeth argues that a man should know where to stop. Lady Macbeth takes the same word and uses it to make stopping look like a failure, which puts pressure on him to prove himself.",
@@ -57,7 +50,6 @@ const macbethModelParagraphs = {
     }
   },
   "vault": {
-    "question": "How does Shakespeare present ambition as dangerous for Macbeth?",
     "paragraphs": {
       "5": "Shakespeare presents ambition as dangerous because it pushes Macbeth towards a murder he knows is wrong. Before killing Duncan, Macbeth thinks about why he wants to do it and describes his motive as “vaulting ambition”. The word “vaulting” suggests a powerful jump that might go too far. Macbeth wants to rise high enough to become king, but he can already see that trying to get there may make him fall.",
       "7": "Shakespeare presents ambition as a force that can bring Macbeth down by pushing him too far. “Vaulting” suggests a leap. In the lines that follow, Macbeth pictures ambition going too far and falling, so the same movement that takes him upwards also threatens him. He has just explained that Duncan trusts him as a relative, subject and host. Those duties give Macbeth reasons to protect the king, yet his desire for the crown pulls him towards the murder. Shakespeare makes the danger clear by having Macbeth recognise it before he acts.",
@@ -65,7 +57,6 @@ const macbethModelParagraphs = {
     }
   },
   "water": {
-    "question": "How does Shakespeare present Lady Macbeth’s attitude to guilt after Duncan’s murder?",
     "paragraphs": {
       "5": "Shakespeare presents Lady Macbeth as confident that the murder can be dealt with quickly. After Macbeth kills Duncan, she tells him that “a little water clears us of this deed”. “Little” suggests that she thinks they only need a small amount of water to wash the blood off their hands. She focuses on getting rid of the evidence so that people will not suspect them. To her, cleaning their hands seems to solve the problem they face.",
       "7": "Shakespeare shows Lady Macbeth treating guilt as something that can be washed away. Macbeth has just wondered whether an ocean could clean his hand, but Lady Macbeth replies that “a little water” will do. The change from an ocean to a small amount of water shows how much simpler she thinks the problem is. “Clears us” can suggest both washing off the blood and freeing them from blame. She also calls the murder “this deed”, avoiding Duncan’s name while she focuses on what they must do next. Her language makes the cover-up sound manageable.",
@@ -73,7 +64,6 @@ const macbethModelParagraphs = {
     }
   },
   "neptune": {
-    "question": "How does Shakespeare present Macbeth’s guilt immediately after Duncan’s murder?",
     "paragraphs": {
       "5": "Shakespeare presents Macbeth’s guilt as overwhelming after he kills Duncan. Looking at the blood on his hand, Macbeth asks whether even “all great Neptune’s ocean” could wash it clean. Neptune is a sea god, so Macbeth is imagining far more water than he needs to wash his hands. This shows how large the problem feels to him. He is afraid that the blood, and the guilt it represents, will stay with him.",
       "7": "Shakespeare uses an exaggerated image to show that Macbeth’s guilt already feels impossible to remove. “All great Neptune’s ocean” makes the amount of water as large as Macbeth can imagine, yet he still asks whether it could clean “my hand”. The contrast between one hand and a whole ocean shows how much blame he feels for his own action. Lady Macbeth later tells him that only “a little water” is needed. She is thinking about removing the visible blood, while Macbeth’s question shows that he is already worried about a stain that washing may never remove.",
@@ -81,7 +71,6 @@ const macbethModelParagraphs = {
     }
   },
   "sleep": {
-    "question": "How does Shakespeare use sleep to show the effect of the murder on Macbeth?",
     "paragraphs": {
       "5": "Shakespeare uses sleep to show that killing Duncan has taken away Macbeth’s peace. After the murder, Macbeth tells Lady Macbeth that he thought he heard a voice say “Macbeth does murder sleep”. He has just killed the sleeping Duncan, and he now fears that he has lost the chance to rest peacefully himself. The word “murder” makes the loss of sleep sound serious and permanent. Macbeth is frightened by what the crime may do to him.",
       "7": "Shakespeare links Macbeth’s crime to its effect on him through the phrase “murder sleep”. Macbeth has killed Duncan in his sleep, and the voice he thinks he hears uses the same violent action to describe what has happened to peaceful rest. This gives the consequence a connection to the crime. The voice also calls him “Macbeth”, making the words sound like an accusation aimed at him personally. Nobody has exposed him as Duncan’s killer at this point. His fear has already made him feel as though he is being named and judged.",
@@ -89,7 +78,6 @@ const macbethModelParagraphs = {
     }
   },
   "fears": {
-    "question": "How does Shakespeare show that becoming king has failed to make Macbeth secure?",
     "paragraphs": {
       "5": "Shakespeare shows that Macbeth still feels afraid after becoming king. He says that his “fears in Banquo stick deep” because the Witches have predicted that Banquo’s family will have kings in it. “Stick deep” makes the fear sound as though it is stuck inside Macbeth and is hard to remove. He already has the crown, yet he is still worried about who will have it after him. Being king has given him another reason to feel afraid.",
       "7": "Shakespeare contrasts Macbeth’s position as king with the fear he admits when he is alone. “Our” can sound like the formal way a king speaks. It gives Macbeth a voice of authority, but “fears” shows what that voice is trying to contain. The phrase “stick deep” makes his worry about Banquo feel like something lodged inside him. Banquo was once a fellow soldier, and the prediction about his descendants makes Macbeth see him as a threat to his future. The crown lets Macbeth speak as a ruler while leaving him more anxious about those around him.",
@@ -97,7 +85,6 @@ const macbethModelParagraphs = {
     }
   },
   "scorpions": {
-    "question": "How does Shakespeare present the effects of power on Macbeth’s state of mind?",
     "paragraphs": {
       "5": "Shakespeare shows that becoming king has made Macbeth more worried. He tells Lady Macbeth that his mind is “full of scorpions” because he is afraid of Banquo and his son Fleance. Scorpions can sting, so comparing his thoughts to them shows how painful and frightening they feel. The word “full” suggests that he finds it hard to think about anything else. Even with the crown, Macbeth cannot enjoy being king because he is scared of losing it.",
       "7": "Shakespeare shows that power has filled Macbeth’s mind with fear. The metaphor “scorpions” makes his thoughts seem painful and dangerous, and “full” suggests that these thoughts crowd out everything else. His worries about Banquo and Fleance now occupy the attention he once gave to getting the crown. Macbeth tells Lady Macbeth about his state of mind, but he keeps his plan to have Banquo killed from her. The difference between what he tells her and what he keeps private shows how his fears are driving him to act alone.",
@@ -105,7 +92,6 @@ const macbethModelParagraphs = {
     }
   },
   "blood-blood": {
-    "question": "How does Shakespeare show that one act of violence leads to another?",
     "paragraphs": {
       "5": "Shakespeare shows that Macbeth expects more violence after having Banquo killed. At the banquet, Macbeth sees Banquo’s ghost and later says that “blood will have blood”. The repeated word “blood” makes it sound as though one murder brings more trouble and killing. Macbeth hoped that Banquo’s death would make him feel safer as king, but the ghost frightens him in front of his guests. Killing Banquo has given Macbeth another reason to be afraid.",
       "7": "Shakespeare makes the consequences of Macbeth’s violence sound hard to escape. “Will” makes the claim that “blood will have blood” sound certain, as though one murder must lead to another. The repetition also makes the line return to the same word, reflecting how Macbeth keeps coming back to the violence he has caused. He says this after seeing Banquo’s ghost at the banquet. He arranged Banquo’s death to remove a threat to his position, yet the ghost returns during a public occasion and makes it harder for him to appear in control.",
@@ -113,7 +99,6 @@ const macbethModelParagraphs = {
     }
   },
   "apparition-line": {
-    "question": "How does Shakespeare present the danger of the confidence Macbeth takes from the predictions?",
     "paragraphs": {
       "5": "Shakespeare shows that the prediction makes Macbeth feel safer than he really is. The Witches call up an apparition which says that “none of woman born” can harm him. “None” sounds as though it rules out every person, so Macbeth takes the words as a promise that no enemy can defeat him. Later, Macduff tells Macbeth he was cut from his mother’s womb. Macbeth then finds out that the promise has an exception he had never considered.",
       "7": "Shakespeare makes the prediction dangerous by giving it wording that sounds more certain than it is. The word “none” encourages Macbeth to think of a complete guarantee, which matters because an earlier apparition has just told him to beware Macduff. Macbeth gives more weight to the promise of safety. Yet everything depends on what counts as being “born”. When Macduff later reveals he was cut from his mother’s womb, the words can be understood more narrowly. This equivocation makes Macbeth’s confidence depend on a reading that suits what he wants to believe.",
@@ -121,7 +106,6 @@ const macbethModelParagraphs = {
     }
   },
   "wren": {
-    "question": "How does Shakespeare use the wren to present courage as a way of protecting others?",
     "paragraphs": {
       "5": "Shakespeare shows that courage can come from wanting to protect someone. After Macduff leaves for England, Lady Macduff talks about “the poor wren”. A wren is a small bird, and “poor” makes it sound vulnerable. Even this little bird will fight an owl to defend its chicks. Lady Macduff uses the example to question why her husband has left his family behind. The bird helps her show how much parents will risk for their young.",
       "7": "Shakespeare uses the wren to give courage a meaning based on care for others. “Poor” draws attention to how vulnerable the little bird is, which makes its willingness to fight an owl more impressive. Its courage comes from having chicks to defend. When Lady Macduff talks about the bird, her husband has left for England and she is frightened for her family. The comparison asks the audience to think about whether the family has someone to protect it. The threat she imagines becomes real when the murderers arrive soon afterwards.",
@@ -129,7 +113,6 @@ const macbethModelParagraphs = {
     }
   },
   "feel": {
-    "question": "How does Shakespeare use Macduff’s grief to present a different idea of manhood?",
     "paragraphs": {
       "5": "Shakespeare presents Macduff as a man who needs to grieve for his family. After Macduff learns they have been killed, Malcolm urges him to respond like a man. Macduff says “I must also feel it as a man”. The word “must” shows that feeling his loss is something he needs to do. “Also” suggests that he can grieve for his family and still act against Macbeth. Shakespeare shows that both responses can be part of being a man.",
       "7": "Shakespeare uses Macduff’s grief to make room for feeling in the play’s idea of manhood. When Malcolm urges him to act after his family’s murder, Macduff uses “must” to insist that he has a duty to feel their loss. The word “also” puts that duty alongside action. Earlier, Lady Macbeth makes Macbeth’s claim to being “a man” depend on whether he dares to kill Duncan. Macduff gives the phrase a wider meaning by using it to explain why he needs to grieve for the people he loves before acting against Macbeth.",
@@ -137,7 +120,6 @@ const macbethModelParagraphs = {
     }
   },
   "bleed": {
-    "question": "How does Shakespeare show that Macbeth’s violence has hurt the whole of Scotland?",
     "paragraphs": {
       "5": "Shakespeare shows Scotland suffering when Macduff cries out “Bleed, bleed, poor country!” while speaking to Malcolm in England. “Bleed” makes Scotland sound like a person with a wound. The repetition suggests that the country keeps being hurt under Macbeth’s rule. Calling it “poor” also shows that Macduff feels sorry for the people who are suffering. Macbeth’s violence has affected far more people than the king he murdered.",
       "7": "Shakespeare uses Macduff’s words to show that the harm caused by Macbeth has spread across Scotland. In “Bleed, bleed, poor country!”, Macduff personifies Scotland as a wounded body. Repeating “bleed” makes the injury sound as though it is still happening. “Poor” gives the line a tone of pity, making it clear that Macduff is thinking about the people suffering under Macbeth’s rule. This shows a difference in what the two men care about. Macbeth fears losing his crown, while Macduff sees the human cost of the violence used to keep it.",
@@ -145,7 +127,6 @@ const macbethModelParagraphs = {
     }
   },
   "spot": {
-    "question": "How does Shakespeare use the sleepwalking scene to show Lady Macbeth’s guilt?",
     "paragraphs": {
       "5": "Shakespeare shows how badly Lady Macbeth is affected by guilt when she walks in her sleep. She says “Out, damned spot!” and rubs her hands as though they have blood on them. “Out” is a command, showing how desperately she wants the mark to go away. There is no real blood on her hands, but she still behaves as though she has to wash it off. The spot shows that she cannot forget her part in Duncan’s murder.",
       "7": "Shakespeare shows Lady Macbeth losing control through a command that no longer works. “Out” sounds like the orders she gave Macbeth around the time of Duncan’s murder. Here she tells a stain to disappear, yet rubbing her hands does nothing to bring her relief. The word “spot” makes the mark sound very small. Earlier, Lady Macbeth said that “a little water” would clear them, so the size of the mark makes her struggle seem even more painful. Her actions show that the memory of the murder is harder to remove than the blood ever was.",
@@ -153,7 +134,6 @@ const macbethModelParagraphs = {
     }
   },
   "shadow": {
-    "question": "How does Shakespeare present Macbeth’s view of life near the end of the play?",
     "paragraphs": {
       "5": "Shakespeare shows that Macbeth sees life as empty after hearing that Lady Macbeth has died. He calls it “a walking shadow”. A shadow has a shape that we can see, but it has no solid body. This makes life seem as though it has very little value to him. The word “walking” also suggests that life keeps moving, even though Macbeth can no longer see a reason for going on.",
       "7": "Shakespeare uses the image of “a walking shadow” to show life carrying on after Macbeth has lost his sense of purpose. “Walking” gives the image movement, while “shadow” makes what is moving seem thin and without substance. This lets Macbeth picture life continuing when it no longer feels worth much. He is speaking after being told that his wife has died, but he begins with “Life’s but” as if his loss has told him something about life in general. The speech gives the audience a view of how deeply his own situation has shaped what he can see.",
@@ -161,7 +141,6 @@ const macbethModelParagraphs = {
     }
   },
   "butcher": {
-    "question": "How does Shakespeare use Malcolm’s closing speech to shape our judgement of Macbeth and Lady Macbeth?",
     "paragraphs": {
       "5": "Shakespeare gives Malcolm harsh words for Macbeth and Lady Macbeth at the end of the play. After Macbeth has been killed, Malcolm calls him a “butcher”, which makes him sound like a cruel killer. He describes Lady Macbeth as “fiend-like”, comparing her to an evil spirit. The words show that Malcolm blames both of them for the harm done during Macbeth’s rule. His judgement helps the audience see how much damage has been done by the time he takes over.",
       "7": "Shakespeare uses Malcolm’s closing speech to judge what Macbeth and Lady Macbeth did to gain power. “Butcher” changes how we hear the praise Macbeth received at the beginning, when the Captain called him “brave Macbeth”. His violence first helped defend Duncan, while later he used it to take and keep the crown. “Fiend-like” also gives Lady Macbeth a harsh public label. Because the audience has seen her sleepwalking and trying to wash her hands, we know she suffered in private as well as causing harm. Malcolm’s verdict makes the damage clear while leaving some of her experience outside his account.",

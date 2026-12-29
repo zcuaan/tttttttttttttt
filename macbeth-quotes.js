@@ -441,8 +441,6 @@
     dialog.classList.add('quote-dialog-model');
     let gradeControl;
     if (model) {
-      const question = create('div', 'quote-model-question');
-      question.append(create('h3', '', 'Practice question'), create('p', '', model.question));
       const answer = create('div', 'quote-model-answer');
       answer.setAttribute('role', 'region');
       const paragraph = create('p');
@@ -454,7 +452,7 @@
       const picker = gradePicker(initialGrade, selectGrade);
       gradeControl = picker.querySelector('input:checked');
       selectGrade(initialGrade);
-      detail.append(question, picker, answer);
+      detail.append(picker, answer);
     } else {
       detail.append(create('p','recall-prompt',q.paragraph));
     }
