@@ -477,9 +477,6 @@
       const save=button('','quote-bookmark',()=>toggleSave(q));save.dataset.quote=q.id;
       const shape=create('span','bookmark-shape');shape.setAttribute('aria-hidden','true');save.append(shape);
       const actions=create('div','quote-actions');
-      if(q.videoUrl){
-        const video=create('a','','Video');video.href=q.videoUrl;actions.append(video);
-      }else{const video=button('Video','');video.disabled=true;video.title='Video in development';actions.append(video);}
       actions.append(button('Analysis','analysis-button',()=>openAnalysis(q)));
       const paragraph=button('Model paragraph','quote-model-button',()=>openParagraph(q));
       paragraph.disabled = !models[q.id] && !q.paragraph;
