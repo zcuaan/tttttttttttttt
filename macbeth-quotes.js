@@ -202,77 +202,20 @@
       section.append(ul); parent.append(section);
     }
   }
-  const flowerReadings = {
-    5: {
-      top: [
-        ['look', 'Lady Macbeth gives an order', ['“Look like” → Macbeth must act friendly when Duncan arrives.']],
-        ['flower', 'A harmless appearance', ['“Innocent flower” → Macbeth should look harmless so Duncan trusts him.']],
-      ],
-      bottom: [
-        ['serpent', 'The danger underneath', ['“Serpent” → Macbeth welcomes Duncan while planning to kill him.']],
-      ],
-    },
-    7: {
-      top: [
-        ['look', 'Paired imperatives', ['“Look” → how Macbeth must appear.', '“Be” → what Macbeth must become.', 'Lady Macbeth gives both orders. She takes charge.']],
-        ['flower', 'Simile', ['“Innocent” → Macbeth looks like he has nothing to hide.', 'That makes his welcome easier for Duncan to trust.']],
-      ],
-      bottom: [
-        ['but', 'Contrast', ['“But” turns from a harmless flower to a dangerous serpent.', 'It puts the friendly welcome and the threat side by side.']],
-        ['under', 'Concealment', ['“Under’t” means “under it”.', 'The flower hides the serpent. Macbeth’s welcome hides the plot.']],
-      ],
-    },
-    9: {
-      top: [
-        ["look", "Two commands, two roles", ["“Look like” tells Macbeth what to show Duncan.", "“Be” tells Macbeth what threat to conceal."]],
-        ["like", "Soft l sounds", ["The /l/ in “look like” and “flower” can make the welcome sound inviting."]],
-        ["flower", "The audience knows the plan", ["Later, Duncan calls the castle a “pleasant seat”. He feels safe. The audience already knows his hosts plan to kill him."]],
-      ],
-      bottom: [
-        ["but", "The change in sound", ["The sharp b sounds in “But be” break into the softer l sounds as the serpent appears."]],
-        ["serpent", "The serpent can recall Eve", ["The biblical serpent tempts Eve. Lady Macbeth urges Macbeth to play the serpent while tempting him to kill Duncan."]],
-        ["under", "A host can hide the danger", ["“Under’t” makes the flower a hiding place. Before the murder Macbeth admits that “as his host” he ought to protect Duncan.", "That duty is the very thing that makes his welcome believable."]],
-      ],
-    },
-  };
   const flowerTones = { look: 'command', like: 'soft', flower: 'flower', but: 'turn', serpent: 'serpent', under: 'hidden' };
   const svgNamespace = 'http://www.w3.org/2000/svg';
   let flashcardResize;
-  const flashcardGrades = [5, 7, 9];
   const flashcardTones = ['command', 'flower', 'serpent'];
 
-  function gradePicker(selectedGrade, selectGrade) {
-    const picker = create('fieldset', 'quote-grade-picker');
-    const choices = create('div', 'quote-grade-options');
-    for (const grade of flashcardGrades) {
-      const option = create('label', 'quote-grade-option');
-      const radio = create('input');
-      radio.type = 'radio';
-      radio.name = 'macbeth-quote-grade';
-      radio.value = grade;
-      radio.checked = grade === selectedGrade;
-      option.append(radio, create('span', '', 'Grade '+grade));
-      choices.append(option);
-    }
-    picker.append(create('legend', '', 'Choose your level'), choices);
-    picker.addEventListener('change', event => selectGrade(Number(event.target.value)));
-    return picker;
-  }
-
   function annotateQuote(reading, title, anchors) {
-    const fragments = anchors.map(([words, ...notes], index) => ({
-      words, notes, position: title.indexOf(words), key: 'part-'+index,
+    const fragments = anchors.map(([words, heading, ...cues], index) => ({
+      words, heading, cues, position: title.indexOf(words), key: 'part-'+index,
       tone: flashcardTones[index % flashcardTones.length],
     })).sort((a, b) => a.position-b.position);
     const tones = Object.fromEntries(fragments.map(fragment => [fragment.key, fragment.tone]));
-    const readings = Object.fromEntries(flashcardGrades.map((grade, index) => {
-      const entries = fragments.map(fragment => {
-        const [heading, ...cues] = fragment.notes[index];
-        return [fragment.key, heading, cues];
-      });
-      const split = Math.ceil(entries.length / 2);
-      return [grade, { top: entries.slice(0, split), bottom: entries.slice(split) }];
-    }));
+    const entries = fragments.map(({ key, heading, cues }) => [key, heading, cues]);
+    const split = Math.ceil(entries.length / 2);
+    const readings = { top: entries.slice(0, split), bottom: entries.slice(split) };
 
     let line = create('div');
     reading.append(line);
@@ -306,20 +249,20 @@
       node.removeAttribute('id');
       node.removeAttribute('aria-describedby');
     }
-    sheet.append(create('h1', '', 'Quote analysis · Grade '+card.dataset.grade), copy);
+    sheet.append(create('h1', '', 'Quote analysis'), copy);
     document.querySelector('.quote-print-sheet')?.remove();
     document.body.append(sheet);
     window.addEventListener('afterprint', () => sheet.remove(), { once: true });
     window.print();
   }
 
-  function gradedAnalysis(q, meta, flashcardData) {
+  function annotatedAnalysis(q, meta, flashcardData) {
     const card = create('figure', 'quote-flashcard');
     const diagram = create('div', 'quote-flashcard-diagram');
     const reading = create('blockquote', 'quote-flashcard-reading');
-    let readings = flowerReadings;
+    let readings = flashcardData.readings;
     let tones = flowerTones;
-    if (flashcardData) {
+    if (flashcardData.anchors) {
       ({ readings, tones } = annotateQuote(reading, q.title, flashcardData.anchors));
       reading.classList.toggle('is-long', q.title.length > 54);
     } else {
@@ -333,11 +276,12 @@
     const top = create('div', 'quote-flashcard-notes quote-flashcard-top');
     const bottom = create('div', 'quote-flashcard-notes quote-flashcard-bottom');
     diagram.append(leaders, reading, top, bottom);
-    const context = create('p', 'quote-flashcard-context', flashcardData?.context ??
-      'Before King Duncan arrives, Lady Macbeth tells Macbeth to welcome him while hiding her plan to have him killed.');
-    card.append(context, diagram, create('figcaption', 'quote-flashcard-source', meta));
+    const context = create('p', 'quote-flashcard-context', flashcardData.context);
+    const essayUse = create('p', 'quote-flashcard-essay');
+    essayUse.append(create('strong', '', 'Use it in an essay'), flashcardData.essayUse);
+    card.append(context, diagram, essayUse, create('figcaption', 'quote-flashcard-source', meta));
 
-    let connections = [];
+    const connections = [];
     function alignLeaders() {
       const bounds = diagram.getBoundingClientRect();
       if (!bounds.width) return;
@@ -355,52 +299,36 @@
       }
     }
 
-    function selectGrade(grade) {
-      card.dataset.grade = grade;
-      connections = [];
-      leaders.replaceChildren();
-      for (const phrase of reading.querySelectorAll('[data-phrase]')) {
-        phrase.classList.remove('is-highlighted');
-        phrase.removeAttribute('aria-describedby');
-      }
-      for (const [side, entries] of Object.entries(readings[grade])) {
-        const row = side === 'top' ? top : bottom;
-        row.replaceChildren();
-        row.style.setProperty('--notes-per-row', entries.length);
-        for (const [word, title, cues] of entries) {
-          const phrase = reading.querySelector('[data-phrase="'+word+'"]');
-          const tone = 'quote-tone-'+tones[word];
-          const note = create('div', 'quote-flashcard-note '+tone);
-          note.id = 'flower-analysis-'+word;
-          const bullets = create('ul');
-          for (const cue of cues) bullets.append(create('li', '', cue));
-          note.append(create('h3', '', title), bullets);
-          row.append(note);
-          phrase.setAttribute('aria-describedby', note.id);
-          if (phrase.matches('mark')) phrase.classList.add('is-highlighted');
+    for (const [side, row] of [['top', top], ['bottom', bottom]]) {
+      const entries = readings[side];
+      row.style.setProperty('--notes-per-row', entries.length);
+      for (const [word, title, cues] of entries) {
+        const phrase = reading.querySelector('[data-phrase="'+word+'"]');
+        const tone = 'quote-tone-'+tones[word];
+        const note = create('div', 'quote-flashcard-note '+tone);
+        note.id = 'quote-analysis-'+word;
+        const bullets = create('ul');
+        for (const cue of cues) bullets.append(create('li', '', cue));
+        note.append(create('h3', '', title), bullets);
+        row.append(note);
+        phrase.setAttribute('aria-describedby', note.id);
+        if (phrase.matches('mark')) phrase.classList.add('is-highlighted');
 
-          const path = document.createElementNS(svgNamespace, 'path');
-          path.setAttribute('class', tone);
-          leaders.append(path);
-          connections.push({ phrase, note, path, side });
-        }
+        const path = document.createElementNS(svgNamespace, 'path');
+        path.setAttribute('class', tone);
+        leaders.append(path);
+        connections.push({ phrase, note, path, side });
       }
-      alignLeaders();
     }
 
-    const toolbar = create('div', 'quote-grade-toolbar');
-    const picker = gradePicker(5, selectGrade);
-    toolbar.append(picker, button('Print', 'quote-secondary', () => printFlashcard(card)));
-    selectGrade(5);
     flashcardResize?.disconnect();
     flashcardResize = new ResizeObserver(alignLeaders);
     flashcardResize.observe(diagram);
-    detail.append(toolbar, card);
     return card;
   }
 
   function dialogIntro(kind,title,meta){
-    dialog.classList.remove('quote-dialog-graded', 'quote-dialog-model');
+    dialog.classList.remove('quote-dialog-annotated', 'quote-dialog-model');
     detail.replaceChildren();
     detail.append(create('p','quote-dialog-kind',kind),create('h2','',title),create('p','quote-dialog-meta',meta));
   }
@@ -410,12 +338,14 @@
   function openAnalysis(q) {
     const meta = speaker(q)+' · '+tags(q).join(' · ');
     const flashcardData = typeof macbethFlashcards === 'undefined' ? undefined : macbethFlashcards[q.id];
-    let card;
-    if (q.id === 'flower' || flashcardData) {
+    if (flashcardData) {
       dialog.classList.remove('quote-dialog-model');
-      dialog.classList.add('quote-dialog-graded');
-      detail.replaceChildren(create('p', 'quote-dialog-kind', 'Quote analysis'));
-      card = gradedAnalysis(q, meta, flashcardData);
+      dialog.classList.add('quote-dialog-annotated');
+      const card = annotatedAnalysis(q, meta, flashcardData);
+      const header = create('div', 'quote-analysis-header');
+      header.append(create('p', 'quote-dialog-kind', 'Quote analysis'),
+        button('Print', 'quote-secondary', () => printFlashcard(card)));
+      detail.replaceChildren(header, card);
     } else {
       dialogIntro('Quote analysis','“'+q.title+'”',meta);
       analysisPoints(q,detail);
@@ -427,38 +357,27 @@
     actions.append(saveButton);
     if (models[q.id] || q.paragraph) {
       actions.append(button('See model paragraph', 'quote-secondary quote-model-button', () =>
-        openParagraph(q, Number(card?.dataset.grade ?? 5))));
+        openParagraph(q)));
     }
     detail.append(actions);
     openDialog();
+    dialog.scrollTop = 0;
   }
-  function openParagraph(q, initialGrade = 5) {
-    const model = models[q.id];
-    if (!model && !q.paragraph) return;
+  function openParagraph(q) {
+    const model = models[q.id] || q.paragraph;
+    if (!model) return;
     const wasOpen = dialog.open;
     flashcardResize?.disconnect();
     dialogIntro('Model paragraph','“'+q.title.replaceAll(' / ', '\n')+'”',speaker(q)+' · '+tags(q).join(' · '));
     dialog.classList.add('quote-dialog-model');
-    let gradeControl;
-    if (model) {
-      const answer = create('div', 'quote-model-answer');
-      answer.setAttribute('role', 'region');
-      const paragraph = create('p');
-      answer.append(paragraph);
-      function selectGrade(grade) {
-        answer.setAttribute('aria-label', 'Grade '+grade+' model paragraph');
-        paragraph.textContent = model.paragraphs[grade];
-      }
-      const picker = gradePicker(initialGrade, selectGrade);
-      gradeControl = picker.querySelector('input:checked');
-      selectGrade(initialGrade);
-      detail.append(picker, answer);
-    } else {
-      detail.append(create('p','recall-prompt',q.paragraph));
-    }
+    const answer = create('div', 'quote-model-answer');
+    answer.setAttribute('role', 'region');
+    answer.setAttribute('aria-label', 'Model paragraph');
+    answer.append(create('p', '', model));
+    detail.append(answer);
     openDialog();
     dialog.scrollTop = 0;
-    if (wasOpen) (gradeControl ?? dialog.querySelector('#quote-dialog-close')).focus();
+    if (wasOpen) document.querySelector('#quote-dialog-close').focus();
   }
   function render(){
     const tokens=normalize(search.value).split(' ').filter(Boolean);

@@ -91,22 +91,9 @@
 @media(max-width:350px){.quote-map-card{flex-wrap:wrap}.quote-map-card .primary-button{margin-left:54px}.quote-actions{gap:4px}}
 
 /* Annotated analysis flashcards in the Quote Bank. */
-.quote-dialog.quote-dialog-graded{width:min(820px,calc(100% - 26px))}
-.quote-dialog .quote-grade-toolbar{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:8px 16px;margin:8px 0 0}
-.quote-grade-picker{min-width:0;margin:0;padding:0;border:0}
-.quote-grade-picker legend{color:var(--ink);font-size:.8rem;font-weight:750;padding:0 0 6px}
-.quote-grade-options{display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;border:1px solid var(--outline);border-radius:8px;background:var(--paper)}
-.quote-grade-option{position:relative}
-.quote-grade-option input{position:absolute;width:1px;height:1px;opacity:0}
-.quote-grade-option span{display:block;padding:8px 12px;border-radius:5px;cursor:pointer;font-size:.8rem;font-weight:700;color:var(--blue)}
-.quote-grade-option:hover span{background:var(--blue-pale)}
-.quote-grade-option input:checked + span{background:var(--blue);color:var(--paper)}
-.quote-grade-option input:focus-visible + span{outline:2px solid var(--blue);outline-offset:2px}
-.quote-dialog-model .quote-grade-options{gap:0;padding:0;border:0;border-bottom:1px solid var(--line);border-radius:0}
-.quote-dialog-model .quote-grade-option span{border-radius:4px 4px 0 0;border-bottom:3px solid transparent;color:var(--brown)}
-.quote-dialog-model .quote-grade-option:hover span{background:var(--canvas)}
-.quote-dialog-model .quote-grade-option input:checked + span{background:var(--canvas);border-bottom-color:var(--red);color:var(--brown-dark)}
-.quote-dialog-model .quote-grade-option input:focus-visible + span{outline-color:var(--brown);outline-offset:-2px}
+.quote-dialog.quote-dialog-annotated{width:min(820px,calc(100% - 26px))}
+.quote-analysis-header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-right:44px}
+.quote-dialog .quote-analysis-header .quote-dialog-kind{margin:0;padding-right:0}
 .quote-flashcard{container-type:inline-size;margin:0}
 .quote-flashcard-context{margin:13px 0 0;color:var(--muted);font-size:.8rem;line-height:1.45}
 .quote-flashcard-diagram{display:grid;gap:clamp(28px,4.8cqw,38px);position:relative;padding:19px 0 0}
@@ -123,7 +110,7 @@
 .quote-flashcard-note li+li{margin-top:.22em}
 .quote-flashcard-reading mark{background:transparent;color:inherit;padding-inline:.045em;white-space:nowrap}
 .quote-flashcard-reading .is-highlighted{background:color-mix(in srgb,var(--marker) 28%,transparent)}
-.quote-flashcard[data-grade="9"] .quote-sound{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--marker) 76%,var(--ink));text-underline-offset:.11em;text-decoration-thickness:.045em}
+.quote-flashcard .quote-sound{text-decoration:underline;text-decoration-color:color-mix(in srgb,var(--marker) 76%,var(--ink));text-underline-offset:.11em;text-decoration-thickness:.045em}
 .quote-tone-command{--marker:rgb(51 156 255)}
 .quote-tone-soft{--marker:rgb(224 46 42)}
 .quote-tone-flower{--marker:rgb(0 162 64)}
@@ -132,6 +119,8 @@
 .quote-tone-hidden{--marker:rgb(255 195 0)}
 .quote-flashcard-leaders{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .quote-flashcard-leaders path{fill:none;stroke:color-mix(in srgb,var(--marker) 55%,var(--ink));stroke-width:1.25;stroke-dasharray:2 4;stroke-linecap:round;opacity:.78}
+.quote-flashcard-essay{margin:18px 0 0;padding:9px 12px;border-left:2px solid var(--blue);border-radius:4px;background:var(--canvas);font-size:.82rem;line-height:1.45;color:var(--ink)}
+.quote-flashcard-essay strong{display:block;margin-bottom:2px}
 .quote-flashcard-source{margin:15px 0 0;text-align:center;font-size:.75rem;color:var(--muted)}
 .quote-print-sheet{display:none}
 @container (max-width:560px){
@@ -154,5 +143,6 @@
  .quote-print-sheet .quote-flashcard-top{grid-row:2}
  .quote-print-sheet .quote-flashcard-notes{grid-template-columns:repeat(2,minmax(0,1fr));gap:10pt}
  .quote-print-sheet .quote-flashcard-note{max-width:none;break-inside:avoid}
+ .quote-print-sheet .quote-flashcard-essay{break-inside:avoid;margin-top:10pt}
  .quote-print-sheet .quote-flashcard-bottom .quote-flashcard-note:only-child{justify-self:start}
 }
