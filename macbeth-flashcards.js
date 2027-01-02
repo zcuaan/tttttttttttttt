@@ -189,4 +189,92 @@ const macbethFlashcards = {
     ],
     essayUse: "Use “brave Macbeth” to trace how the verdict changes, and “Out, damned spot!” to ask what Malcolm’s final verdict leaves out about Lady Macbeth.",
   },
+  "unseamed": {
+    context: "Before Macbeth appears, a wounded Captain tells King Duncan how Macbeth killed the rebel Macdonwald in battle.",
+    anchors: [
+      ["unseamed", "A body described like clothing", "To unseam something is to open it along a seam. The Captain makes a man’s body sound like a piece of cloth Macbeth can cut open."],
+      ["nave to th’ chops", "The detail that earns praise", "“Nave” means navel and “chops” means jaws. The Captain describes the whole cut, and Duncan responds by calling Macbeth a “worthy gentleman”."],
+    ],
+    essayUse: "Pair Duncan’s praise here with Malcolm’s “butcher”. Both men hear about brutal violence. Their judgement changes with who Macbeth is fighting for.",
+  },
+  "minds-construction": {
+    context: "Duncan has just heard that the old Thane of Cawdor admitted betraying him. He says he cannot tell what someone is thinking by looking at their face.",
+    anchors: [
+      ["no art", "Duncan thinks the problem is unsolvable", "“Art” means a skill. Duncan admits that even a king has no skill that lets him read a person’s thoughts."],
+      ["mind’s construction", "The thoughts he cannot see", "“Construction” means how something is put together. Duncan once felt “absolute trust” in Cawdor even though he could not see what was going on in his mind."],
+      ["face", "The next Thane walks in", "Macbeth enters with Cawdor’s old title. The audience has heard him imagine murder and now watches Duncan praise him.", "At the end of Act 1, Macbeth says a “false face” must hide his plan. He deliberately uses the gap Duncan has just described."],
+    ],
+    essayUse: "Link Duncan’s “face” with Macbeth’s “false face”. Duncan explains why appearances can fool him. Macbeth shows how he plans to make use of that.",
+  },
+  "stars-hide": {
+    context: "Duncan names his son Malcolm as his heir. Macbeth sees Malcolm as an obstacle to the crown and speaks his thoughts aside, where the audience can hear him.",
+    anchors: [
+      ["hide your fires", "He asks the stars to go dark", "The command “hide” shows Macbeth wants to control what can be seen. He has just heard that Malcolm stands between him and the crown."],
+      ["light see", "Light becomes a witness", "Macbeth speaks as if light itself could see what he wants. He already feels he has something to conceal."],
+      ["black and deep desires", "He recognises the danger in what he wants", "“Black” makes his desire sound shameful. “Deep” makes it sound buried inside him.", "In “false face”, he later decides how to hide those thoughts from the people around him."],
+    ],
+    essayUse: "Put “hide your fires” beside “false face must hide”. In the first scene he wants darkness to conceal what he wants. By the second he has decided what he will show people instead.",
+  },
+  "milk-kindness": {
+    context: "Lady Macbeth has read Macbeth’s letter about the Witches’ prediction. She worries he is too kind to take the quickest route to the crown.",
+    anchors: [
+      ["too full", "She makes kindness sound excessive", "“Too” makes a good quality sound like a problem. She thinks Macbeth has plenty of ambition and too much kindness to kill for it."],
+      ["milk", "Care becomes something she wants to remove", "Milk suggests feeding and caring for a child. Later she asks the spirits to take her “milk for gall”, a bitter liquid."],
+      ["human kindness", "What she has to push past", "“Human” makes kindness sound like a normal part of being a person. Lady Macbeth treats it as an obstacle because she is judging Macbeth by how quickly he can become king."],
+    ],
+    essayUse: "Pair “milk of human kindness” with “milk for gall”. Lady Macbeth treats care as a weakness in Macbeth, then asks the spirits to replace it in herself.",
+  },
+  "false-face": {
+    context: "Macbeth has agreed to kill Duncan. Earlier Lady Macbeth told him to look like an innocent flower. Now Macbeth says how he will put that advice into practice.",
+    anchors: [
+      ["False face", "The disguise is now Macbeth’s idea too", "The repeated f sound connects “false face” and “false heart”. He puts deception in his outward expression and in the intention it covers."],
+      ["must hide", "He makes concealment part of the plan", "“Must” gives the disguise the force of a rule. Once he chooses murder, he sees a welcoming face as something the plan depends on."],
+      ["false heart", "The audience knows the intention", "Earlier Duncan said he cannot read the mind in the “face”. Now Macbeth tells the audience exactly what Duncan will fail to see."],
+    ],
+    essayUse: "Set “false face” alongside “innocent flower”. Lady Macbeth first explains the disguise. Macbeth now puts the same plan into his own words.",
+  },
+  "dagger-vision": {
+    context: "Alone on his way to kill Duncan, Macbeth thinks he sees a dagger in front of him. He reaches for it and finds he cannot touch it.",
+    anchors: [
+      ["Is this a dagger", "He doubts his own eyes", "Macbeth asks a question instead of telling the audience what he sees. We have to share his uncertainty."],
+      ["before me", "The vision seems to lead him", "The dagger points him along the route he was already going to take. He also calls it a “dagger of the mind”, so it might come from his own thoughts."],
+      ["handle toward my hand", "The choice is still his", "The handle is facing him as if the weapon is being offered. He cannot take it, then draws his own dagger onstage."],
+    ],
+    essayUse: "Use this after “vaulting ambition”. First Macbeth names what is pushing him towards murder. Then Shakespeare shows what that pressure feels like while he still has to draw the real weapon himself.",
+  },
+  "safely-thus": {
+    context: "Macbeth has already become king. Speaking alone, he says the crown means nothing unless he can hold on to it. He fears the Witches’ prediction that Banquo’s family will produce kings.",
+    anchors: [
+      ["To be thus", "The goal he has already reached", "“Thus” means being king. Macbeth has what he wanted, yet he speaks of it as just a position he is in."],
+      ["nothing", "The crown loses its value", "“Nothing” makes the title sound worthless unless he can feel secure. Getting the crown has changed what Macbeth wants."],
+      ["safely thus", "One word sets a new condition", "The second “thus” is the same position. “Safely” is the condition Macbeth now adds, and it helps explain why he orders Banquo’s murder.", "Banquo’s ghost later frightens him in front of his guests, so the murder makes his grasp on power look weaker."],
+    ],
+    essayUse: "Put “safely thus” beside “blood will have blood”. Macbeth orders a murder to feel secure, then the consequences make his insecurity visible to others.",
+  },
+  "stepped-in-blood": {
+    context: "After Banquo’s ghost disrupts the banquet, Macbeth tells Lady Macbeth he feels so deep in violence that turning back would be as hard as going on.",
+    anchors: [
+      ["in blood", "A stain has become a place to stand", "After killing Duncan, Macbeth wanted to wash blood from his hand. Now he imagines so much blood that he is standing in it."],
+      ["wade no more", "Stopping still appears possible", "“Wade” makes moving through the blood sound slow and hard. “Stepped” reminds us that Macbeth got there by taking steps himself."],
+      ["as tedious", "He weighs effort instead of right and wrong", "Macbeth says going back would be as hard as carrying on. He uses the effort of stopping to make more violence sound like a reasonable choice."],
+    ],
+    essayUse: "Start with the blood on “my hand” and move to “I am in blood”. Macbeth first wants to get the blood off. Later he uses how far he has gone to explain why he will keep going.",
+  },
+  "perfumes-arabia": {
+    context: "Lady Macbeth is sleepwalking. She thinks she can still smell blood on her hand even though the Doctor and Gentlewoman see no blood.",
+    anchors: [
+      ["All the perfumes", "A scale as large as Macbeth’s ocean", "“All” makes her imagine the biggest supply she can. Earlier she thought “a little water” would do. Now she sounds like Macbeth asking for Neptune’s whole ocean."],
+      ["sweeten", "The blood has become a smell she cannot shake", "In her sleep she tries to remove a smell even though the watchers see no blood. Her guilt has outlasted the physical stain."],
+      ["little hand", "The word “little” changes sides", "Earlier “little” described the water that could clean their hands. Now it describes the hand that even all the perfume cannot help."],
+    ],
+    essayUse: "Put “a little water” beside “all the perfumes” and “this little hand”. The repeated word “little” shows how completely her confidence about washing away the blood has changed.",
+  },
+  "charmed-life": {
+    context: "During the final fight, Macbeth tells Macduff that a spell protects him. He is relying on the prophecy that nobody “of woman born” can harm him.",
+    anchors: [
+      ["I bear", "He speaks as if he carries protection into battle", "“Bear” means carry. Macbeth talks as though the prophecy gives him protection he can bring with him. He tells Macduff to use his sword on someone else."],
+      ["charmed life", "His certainty lasts until Macduff replies", "“Charmed” means magically protected. Macduff replies “Despair thy charm” and explains that he was cut from his mother’s womb.", "Macbeth calls the Witches “juggling fiends”. What sounded like protection now looks like a trick."],
+    ],
+    essayUse: "Start with “none of woman born” and end with Macduff’s “Despair thy charm”. The change shows how quickly Macbeth’s confidence collapses when someone makes him read the prophecy differently.",
+  },
 };

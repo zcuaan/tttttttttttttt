@@ -11,7 +11,17 @@
     fair:['macbeth'], water:['macbeth'], neptune:['lady'], sleep:['lady'],
     fears:['banquo'], scorpions:['lady','banquo'], 'blood-blood':['banquo'],
     'apparition-line':['macbeth','witches'], wren:['macduff','son'], bleed:['malcolm'],
-    spot:['doctor','gentlewoman'], shadow:['lady'], butcher:['macbeth','lady']
+    spot:['doctor','gentlewoman'], shadow:['lady'], butcher:['macbeth','lady'],
+    "unseamed": ["macbeth","duncan"],
+    "minds-construction": ["macbeth"],
+    "stars-hide": ["duncan","malcolm"],
+    "milk-kindness": ["macbeth"],
+    "false-face": ["lady","duncan"],
+    "dagger-vision": ["duncan"],
+    "safely-thus": ["banquo","fleance"],
+    "stepped-in-blood": ["lady","banquo"],
+    "perfumes-arabia": ["macbeth","doctor","gentlewoman"],
+    "charmed-life": ["macduff","witches"]
   };
   const characterIds = q => [...new Set([q.speaker,...(relevant[q.id]||[]),...characters.filter(c=>c.evidence?.includes(q.id)).map(c=>c.id)])];
   const speaker = q => characterNames.get(q.speaker) || q.speaker;

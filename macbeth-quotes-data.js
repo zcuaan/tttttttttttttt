@@ -900,6 +900,371 @@ const quotes = [
       ]
     ]
   },
+  {
+    "id": "unseamed",
+    "title": "unseamed him from the nave to th’ chops",
+    "label": "“unseamed him”",
+    "speaker": "captain",
+    "scene": "1.2",
+    "tags": [
+      "violence",
+      "loyalty",
+      "kingship"
+    ],
+    "related": [
+      "brave",
+      "butcher"
+    ],
+    "analysisPoints": [
+      [
+        "A body described like clothing",
+        [
+          "To unseam something is to open it along a seam. The Captain makes a man’s body sound like a piece of cloth Macbeth can cut open."
+        ]
+      ],
+      [
+        "The detail that earns praise",
+        [
+          "“Nave” means navel and “chops” means jaws. The Captain describes the whole cut, and Duncan responds by calling Macbeth a “worthy gentleman”."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "minds-construction",
+    "title": "There’s no art / To find the mind’s construction in the face",
+    "label": "“the mind’s construction”",
+    "speaker": "duncan",
+    "scene": "1.4",
+    "tags": [
+      "deception",
+      "kingship",
+      "loyalty"
+    ],
+    "related": [
+      "trust",
+      "false-face",
+      "flower"
+    ],
+    "analysisPoints": [
+      [
+        "Duncan thinks the problem is unsolvable",
+        [
+          "“Art” means a skill. Duncan admits that even a king has no skill that lets him read a person’s thoughts."
+        ]
+      ],
+      [
+        "The thoughts he cannot see",
+        [
+          "“Construction” means how something is put together. Duncan once felt “absolute trust” in Cawdor even though he could not see what was going on in his mind."
+        ]
+      ],
+      [
+        "The next Thane walks in",
+        [
+          "Macbeth enters with Cawdor’s old title. The audience has heard him imagine murder and now watches Duncan praise him.",
+          "At the end of Act 1, Macbeth says a “false face” must hide his plan. He deliberately uses the gap Duncan has just described."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "stars-hide",
+    "title": "Stars, hide your fires; / Let not light see my black and deep desires",
+    "label": "“Stars, hide your fires”",
+    "speaker": "macbeth",
+    "scene": "1.4",
+    "tags": [
+      "ambition",
+      "deception",
+      "kingship"
+    ],
+    "related": [
+      "minds-construction",
+      "false-face",
+      "vault"
+    ],
+    "analysisPoints": [
+      [
+        "He asks the stars to go dark",
+        [
+          "The command “hide” shows Macbeth wants to control what can be seen. He has just heard that Malcolm stands between him and the crown."
+        ]
+      ],
+      [
+        "Light becomes a witness",
+        [
+          "Macbeth speaks as if light itself could see what he wants. He already feels he has something to conceal."
+        ]
+      ],
+      [
+        "He recognises the danger in what he wants",
+        [
+          "“Black” makes his desire sound shameful. “Deep” makes it sound buried inside him.",
+          "In “false face”, he later decides how to hide those thoughts from the people around him."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "milk-kindness",
+    "title": "too full o’ th’ milk of human kindness",
+    "label": "“milk of human kindness”",
+    "speaker": "lady",
+    "scene": "1.5",
+    "tags": [
+      "gender",
+      "ambition",
+      "control"
+    ],
+    "related": [
+      "unsex",
+      "man",
+      "vault"
+    ],
+    "analysisPoints": [
+      [
+        "She makes kindness sound excessive",
+        [
+          "“Too” makes a good quality sound like a problem. She thinks Macbeth has plenty of ambition and too much kindness to kill for it."
+        ]
+      ],
+      [
+        "Care becomes something she wants to remove",
+        [
+          "Milk suggests feeding and caring for a child. Later she asks the spirits to take her “milk for gall”, a bitter liquid."
+        ]
+      ],
+      [
+        "What she has to push past",
+        [
+          "“Human” makes kindness sound like a normal part of being a person. Lady Macbeth treats it as an obstacle because she is judging Macbeth by how quickly he can become king."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "false-face",
+    "title": "False face must hide what the false heart doth know",
+    "label": "“False face”",
+    "speaker": "macbeth",
+    "scene": "1.7",
+    "tags": [
+      "deception",
+      "ambition",
+      "loyalty"
+    ],
+    "related": [
+      "flower",
+      "minds-construction",
+      "stars-hide"
+    ],
+    "analysisPoints": [
+      [
+        "The disguise is now Macbeth’s idea too",
+        [
+          "The repeated f sound connects “false face” and “false heart”. He puts deception in his outward expression and in the intention it covers."
+        ]
+      ],
+      [
+        "He makes concealment part of the plan",
+        [
+          "“Must” gives the disguise the force of a rule. Once he chooses murder, he sees a welcoming face as something the plan depends on."
+        ]
+      ],
+      [
+        "The audience knows the intention",
+        [
+          "Earlier Duncan said he cannot read the mind in the “face”. Now Macbeth tells the audience exactly what Duncan will fail to see."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "dagger-vision",
+    "title": "Is this a dagger which I see before me, / The handle toward my hand?",
+    "label": "“Is this a dagger”",
+    "speaker": "macbeth",
+    "scene": "2.1",
+    "tags": [
+      "prophecy",
+      "fear",
+      "ambition",
+      "deception"
+    ],
+    "related": [
+      "vault",
+      "neptune",
+      "sleep"
+    ],
+    "analysisPoints": [
+      [
+        "He doubts his own eyes",
+        [
+          "Macbeth asks a question instead of telling the audience what he sees. We have to share his uncertainty."
+        ]
+      ],
+      [
+        "The vision seems to lead him",
+        [
+          "The dagger points him along the route he was already going to take. He also calls it a “dagger of the mind”, so it might come from his own thoughts."
+        ]
+      ],
+      [
+        "The choice is still his",
+        [
+          "The handle is facing him as if the weapon is being offered. He cannot take it, then draws his own dagger onstage."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "safely-thus",
+    "title": "To be thus is nothing, / But to be safely thus",
+    "label": "“to be safely thus”",
+    "speaker": "macbeth",
+    "scene": "3.1",
+    "tags": [
+      "kingship",
+      "fear",
+      "ambition",
+      "control"
+    ],
+    "related": [
+      "fears",
+      "scorpions",
+      "blood-blood"
+    ],
+    "analysisPoints": [
+      [
+        "The goal he has already reached",
+        [
+          "“Thus” means being king. Macbeth has what he wanted, yet he speaks of it as just a position he is in."
+        ]
+      ],
+      [
+        "The crown loses its value",
+        [
+          "“Nothing” makes the title sound worthless unless he can feel secure. Getting the crown has changed what Macbeth wants."
+        ]
+      ],
+      [
+        "One word sets a new condition",
+        [
+          "The second “thus” is the same position. “Safely” is the condition Macbeth now adds, and it helps explain why he orders Banquo’s murder.",
+          "Banquo’s ghost later frightens him in front of his guests, so the murder makes his grasp on power look weaker."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "stepped-in-blood",
+    "title": "I am in blood / Stepped in so far that, should I wade no more, / Returning were as tedious as go o’er",
+    "label": "“I am in blood / Stepped in so far”",
+    "speaker": "macbeth",
+    "scene": "3.4",
+    "tags": [
+      "blood",
+      "violence",
+      "guilt",
+      "ambition"
+    ],
+    "related": [
+      "neptune",
+      "blood-blood",
+      "vault"
+    ],
+    "analysisPoints": [
+      [
+        "A stain has become a place to stand",
+        [
+          "After killing Duncan, Macbeth wanted to wash blood from his hand. Now he imagines so much blood that he is standing in it."
+        ]
+      ],
+      [
+        "Stopping still appears possible",
+        [
+          "“Wade” makes moving through the blood sound slow and hard. “Stepped” reminds us that Macbeth got there by taking steps himself."
+        ]
+      ],
+      [
+        "He weighs effort instead of right and wrong",
+        [
+          "Macbeth says going back would be as hard as carrying on. He uses the effort of stopping to make more violence sound like a reasonable choice."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "perfumes-arabia",
+    "title": "All the perfumes of Arabia will not sweeten this little hand",
+    "label": "“All the perfumes of Arabia”",
+    "speaker": "lady",
+    "scene": "5.1",
+    "tags": [
+      "guilt",
+      "blood",
+      "control"
+    ],
+    "related": [
+      "spot",
+      "water",
+      "neptune"
+    ],
+    "analysisPoints": [
+      [
+        "A scale as large as Macbeth’s ocean",
+        [
+          "“All” makes her imagine the biggest supply she can. Earlier she thought “a little water” would do. Now she sounds like Macbeth asking for Neptune’s whole ocean."
+        ]
+      ],
+      [
+        "The blood has become a smell she cannot shake",
+        [
+          "In her sleep she tries to remove a smell even though the watchers see no blood. Her guilt has outlasted the physical stain."
+        ]
+      ],
+      [
+        "The word “little” changes sides",
+        [
+          "Earlier “little” described the water that could clean their hands. Now it describes the hand that even all the perfume cannot help."
+        ]
+      ]
+    ]
+  },
+  {
+    "id": "charmed-life",
+    "title": "I bear a charmed life",
+    "label": "“a charmed life”",
+    "speaker": "macbeth",
+    "scene": "5.8",
+    "tags": [
+      "prophecy",
+      "fear",
+      "deception",
+      "control"
+    ],
+    "related": [
+      "apparition-line",
+      "darkness",
+      "fair"
+    ],
+    "analysisPoints": [
+      [
+        "He speaks as if he carries protection into battle",
+        [
+          "“Bear” means carry. Macbeth talks as though the prophecy gives him protection he can bring with him. He tells Macduff to use his sword on someone else."
+        ]
+      ],
+      [
+        "His certainty lasts until Macduff replies",
+        [
+          "“Charmed” means magically protected. Macduff replies “Despair thy charm” and explains that he was cut from his mother’s womb.",
+          "Macbeth calls the Witches “juggling fiends”. What sounded like protection now looks like a trick."
+        ]
+      ]
+    ]
+  },
 ];
 
 const themeConnections = {
